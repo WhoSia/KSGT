@@ -1,7 +1,7 @@
 # KSGT Generation X G10-P1
 ## Lightweight Discourse-Guided Korean Prose Generation: Source-Conditioned Planning, Contextual Linguistic Realization & End-to-End Quality Evaluation
 
-**Status: OPEN — generation research and implementable baseline comparison, no claimed prose-quality gain.**
+**Historical P1 status: CLOSED AS BOUNDED FEASIBILITY/REFUTATION PILOT (2026-11-21). End-to-end Korean prose superiority NOT established; independent reader evaluations 0. G10-P2 authorized by project owner and activated separately.**
 **Notion:** https://app.notion.com/p/40def561cf9281a0b990ee1b3662b79e
 **Predecessor:** [Generation IX evidence-preserving program closure](../g9/GENERATION_IX_PROGRAM_CLOSURE_20261103.md)
 
@@ -67,3 +67,25 @@ No Groq network requests or independent reader judgments have been performed by 
 ### Preservation / authority
 
 Generation IX's entire exact previous CURRENT_STAGE snapshot is archived under `historical_g9_final_snapshot` in current root `CURRENT_STAGE.json`; old files and Git history preserved. The G9 latest scientifically closed stage remains G9-P58. G9-P59/P60 and P64 exploratory hypotheses were programmatically closed **without invented PASS results**. Human-authored Git commits only; CI cannot commit/push/merge/tag.
+
+
+## Audit update · 2026-11-21 · R9.44 and P2 naming
+
+The original G10-P1 question and negative-evidence rules above remain authoritative. The 2026-11-03 provider-setup paragraphs are historical snapshots, not the present API state. R9.25 later verified the original 196 early outputs, R9.29–R9.34 examined full prose, and R9.35–R9.42b probed executable reader-state controls. None establishes an independently validated Korean-reader writing quality advantage.
+
+- [Full chronological review](paper/R9_44_G10_P1_RETROSPECTIVE_P2_NAMING_20261121.md)
+- [Original R9.34 full-text cohort and development-only source screen](paper/R9_34_READER_PILOT_RESULTS_20261121.md)
+- [R9.43 mechanisms and revised blind-versus-source-auditor procedure](paper/R9_43_R934_COMPLETE_PROSE_REAUDIT_20261121.md)
+- [Executable two-phase packet constructor](r944_two_phase_reader_packet.py), [synthetic receipt/arm validation](test_r944_two_phase_reader_packet.py), and [R9.44 read-only CI](https://github.com/WhoSia/KSGT/actions/runs/44866418701)
+- [Drive R9.44 archive](https://drive.google.com/drive/folders/14EERMbvZostjUzWF6QHzksNic8baepfb): four balanced reader forms in each stage, researcher-only key stored separately. Source facts, reader questions and intended audiences were checked against the original 12 R9.34 source works with no mismatches.
+
+**Disposition:** G10-P1 stays OPEN. P2 is a formal name and architecture proposal, not an active stage. Proposed title: **KSGT Generation X G10-P2 — Reader-State-Coupled Korean Writing Architecture: Source-Grounded Discourse Dynamics, Adaptive Realization & Human-Validated Quality–Cost Trade-offs**.
+
+The scientific delta is the update of reader state after each *actually realized* Korean utterance, explicit KEEP/no-op, and same-state, same-model, compute-matched tests with independent real readers. It neither certifies a Transformer replacement nor cancels P1's null/negative results.
+
+The older 295 value in `CURRENT_STAGE.json` is a historical composed baseline (196 legacy + 63 R5–R8 final + Global36), not a cumulative P1 total through R9.44. The four R9.44 forms reuse the same 12 work briefs and independent reader / source-auditor responses remain zero.
+
+
+### 2026-11-21 — G10-P1 bounded-pilot program closure (accepted by project owner)
+
+The original v0.x and R1–R9.44 records above are historical and retain their original dates and evidence levels. The retrospective [R9.44](paper/R9_44_G10_P1_RETROSPECTIVE_P2_NAMING_20261121.md) inventories actual outputs, source provenance corrections, limitations and the two-phase reader packet. This P1 closure is a **program stage transition**, not acceptance of its core superiority hypothesis: guided plans did not yield a proven independent human-quality gain, automatic source-state estimation remains limited, and reader gold is absent. Carry every negative and untested claim into [G10-P2](../g10-p2/RESEARCH_PROGRAM.md) without silently revising old reports. Historical raw packages stay in Drive; open G10-P1 code/metadata remain in Git. 
