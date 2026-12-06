@@ -1,7 +1,7 @@
 {
   "schema": "ksgt.r7.review.v2",
-  "phase": "POST_R7I_DISCOVERY",
-  "date": "2026-11-28",
+  "phase": "POST_R7J_RELATIONAL_REALIZATION",
+  "date": "2026-12-07",
   "axes": [
     "value",
     "novelty",
@@ -88,6 +88,17 @@
       "finals": 8,
       "authority": "NONINDEPENDENT_DEVELOPER_FOCAL_READING",
       "qualityAdvantage": "UNESTABLISHED"
+    },
+    {
+      "id": "R7j",
+      "run": 47702562027,
+      "calls": 8,
+      "tokens": 4526,
+      "direct_tokens": 2107,
+      "relation_tokens": 2419,
+      "finals": 8,
+      "authority": "NONINDEPENDENT_DEVELOPER_FOCAL_READING",
+      "qualityAdvantage": "UNESTABLISHED"
     }
   ],
   "gates": {
@@ -153,7 +164,7 @@
       ],
       "gate": "ACTIONABLE",
       "decision": "RUN_THEORY_FIRST",
-      "reason": "R7i2 reveals plan/draft-first both propagate unsupported assertions; prioritize reversible relations and actual prose, not mandatory stages."
+      "reason": "R7j: relation instruction adds meta-exposition and loses negative observations; pursue native text/context reorganization not another minor prompt sweep."
     },
     {
       "id": "relation_repair",
@@ -223,7 +234,7 @@
       ],
       "gate": "ACTIONABLE",
       "decision": "PARALLEL",
-      "reason": "Three actual pre-2022 Korean technical blog edits inspected; broaden genres and author-revision source evidence without elicited packets."
+      "reason": "R7j native Korean recurring predicate witness and Miall study support context-function analysis; not independent quality gold."
     },
     {
       "id": "joint_branch_generation",
@@ -252,7 +263,21 @@
       "gate": "DEFER",
       "decision": "OPTIONAL_ONLY",
       "reason": "9.60% fewer tokens than two-call plan-first; mixed semantic fidelity, no single-call comparator."
+    },
+    {
+      "id": "mandatory_relation_instruction",
+      "scores": [
+        0.36,
+        0.38,
+        0.39,
+        0.42,
+        0.36,
+        0.95
+      ],
+      "gate": "STOP",
+      "decision": "STOP_SPECIFIC_FORMULATION",
+      "reason": "All four token costs increase, CLIP explicit role narration, LINE unsupported completion, MARK negative observations lost."
     }
   ],
-  "decision": "Native revision traces and expressive/reversible discourse relation theory primary; no mandatory plan/draft-first or fresh human packet. Literature parallel. No P3 promotion."
+  "decision": "Native whole-prose evidence and expressive realization remain primary; one shared paper study note at a time; no mandatory relation prompt, no population quality or rights promotion."
 }
