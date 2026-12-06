@@ -9,14 +9,14 @@ function makeFixtures(){
     entries:[{id:"whole",start:0,known:[],focus:[],need:["entered","opened","read"]}],
     slots:[
       {mustAssert:["entered"],roles:[],candidates:[
-        c("joint","민서와 지우가 들어왔다.",["mina","jiwoo","entered"],[],[],["mina","jiwoo"]),
-        c("shift","지우가 들어왔고 민서도 들어왔다.",["mina","jiwoo","entered"],[],[],["mina"])]},
+        c("joint","김민서 연구원과 지우가 들어왔다.",["mina","jiwoo","entered"],[],[],["mina","jiwoo"]),
+        c("shift","지우가 들어왔고 김민서 연구원도 들어왔다.",["mina","jiwoo","entered"],[],[],["mina"])]},
       {mustAssert:["opened"],roles:[],candidates:[
         c("zero","서류를 펼쳤다.",["opened"],[],["mina"],["mina"]),
-        c("named","기록 담당자인 민서는 서류를 펼쳤다.",["mina","opened"],[],[],["mina"])]},
+        c("named","김민서 연구원은 서류를 펼쳤다.",["mina","opened"],[],[],["mina"])]},
       {mustAssert:["read"],roles:[],candidates:[
         c("zero","첫 줄을 읽었다.",["read"],[],["mina"],["mina"]),
-        c("named","민서는 첫 줄을 읽었다.",["mina","read"],[],[],["mina"])]}
+        c("named","김민서 연구원은 첫 줄을 읽었다.",["mina","read"],[],[],["mina"])]}
     ]
   };
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -36,6 +36,8 @@ function makeFixtures(){
   tests.push(["unlicensed_assertion",unknown,r=>r.dp.status==="ABSTAIN"]);
   const focus=clone(base);focus.slots[0].candidates=[c("invalid","회의가 시작됐다.",["entered"],[],[],["mina"])];
   tests.push(["focus_cannot_create_knowledge",focus,r=>r.dp.status==="ABSTAIN"]);
+  const falseAnnotation=clone(base); falseAnnotation.slots[1].candidates=[c("mislabeled","지우가 서류를 펼쳤다.",["opened"],[],["mina"],["mina"])];
+  tests.push(["known_limitation_false_surface_annotation",falseAnnotation,r=>r.dp.status==="SELECTED"&&r.dp.path[1]==="mislabeled"]);
   const mandatory=clone(base);mandatory.slots[2].roles=["qualification"];
   tests.push(["function_required",mandatory,r=>r.dp.status==="ABSTAIN"]);
   const boundary=clone(base);boundary.slots[0].candidates.reverse();
