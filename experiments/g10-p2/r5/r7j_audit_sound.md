@@ -1,0 +1,2 @@
+# SOUND — the role of a recurrent sound
+Both versions retain clock/score removal/remaining by empty desk; both insert unsupported untouched-white-page description. RELATION tightens an unspecified delay to seconds and closes on a figurative urging rhythm; DIRECT closes on sound filling the room. The new relation is a possible literary interpretation, but it is not demonstrated as richer or preferable and both endings have generic explanatory cadence. No definite claim of character emotion; neither independent preference nor source gold. 529 vs 614 tokens.
