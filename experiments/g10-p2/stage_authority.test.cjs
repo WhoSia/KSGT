@@ -3,7 +3,7 @@ const {test}=require("node:test"),a=require("node:assert/strict"),s=require("../
 
 test("approved G10-P2 title and evidence scope remain open",()=>{
  a.equal(s.current_stage,"G10-P2");
- a.equal(s.status,"OPEN_R7J_DEVELOPMENT_COMPLETE_QUALITY_HOLD");
+ a.equal(s.status,"OPEN_R7K_DEVELOPMENT_COMPLETE_QUALITY_HOLD");
  a.equal(s.official_name,"KSGT Generation X G10-P2 — Reader-State-Coupled Korean Writing Architecture: Source-Grounded Discourse Dynamics, Adaptive Realization & Human-Validated Quality–Cost Trade-offs");
  a.equal(s.canonical_notion_id,"41fef561-cf92-8105-a17b-c0c33a9701bc");
 });
@@ -29,12 +29,12 @@ test("P2 cumulative model calls count R2/R2b/R4a/R4b/R5a/R5b once, never read-on
  a.equal(legacy,340);
  const r=c.r6_call_reconciliation;
  a.equal(r.base_r5i,legacy);
- a.equal(r.runs.length,26);
- a.equal(new Set(r.runs.map(x=>x.run)).size,26);
+ a.equal(r.runs.length,27);
+ a.equal(new Set(r.runs.map(x=>x.run)).size,27);
  a.equal(r.runs.find(x=>x.run===46000261677).id,"R6o");
  a.ok(r.runs.every(x=>Number.isSafeInteger(x.calls)&&x.calls>0));
  a.equal(r.incremental_calls,r.runs.reduce((n,x)=>n+x.calls,0));
- a.equal(r.incremental_calls,351);
+ a.equal(r.incremental_calls,360);
  a.equal(c.real_provider_model_calls,legacy+r.incremental_calls);
  a.equal(s.latest_experiment.newModelCalls,20);
  a.equal(s.latest_experiment.posthocReplayNewModelCalls,0);
@@ -101,8 +101,10 @@ test("P3 proposal and inherited holds do not change stage authority",()=>{
 
  test("research constitution forbids automatic human-recruitment and packet activation",()=>{const p=s.operating_constitution,r=require("./r5/r7_review_current.json");a.equal(p.fresh_recruitment_authorized,false);a.equal(p.elicited_packet_default,false);a.equal(p.reader_packet_status,"HISTORICAL_NOT_FOR_DISTRIBUTION");a.equal(p.cross_disciplinary_theory_required,true);a.equal(p.commit_target_per_substantive_research_loop,30);a.equal(p.extended_research_commit_target,100);a.equal(r.candidates.find(x=>x.id==="reader_outcome_packet").gate,"STOP");a.equal(r.gates.freshRecruitmentAuthorized,false);});
 
-test("R7h scoped live evidence and optional joint branching",()=>{const d=s.historical_r7h_development,r=require("./r5/r7_review_current.json");a.equal(d.r7h_calls,12);a.equal(d.r7h_run,46127879614);a.equal(d.r7h_tokens,d.separate_tokens+d.joint_tokens);a.equal(d.continuations,16);a.equal(d.quality_advantage,"UNESTABLISHED");a.equal(r.candidates.find(x=>x.id==="joint_branch_generation").gate,"DEFER");a.equal(s.current_authority.real_provider_model_calls,691);});
+test("R7h scoped live evidence and optional joint branching",()=>{const d=s.historical_r7h_development,r=require("./r5/r7_review_current.json");a.equal(d.r7h_calls,12);a.equal(d.r7h_run,46127879614);a.equal(d.r7h_tokens,d.separate_tokens+d.joint_tokens);a.equal(d.continuations,16);a.equal(d.quality_advantage,"UNESTABLISHED");a.equal(r.candidates.find(x=>x.id==="joint_branch_generation").gate,"DEFER");a.equal(s.current_authority.real_provider_model_calls,700);});
 
 test("R7i failures are counted but never promoted to complete outputs",()=>{const d=s.historical_r7i_development,c=s.current_authority.r6_call_reconciliation;a.equal(d.r7i_truncated_calls,1);a.equal(d.r7i2_calls,16);a.equal(d.r7i2_tokens,d.plan_tokens+d.draft_tokens);a.equal(d.finals,8);a.equal(c.runs.find(x=>x.id==="R7i").metadata,"FAILED_TRUNCATED_ACTUAL_PROVIDER_RESPONSE_RECEIPT_REPLAY");a.equal(d.quality_advantage,"UNESTABLISHED");});
 
-test("R7j negative prompt result retains the direct rival and study authority",()=>{const d=s.latest_r6_development,c=s.current_authority.r6_call_reconciliation;a.equal(d.r7j_calls,8);a.equal(d.r7j_tokens,d.direct_tokens+d.relation_tokens);a.ok(d.relation_tokens>d.direct_tokens);a.equal(d.finals,8);a.equal(c.runs.find(x=>x.id==="R7j").run,47702562027);a.equal(d.quality_advantage,"UNESTABLISHED");a.equal(s.operating_constitution.passive_study_first,true);a.equal(s.operating_constitution.study_note_authority,"STUDIED_NOT_MODEL_TRAINING");});
+test("R7j negative prompt result retains the direct rival and study authority",()=>{const d=s.historical_r7j_development,c=s.current_authority.r6_call_reconciliation;a.equal(d.r7j_calls,8);a.equal(d.r7j_tokens,d.direct_tokens+d.relation_tokens);a.ok(d.relation_tokens>d.direct_tokens);a.equal(d.finals,8);a.equal(c.runs.find(x=>x.id==="R7j").run,47702562027);a.equal(d.quality_advantage,"UNESTABLISHED");a.equal(s.operating_constitution.passive_study_first,true);a.equal(s.operating_constitution.study_note_authority,"STUDIED_NOT_MODEL_TRAINING");});
+
+test("R7k reader-visible context contrast and finite support scope remain distinct",()=>{const d=s.latest_r6_development,c=s.current_authority.r6_call_reconciliation;a.equal(d.r7k_calls,9);a.equal(d.r7k_tokens,d.given_tokens+d.absent_tokens+d.competing_tokens);a.equal(d.finals,9);a.equal(c.runs.find(x=>x.id==="R7k").run,47703967294);a.equal(d.finite_context_cases,32768);a.equal(d.false_intersection_passes,9424);a.equal(d.quality_advantage,"UNESTABLISHED");});

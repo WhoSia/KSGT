@@ -1,6 +1,6 @@
 {
   "schema": "ksgt.r7.review.v2",
-  "phase": "POST_R7J_RELATIONAL_REALIZATION",
+  "phase": "POST_R7K_READER_CONTEXT",
   "date": "2026-12-07",
   "axes": [
     "value",
@@ -99,6 +99,18 @@
       "finals": 8,
       "authority": "NONINDEPENDENT_DEVELOPER_FOCAL_READING",
       "qualityAdvantage": "UNESTABLISHED"
+    },
+    {
+      "id": "R7k",
+      "run": 47703967294,
+      "calls": 9,
+      "tokens": 4339,
+      "given_tokens": 1516,
+      "absent_tokens": 1355,
+      "competing_tokens": 1468,
+      "finals": 9,
+      "authority": "NONINDEPENDENT_DEVELOPER_FOCAL_READING",
+      "qualityAdvantage": "UNESTABLISHED"
     }
   ],
   "gates": {
@@ -164,7 +176,7 @@
       ],
       "gate": "ACTIONABLE",
       "decision": "RUN_THEORY_FIRST",
-      "reason": "R7j: relation instruction adds meta-exposition and loses negative observations; pursue native text/context reorganization not another minor prompt sweep."
+      "reason": "R7k: supplying actual context alone does not induce economical realization. Develop document-local common ground and selective source-grounded realization rather than generic prompt additions."
     },
     {
       "id": "relation_repair",
@@ -220,7 +232,7 @@
       ],
       "gate": "ACTIONABLE",
       "decision": "PARALLEL",
-      "reason": "Central TXT rebased after concurrent edits, verified 31; newly held Piantadosi and Miall originals inspected; three missing added."
+      "reason": "Piantadosi focused study completed, existing source; current TXT 10 entries, no KSGT additions; one shared note at a time."
     },
     {
       "id": "native_trace_reconstruction",
@@ -234,7 +246,7 @@
       ],
       "gate": "ACTIONABLE",
       "decision": "PARALLEL",
-      "reason": "R7j native Korean recurring predicate witness and Miall study support context-function analysis; not independent quality gold."
+      "reason": "R7k: inspect naturally occurring revision sites and audience assumptions; preserve semantic obligations without universal explicitness preference."
     },
     {
       "id": "joint_branch_generation",
@@ -277,7 +289,21 @@
       "gate": "STOP",
       "decision": "STOP_SPECIFIC_FORMULATION",
       "reason": "All four token costs increase, CLIP explicit role narration, LINE unsupported completion, MARK negative observations lost."
+    },
+    {
+      "id": "automatic_context_economy",
+      "scores": [
+        0.48,
+        0.42,
+        0.48,
+        0.59,
+        0.36,
+        0.92
+      ],
+      "gate": "DEFER",
+      "decision": "NO_DEFAULT_GAIN",
+      "reason": "GIVEN 1516 vs ABSENT 1355 total tokens; 494 vs389 output chars; repeated known facts and unsupported inference, no independently validated gain."
     }
   ],
-  "decision": "Native whole-prose evidence and expressive realization remain primary; one shared paper study note at a time; no mandatory relation prompt, no population quality or rights promotion."
+  "decision": "Native revision/contact and expressive realization remain primary; context-conditioned obligation model is a bounded design aid, not naturalness score or mandatory parser. No P3 promotion."
 }
