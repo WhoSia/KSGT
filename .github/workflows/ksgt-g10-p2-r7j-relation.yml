@@ -1,0 +1,52 @@
+name: KSGT G10-P2 R7j relational realization
+on:
+  push:
+    branches: [research/g10-p2-reader-state-coupled]
+    paths: [.github/workflows/ksgt-g10-p2-r7j-relation.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  realization:
+    if: github.actor == 'WhoSia' && github.ref == 'refs/heads/research/g10-p2-reader-state-coupled' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify provenance and inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .author.login)" = WhoSia
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .committer.login)" = WhoSia
+          if git log -30 --format='%an|%ae|%cn|%ce' | grep -i 'github-actions\[bot\]'; then exit 1; fi
+          test "$(git hash-object experiments/g10-p2/r5/r7j_cases.json)" = d58d175882cdd4112a6d38c12c1b93c20aadbcc0
+          test "$(git hash-object experiments/g10-p2/r5/r7j_prereg.md)" = c8ef9c0d1dc7918df73d7d1f3dd8215e88fcc61f
+          test "$(git hash-object experiments/g10-p2/r5/r7j_prompt.cjs)" = 367d766c545797e9bf18ac3f3fc1949a71891e7c
+          test "$(git hash-object experiments/g10-p2/r5/r7j_runner.cjs)" = 5988d0f0d4e7012f7ca3dfd338bc229afcb3e18c
+          test "$(git hash-object experiments/g10-p2/r5/r7j_runner.test.cjs)" = 3c7e1ea0d8b429de04650f394255455eb3a8a609
+          node --test experiments/g10-p2/r5/r7j_runner.test.cjs
+          node experiments/g10-p2/r5/r7j_runner.cjs --preflight > "$RUNNER_TEMP/r7j-preflight.json"
+      - name: Eight single provider calls
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node experiments/g10-p2/r5/r7j_runner.cjs --execute "$RUNNER_TEMP/r7j-live"
+      - name: Verify receipts
+        run: node experiments/g10-p2/r5/r7j_runner.cjs --verify "$RUNNER_TEMP/r7j-live" > "$RUNNER_TEMP/r7j-analysis.json"
+      - name: Preserve receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksgt-r7j-relation-receipts
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/r7j-live/
+            ${{ runner.temp }}/r7j-preflight.json
+            ${{ runner.temp }}/r7j-analysis.json

@@ -1,0 +1,2 @@
+# MARK — source obligation cannot be traded away for rhetorical emphasis
+DIRECT explicitly keeps mass and humidity unmeasured, preserves comparison and does not establish evaporation. It uses one redundant summary line. RELATION keeps mark and 2mm comparison but omits both unmeasured variables and replaces limitations with meta-explanation of a role transition. This is the strongest negative witness against the procedural instruction. 510 vs 569 tokens.

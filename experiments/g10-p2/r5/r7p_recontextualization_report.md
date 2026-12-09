@@ -1,0 +1,24 @@
+# R7p — Warranted backward reinterpretation vs source reversal
+2026-12-07 KST. R7o HEAD 65c3f039 exact branch match, R1 47709458255 and R5 47709458258 completed success. R5 logs explicitly verify the six R7o tests, 263/263 R5 and 87/87 prior P2 tests passed.
+## Evidence and scope
+[Rapp & Kendeou 2007](https://pubmed.ncbi.nlm.nih.gov/18265617/) abstract actually read: three narrative-comprehension experiments, revision of character trait models not guaranteed, experiment 2 revision conditional on sufficient explanatory refutation. Full paper not obtained; no new PDF custody. Related rereading literature and prior R7j Miall/Kuiken are context, not a fresh full reading. [Lee Hyo-seok, When Buckwheat Flowers Bloom, AKS article](https://encykorea.aks.ac.kr/Article/E0018494) and [Korean Culture Portal](https://www.culture.go.kr/portal/cltKnw/artCont/view.do?cdVal=H&knwldgClsfCd=H341&knwldgSn=7651&menuNo=200022) describe left-handedness as a late clue to a possible kinship, not genetic proof or explicit final certainty. Opening and closing textual details found in online transcription search; did not verify entire edition. No source passage stored here; no rights promotion.
+## Model
+Separate source authority S (nonempty subset of declared possible worlds W) from reader logical evidence support B_t. Each annotated factual assertion p must hold in all source worlds; update B_{t+1}=B_t intersect [[p]]. Do not erase a prior unsupported assertion when a later sentence corrects it. Reported belief and world fact are distinct keys; state changes need time-indexed keys. Reanalysis is a narrowing of support for a probe or exclusion of an explicitly supplied hypothetical initial guess, not proof of an actual reader's belief change. A descriptive clue can fail to entail a purpose; interpretation latitude can remain open. A deadline can require actual assertion or logical recovery by a specified sentence. No scalar aesthetics score. Candidate texts authored in this conversation, not fresh external provider generations.
+## Results
+14 authored passages, 240 independent finite source/support oracle comparisons, 4 malformed-input rejections executed in JS tool runtime. Actual text and annotated claims are preserved in the tests. Finite support oracle compares the conjunction directly against source worlds and expected support. 
+- chair_direct: ADMISSIBLE, first resolution 0, hypothetical guess excluded 0.
+- chair_delayed: ADMISSIBLE, first resolution 3, hypothetical guess excluded 3.
+- chair_clue_only: ADMISSIBLE, first resolution none, hypothetical guess excluded none.
+- chair_false_then_reveal: REJECT_SOURCE, first resolution none, hypothetical guess excluded none.
+- technical_direct: ADMISSIBLE, first resolution 0, hypothetical guess excluded 0.
+- technical_delayed_misses_deadline: REJECT_DEADLINE, first resolution 2, hypothetical guess excluded 2.
+- technical_delayed_no_deadline: ADMISSIBLE, first resolution 2, hypothetical guess excluded 2.
+- critical_open: ADMISSIBLE, first resolution none, hypothetical guess excluded none.
+- critical_forced: REJECT_SOURCE, first resolution none, hypothetical guess excluded none.
+- time_change: ADMISSIBLE, first resolution 1, hypothetical guess excluded none.
+- time_rewrite: REJECT_SOURCE, first resolution none, hypothetical guess excluded none.
+- reported_error_corrected: ADMISSIBLE, first resolution 1, hypothetical guess excluded 1.
+- unattributed_error: REJECT_SOURCE, first resolution none, hypothetical guess excluded none.
+- explicit_vs_entailed: REJECT_DEADLINE, first resolution none, hypothetical guess excluded none.
+## Adversarial conclusions
+Chair: visitor use does not prove original purpose; direct and delayed both admissible; false literal claim then reveal rejected. Technical report: same source-valid delay rejected under an explicit first-sentence disclosure obligation; without deadline admissible, no claim that suspense improves reporting. Film: a possible critical interpretation is not a world fact; exclusive reading rejected when source authority leaves alternatives. Temporal change and correction of an attributed report are different from changing a source fact. The finite closed-world inventory and annotations are trusted; surface errors and omitted alternative readings remain unverified. The code does not infer literary effect or measure surprise. In particular, the film modal reading has no factual claim annotation: not an automatic proof that all non-factual prose is harmless. No actual reader testing or external provider calls, cumulative 700, model training 0. G10-P2 OPEN/QUALITY HOLD/RIGHTS HOLD, P3 proposal only. No Drive/central TXT change; literature acquisition status not verified. Next: independent natural revision and genre-sensitive candidate generation, rather than universal reversal rule.

@@ -1,0 +1,2 @@
+# LINE — a correction may not establish the truth of the first mark
+DIRECT contains awkward case marking and implies a subsequent cutting action; the ending is ambiguous, not a definite observation of cutting. RELATION states the new line is straighter and the wood was actually split; neither is authorized. Both mention changing the marked line after discovering a warped ruler. Explicit relation instruction aggravates an already present tendency toward event completion. 498 vs 593 tokens.

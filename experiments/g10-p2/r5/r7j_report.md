@@ -1,0 +1,12 @@
+# R7j — Relational realization versus strong direct writing
+2026-12-07 KST. Note [Miall & Kuiken 1994](https://app.notion.com/p/42eef561cf928122a9eaca3db4bcec69), pp.390–405 and Tables 1–5, independently studied in shared DB, no model-weight learning. [Native text witness](https://ko.wikisource.org/wiki/운수_좋은_날): recurring light/heavy predicate in changing physical/emotional contexts, also explicit interpretation. Hypothesis does not follow causally from original paper. Four fresh authored works × 2 arms × 1 call, same GPT-OSS120B temperature 0, max 2400, direct strong shared prompt, RELATION adds procedural context-role instruction (no new source facts). Run 47702562027 exact f75050f5f3fa178141c57d4fbbb057fb01ef9ef5, 3/3 native tests, 8/8 provider responses, 4526 tokens. 
+|Work|DIRECT tokens|RELATION tokens|DIRECT nonspace chars|RELATION nonspace chars|
+|---|---:|---:|---:|---:|
+|CLIP|570|643|191|185|
+|LINE|498|593|140|161|
+|SOUND|529|614|156|170|
+|MARK|510|569|187|147|
+|Total|2107|2419|674|663|
+RELATION +14.81% tokens (prompt +280, completion +32), -1.63% chars; all four paired token costs increase. Serial summed latency 2474 vs1980 ms, not parallel wall clock. No evidence of general quality gain. CLIP role change recited explicitly, LINE unlicensed cut and certainty, SOUND both generic, MARK relation arm drops two negative observations, direct preserves. Neither arm universally faithful. No independent source gold/reader ratings/training. 
+Conclusion: STOP this specific mandatory relation-instruction formulation; do not stop contextual relation theory. A discourse relation must be expressed through the changing contextual work of an element, not necessarily narrated as a relation. Next investigate source-grounded context changes and complete-prose differences without adding author-intent narration, using native revision evidence; strong direct baseline retained. No repeated minor prompt sweeps as mainline. P2 stays OPEN quality/rights HOLD, P3 proposal only.
+Custody: artifact 16008744519, 20021 bytes, SHA256 a7f037549fdb9b660a203b373605c06c96121823737daffa8fb36775ec8aebe0, Drive 1CM2wgLho9U4qsa30pLRMkv3L6fz4s_cZ. Cold download digest matches provider; 20 CRC entries; independent Python replay 8 source/prompt/text hashes and token totals, manifest SHA 5cc861f2c86ae6ff4a26f819f48c96ff7b8f38d5393c0a16cc15fcd68fa1b666. Wrapper receipts, not raw HTTP. Cumulative 683+8=691. Central ledger checked at 14 entries; no KSGT pending, no new intake. No deletion or overwrite needed. Study note only one paper.
