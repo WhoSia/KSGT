@@ -1,5 +1,7 @@
 # KSGT P58 — Cited + New Literature, Drive Custody Audit (2026-10-09)
 
+> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This 2026-10-09 audit is updated below with the live 2026-12-23 custody status.
+
 **Scope:** 48 paper records; 25 independent original PDFs confirmed already in Drive, 5 licensed OA original PDFs obtained and verified inside new intake ZIP, 18 publisher/source listings found but *no independent Drive PDF file* in bounded title/DOI search.
 
 **Rule:** Title/DOI search misses DO NOT assert paper is absent from the entire Drive. Native Docs, combined proceedings, and contents buried in ZIPs may contain mentions; source access/redistribution rights remain separate from metadata discovery. Do not duplicate confirmed canonical files. **No upload of restricted copyrighted manuscripts.**
@@ -62,3 +64,12 @@
 
 ## P58 source-to-experiment precommit
 Read [Shin 2017](https://doi.org/10.5334/gjgl.143) to separate referential true-partitives from kind-denoting pseudo-partitive/quantitative structures, *not* to claim this paper gold-labels the word `그중`. [Song 2021](https://doi.org/10.17002/sil..60.202107.89) analyzes an **adjacent internally headed relative-clause** subtype with 'among' substitution; does not license converting that diagnostic into direct partitive gold. The already-owned [Ham 2026](https://drive.google.com/file/d/1q_1MyyChyI4_h1ErQsNS1g4ttHiZuzaK/view), [Roh et al. 2005](https://drive.google.com/file/d/1NU0FFg_k0HGJqaCiHlAJpWS81XuL-JaC/view), and [Choe 2021](https://drive.google.com/file/d/1cKp51GEWKfzr99WDHUA7geX4fkbVNWBd/view) PDFs were **actually read** this turn: Korean information structure should be context-first, zero reference depends on discourse center transitions, and null/overt pronoun choices cannot be reduced to bare textual proximity. The five new English-language style-evaluation PDFs are relevant method donors, **not Korean referential gold**.
+
+## 2026-12-23 Drive-ledger sync status
+
+Re-check of the 18 "NO_INDEPENDENT_DRIVE_PDF_FOUND_IN_BOUNDED_NAME_DOI_SEARCH" rows against live Drive holdings:
+
+- **ACQUIRED (6):** Shin (2017) `10_PAPERS` `1XNcEqQz1A8L_jUdMkl2GhiQxcsnjkqxl`; Song (2021) `10_PAPERS` `1zLdTG3JPG6Y1QT-UYEaUDwMT8FtJ8eGK`; Park et al. (2024) `10_PAPERS` `1p3jcJgkhQwjybFx4uvNqPGXMbA73_JEa`; "2026 Korean honorific comparison" (Jung & Kim 2025, same title) `10_PAPERS` `15CPRZEamvhVdWaN1FrTJNUlzqI9WcQz9`; Grosz, Joshi & Weinstein (1995) `10_PAPERS` `1Z1ZUdh9feLhJsvHiqdhOqFD_i5pb0dU9`; Krahmer & van Deemter (2012) `10_PAPERS` `1mBmivQAA8ZsDbXUmw0wNPGSwcz3yVXRQ`.
+- **NEW_MISSING → Drive ledger (12):** Shin, Kwon & Mun (2026) → [027]; Yang et al. (2024) → [028]; Grosz & Sidner (1986) → [029]; Gundel, Hedberg & Zacharski (1993) → [030]; Prince (1981) → [031]; Kim Kwang-Hee (2011) → [032]; Kang Chang-seok (2016) → [033]; Kim Kyu-hyun (2008) → [034]; Kwon Jongil (2024) → [035]; Park & Yeon (2023) → [036]; Kim, Ra & Lim (2021) → [037]; Sidner (1981) → [038].
+- **Direct rivals in G10-P1 (`GLOBAL_WRITING_PROGRAM_R1_20261105.md`) → Drive ledger:** Sun et al. (2026) IS-CoT → [039]; Wu et al. (2025) LongGenBench → [040].
+- The 5 `NEWLY_ACQUIRED_OPEN_ACCESS_IN_ZIP_00_INTAKE` entries (Cheng et al. 2025; Briakou et al. 2021; Mir et al. 2019; Mukherjee et al. 2025; Ostheimer et al. 2024) and the 25 `CONFIRMED_EXISTING_DRIVE_PDF` entries are unchanged (ACQUIRED).
