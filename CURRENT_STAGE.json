@@ -669,8 +669,8 @@
     "using synthetic or model-self judgments as independent Korean human preference",
     "deleting historical G9 evidence"
   ],
-  "next_scientific_action": "Treat R9.23 actual model outputs as exposed development. Replace verbose incorrect LLM critique with compact source-linked issue hypotheses and compare strong direct / generic / context interventions at controlled provider budgets, then independent Korean readers on unseen works.",
-  "current_substage": "G10-P1 R9.23 — ACTUAL GROQ SHARED-DRAFT ROLE-SEPARATED KOREAN DEVELOPMENT",
+  "next_scientific_action": "Run the R9.24 compact source-linked issue hypothesis four-arm slate on the three exposed development works with an authorized Groq budget, check the preregistered refutation conditions F1-F5 against the R9.23 critique-plus-edit token totals, then use independent Korean readers on unseen works.",
+  "current_substage": "G10-P1 R9.24 — COMPACT SOURCE-LINKED ISSUE HYPOTHESIS GATE (OFFLINE HARNESS; LIVE RUN NOT AUTHORIZED)",
   "latest_experiment": {
     "identifier": "G10-P1 R9.23",
     "status": "REAL_GROQ_12_STAGE_OUTPUTS_COMPLETE_AFTER_ONE_TRUNCATED_RETRY_NO_HUMAN_GOLD",
@@ -692,6 +692,18 @@
     "replayArchiveDriveId": "1bgr-sKttH7BtHktcoJD-aOIwQQLOpH3m",
     "report": "experiments/g10-p1/paper/R9_23_REAL_GROQ_PROSE_RECOVERY_AND_MULTI_ROLE_REVISION_20261110.md",
     "note": "Generic edit and critic-conditioned edit use the same original draft, but 1-call vs 2-call edit comparison is not compute matched or independently quality rated."
+  },
+  "latest_offline_mechanism": {
+    "identifier": "G10-P1 R9.24",
+    "status": "OFFLINE_HARNESS_AND_MOCK_TESTS_ONLY_NO_NEW_MODEL_CALLS",
+    "prereg": "experiments/g10-p1/paper/R9_24_COMPACT_SOURCE_LINKED_ISSUE_HYPOTHESIS_PREREG_20261225.md",
+    "report": "experiments/g10-p1/paper/R9_24_COMPACT_ISSUE_HYPOTHESIS_HARNESS_20261225.md",
+    "gate": "experiments/g10-p1/r924_issue_hypothesis_v01.cjs",
+    "runner": "experiments/g10-p1/r924_budgeted_arm_runner_v01.cjs",
+    "newModelCalls": 0,
+    "independentNewReaderRatings": 0,
+    "nodeTestsPassed": "523_OF_523",
+    "note": "Deterministic gate and budgeted four-arm runner are tested with mocks only; the live Groq slate is not executed and no quality claim exists."
   },
   "provider_connectivity": {
     "codeStatus": "ACTUAL_GROQ_API_PASS_GPTOSS20B_120B_QWEN27B_MULTISEED_AND_RAW_SOURCE",
