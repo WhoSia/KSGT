@@ -34,6 +34,13 @@ The runner reuses the exact R9.23 generic prompt (`r923.messages(t,'GENERIC_REVI
 - Dry-run prompt size with one accepted hypothesis on the same synthetic draft: compact arm prompt is **+277 / +277 / +452 characters** over the R9.23 generic prompt for `DEV_WATER_01` / `DEV_NOTICE_01` / `DEV_SCENE_01` (instruction text plus the compact block; no padding).
 - Mocked full slate: 12 provider calls (3 works × 0 + 1 + 1 + 2), one shared draft hash for every arm, token totals 0 / 840 / 840 / 1,320 with the mock usage, and zero-accepted paths skipping their edit call (one call instead of two, or zero calls for the compact one-call arm).
 
+### Actual R9.23 critique archive replay (FACT, local; raw text not committed)
+
+- Read-only download of Drive file `1jcrvtyllt6rjxSVJ1DGq2HWWhUfOF_q6` (`R923_COMPLETED_13_ATTEMPTS_12_STAGES.zip`, 11,579 bytes; `r923_complete.json` 68,178 bytes).
+- Token totals match the R9.23 report: generic edits 1,281 / 930 / 1,015; diagnosis plus contextual edit 4,173 / 2,677 / 2,905 (3.26× / 2.88× / 2.86× the generic edit).
+- The three actual critiques are 1,545 / 1,083 / 1,504 characters and 19 / 27 / 26 lines. `parseDiagnosis` rejects all three as `DIAGNOSIS_JSON_INVALID`; the R9.23 critic never emitted the structured format the R9.24 gate requires.
+- `DEV_SCENE_01` critique item 1 is the rain claim itself (`비가 내리는 오후` vs `비가 오는 오후`). Its structured equivalent is withheld at 0.667 bigram overlap, while the unfounded `책 냄새` detail is accepted at 0.000. The gate works on what a live R9.24 diagnosis would have to emit; whether the 20B model can emit that JSON within 420 completion tokens is untested.
+
 ## What is not established
 
 - No Groq call was made in R9.24; all live numbers are pending. The three works are exposed development, not holdout.
