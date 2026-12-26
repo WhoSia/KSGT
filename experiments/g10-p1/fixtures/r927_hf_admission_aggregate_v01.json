@@ -1,0 +1,756 @@
+{
+  "schema": "ksgt.r927.hf-corpus-admission-aggregate.v1",
+  "manifestSchema": "ksgt.r927.hf-corpus-candidate-manifest.v1",
+  "manifestSha256": "86404d668362592ef03d3801d81c7bf489b0b7668995206144a4a3ca878326f4",
+  "rule": {
+    "permissiveLicenses": [
+      "apache-2.0",
+      "cc-by-2.0",
+      "cc-by-3.0",
+      "cc-by-4.0",
+      "cc-by-sa-3.0",
+      "cc-by-sa-4.0",
+      "cc0-1.0",
+      "mit"
+    ],
+    "admittedSourceKinds": [
+      "HUMAN_AUTHORED_PUBLIC_DOMAIN",
+      "HUMAN_SUMMARY",
+      "HUMAN_WRITTEN"
+    ],
+    "allowedTermsRisk": [
+      "ATTRIBUTION_OR_SHAREALIKE",
+      "NONE"
+    ],
+    "maxConfigBytes": 53687091200
+  },
+  "candidateCount": 12,
+  "counts": {
+    "ADMIT_METHOD_DEV": 3,
+    "HOLD": 7,
+    "REJECT": 2
+  },
+  "rows": [
+    {
+      "id": "bltlab/lr-sum",
+      "decision": "ADMIT_METHOD_DEV",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "id": "wikimedia/wikipedia",
+      "decision": "ADMIT_METHOD_DEV",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "id": "werty1248/Korean-1930-Novel-Scene-Summarize",
+      "decision": "ADMIT_METHOD_DEV",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "id": "HPLT/HPLT2.0_cleaned",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "WARN",
+          "code": "CONFIG_TOO_LARGE"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "CONFIG_TOO_LARGE"
+      ]
+    },
+    {
+      "id": "coastral/korean-writing-style-instruct",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "WARN",
+          "code": "SYNTHETIC_OR_MIXED_PROVENANCE"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "SYNTHETIC_OR_MIXED_PROVENANCE",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "heegyu/open-korean-instructions",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "WARN",
+          "code": "LANGUAGE_TAG_UNVERIFIED"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "WARN",
+          "code": "SYNTHETIC_OR_MIXED_PROVENANCE"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "PASS"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "LANGUAGE_TAG_UNVERIFIED",
+        "SYNTHETIC_OR_MIXED_PROVENANCE",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "heegyu/korean-petitions",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "WARN",
+          "code": "LANGUAGE_TAG_UNVERIFIED"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "LANGUAGE_TAG_UNVERIFIED",
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "daekeun-ml/naver-news-summarization-ko",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "lcw99/wikipedia-korean-20240501",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "eliceai/korean-webtext-edu",
+      "decision": "HOLD",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "WARN",
+          "code": "ROWS_UNVERIFIED"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "ROWS_UNVERIFIED",
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "seyoungsong/Open-Korean-Historical-Corpus",
+      "decision": "REJECT",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "FAIL",
+          "code": "LICENSE_NOT_ALLOWLISTED"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "PASS"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "WARN",
+          "code": "ROWS_UNVERIFIED"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "PASS"
+        }
+      ],
+      "reasons": [
+        "LICENSE_NOT_ALLOWLISTED",
+        "ROWS_UNVERIFIED",
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS"
+      ]
+    },
+    {
+      "id": "hanjunlee/KoreanPartyPressRelease",
+      "decision": "REJECT",
+      "checks": [
+        {
+          "rule": "LICENSE_ALLOWLIST",
+          "status": "PASS"
+        },
+        {
+          "rule": "LICENSE_EVIDENCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "OPEN_ACCESS",
+          "status": "FAIL",
+          "code": "GATED_OR_PRIVATE"
+        },
+        {
+          "rule": "KOREAN_LANGUAGE",
+          "status": "PASS"
+        },
+        {
+          "rule": "REVISION_PIN",
+          "status": "PASS"
+        },
+        {
+          "rule": "ROW_COUNT",
+          "status": "WARN",
+          "code": "ROWS_UNVERIFIED"
+        },
+        {
+          "rule": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "rule": "TERMS_RISK",
+          "status": "WARN",
+          "code": "TERMS_RISK_OPEN"
+        },
+        {
+          "rule": "CONFIG_SIZE",
+          "status": "PASS"
+        },
+        {
+          "rule": "ADMITTED_FIELDS",
+          "status": "WARN",
+          "code": "NO_ADMITTED_FIELDS"
+        },
+        {
+          "rule": "AI_ANNOTATION_BOUNDARY",
+          "status": "PASS"
+        },
+        {
+          "rule": "PROBE_ROW",
+          "status": "WARN",
+          "code": "PROBE_ROW_UNAVAILABLE"
+        }
+      ],
+      "reasons": [
+        "GATED_OR_PRIVATE",
+        "ROWS_UNVERIFIED",
+        "TERMS_RISK_OPEN",
+        "NO_ADMITTED_FIELDS",
+        "PROBE_ROW_UNAVAILABLE"
+      ]
+    }
+  ],
+  "liveCalls": 0,
+  "rawTextIncluded": false
+}
