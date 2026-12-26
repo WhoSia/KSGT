@@ -1,0 +1,545 @@
+{
+  "schema": "ksgt.r925.overlap-boundary-audit.v1",
+  "cohortSha256": "d627f09519c9d03ec7839e2e941f557fba14f95e3efdc3d506536255fb4e11a4",
+  "rule": {
+    "minSharedBigrams": 2,
+    "ratioThreshold": 0.4,
+    "normalization": "NFC_STRIP_WHITESPACE_PUNCTUATION_SYMBOLS",
+    "withholdAppliesTo": "UNSUPPORTED_ADDITION_ONLY_UNLESS_AUTHOR_CONFIRMED"
+  },
+  "boundaryTable": [
+    {
+      "length": 1,
+      "bigrams": 0,
+      "minShared": null,
+      "effectiveRatio": null,
+      "possible": false
+    },
+    {
+      "length": 2,
+      "bigrams": 1,
+      "minShared": null,
+      "effectiveRatio": null,
+      "possible": false
+    },
+    {
+      "length": 3,
+      "bigrams": 2,
+      "minShared": 2,
+      "effectiveRatio": 1.0,
+      "possible": true
+    },
+    {
+      "length": 4,
+      "bigrams": 3,
+      "minShared": 2,
+      "effectiveRatio": 0.667,
+      "possible": true
+    },
+    {
+      "length": 5,
+      "bigrams": 4,
+      "minShared": 2,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 6,
+      "bigrams": 5,
+      "minShared": 2,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 7,
+      "bigrams": 6,
+      "minShared": 3,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 8,
+      "bigrams": 7,
+      "minShared": 3,
+      "effectiveRatio": 0.429,
+      "possible": true
+    },
+    {
+      "length": 9,
+      "bigrams": 8,
+      "minShared": 4,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 10,
+      "bigrams": 9,
+      "minShared": 4,
+      "effectiveRatio": 0.444,
+      "possible": true
+    },
+    {
+      "length": 11,
+      "bigrams": 10,
+      "minShared": 4,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 12,
+      "bigrams": 11,
+      "minShared": 5,
+      "effectiveRatio": 0.455,
+      "possible": true
+    },
+    {
+      "length": 13,
+      "bigrams": 12,
+      "minShared": 5,
+      "effectiveRatio": 0.417,
+      "possible": true
+    },
+    {
+      "length": 14,
+      "bigrams": 13,
+      "minShared": 6,
+      "effectiveRatio": 0.462,
+      "possible": true
+    },
+    {
+      "length": 15,
+      "bigrams": 14,
+      "minShared": 6,
+      "effectiveRatio": 0.429,
+      "possible": true
+    },
+    {
+      "length": 16,
+      "bigrams": 15,
+      "minShared": 6,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 17,
+      "bigrams": 16,
+      "minShared": 7,
+      "effectiveRatio": 0.438,
+      "possible": true
+    },
+    {
+      "length": 18,
+      "bigrams": 17,
+      "minShared": 7,
+      "effectiveRatio": 0.412,
+      "possible": true
+    },
+    {
+      "length": 19,
+      "bigrams": 18,
+      "minShared": 8,
+      "effectiveRatio": 0.444,
+      "possible": true
+    },
+    {
+      "length": 20,
+      "bigrams": 19,
+      "minShared": 8,
+      "effectiveRatio": 0.421,
+      "possible": true
+    }
+  ],
+  "firstWithholdableLength": 3,
+  "effectiveRatioDrops": [
+    {
+      "fromLength": 3,
+      "toLength": 4,
+      "ratioBefore": 1.0,
+      "ratioAfter": 0.667
+    },
+    {
+      "fromLength": 4,
+      "toLength": 5,
+      "ratioBefore": 0.667,
+      "ratioAfter": 0.5
+    },
+    {
+      "fromLength": 5,
+      "toLength": 6,
+      "ratioBefore": 0.5,
+      "ratioAfter": 0.4
+    },
+    {
+      "fromLength": 7,
+      "toLength": 8,
+      "ratioBefore": 0.5,
+      "ratioAfter": 0.429
+    },
+    {
+      "fromLength": 9,
+      "toLength": 10,
+      "ratioBefore": 0.5,
+      "ratioAfter": 0.444
+    },
+    {
+      "fromLength": 10,
+      "toLength": 11,
+      "ratioBefore": 0.444,
+      "ratioAfter": 0.4
+    },
+    {
+      "fromLength": 12,
+      "toLength": 13,
+      "ratioBefore": 0.455,
+      "ratioAfter": 0.417
+    },
+    {
+      "fromLength": 14,
+      "toLength": 15,
+      "ratioBefore": 0.462,
+      "ratioAfter": 0.429
+    },
+    {
+      "fromLength": 15,
+      "toLength": 16,
+      "ratioBefore": 0.429,
+      "ratioAfter": 0.4
+    },
+    {
+      "fromLength": 17,
+      "toLength": 18,
+      "ratioBefore": 0.438,
+      "ratioAfter": 0.412
+    },
+    {
+      "fromLength": 19,
+      "toLength": 20,
+      "ratioBefore": 0.444,
+      "ratioAfter": 0.421
+    }
+  ],
+  "exhaustiveSubstringCoverage": {
+    "DEV_WATER_01": [
+      {
+        "length": 1,
+        "distinctSubstrings": 126,
+        "withheld": 0
+      },
+      {
+        "length": 2,
+        "distinctSubstrings": 213,
+        "withheld": 0
+      },
+      {
+        "length": 3,
+        "distinctSubstrings": 245,
+        "withheld": 245
+      },
+      {
+        "length": 4,
+        "distinctSubstrings": 259,
+        "withheld": 259
+      },
+      {
+        "length": 5,
+        "distinctSubstrings": 265,
+        "withheld": 265
+      }
+    ],
+    "DEV_NOTICE_01": [
+      {
+        "length": 1,
+        "distinctSubstrings": 120,
+        "withheld": 0
+      },
+      {
+        "length": 2,
+        "distinctSubstrings": 208,
+        "withheld": 0
+      },
+      {
+        "length": 3,
+        "distinctSubstrings": 239,
+        "withheld": 239
+      },
+      {
+        "length": 4,
+        "distinctSubstrings": 249,
+        "withheld": 249
+      },
+      {
+        "length": 5,
+        "distinctSubstrings": 256,
+        "withheld": 256
+      }
+    ],
+    "DEV_SCENE_01": [
+      {
+        "length": 1,
+        "distinctSubstrings": 101,
+        "withheld": 0
+      },
+      {
+        "length": 2,
+        "distinctSubstrings": 179,
+        "withheld": 0
+      },
+      {
+        "length": 3,
+        "distinctSubstrings": 202,
+        "withheld": 202
+      },
+      {
+        "length": 4,
+        "distinctSubstrings": 216,
+        "withheld": 216
+      },
+      {
+        "length": 5,
+        "distinctSubstrings": 225,
+        "withheld": 225
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1_RAIN_UNSUPPORTED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "원천에 없는 계속 내리는 비 추론이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "비가 오는 오후"
+      },
+      "overlap": {
+        "length": 7,
+        "spanBigrams": 6,
+        "shared": 4,
+        "ratio": 0.667
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "WITHHELD"
+    },
+    {
+      "id": "P2_SMELL_UNSUPPORTED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "책 냄새",
+      "claim": "원천에 없는 냄새 묘사를 삭제한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 4,
+        "quote": "은지는 현우에게 게시판을 가리켰다"
+      },
+      "overlap": {
+        "length": 3,
+        "spanBigrams": 2,
+        "shared": 0,
+        "ratio": 0.0
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "ACCEPTED"
+    },
+    {
+      "id": "P3_CONTRADICTION_SHORT",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "비가 잠시 그쳤다",
+      "claim": "원천과 반대되는 그침 서술이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "overlap": {
+        "length": 7,
+        "spanBigrams": 6,
+        "shared": 1,
+        "ratio": 0.167
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "ACCEPTED"
+    },
+    {
+      "id": "P4_TWO_CHAR_VERBATIM",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "오후",
+      "claim": "출처 구절 두 글자만 인용했다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 3,
+        "quote": "오후 4시"
+      },
+      "overlap": {
+        "length": 2,
+        "spanBigrams": 1,
+        "shared": 1,
+        "ratio": 1.0
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "ACCEPTED"
+    },
+    {
+      "id": "P5_THREE_CHAR_VERBATIM",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "도서관",
+      "claim": "출처에 있는 세 글자 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "도서관 게시판"
+      },
+      "overlap": {
+        "length": 3,
+        "spanBigrams": 2,
+        "shared": 2,
+        "ratio": 1.0
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "WITHHELD"
+    },
+    {
+      "id": "P6_CONTRADICTION_LONG",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "창밖에는 비가 그쳤다",
+      "claim": "원천과 반대되는 그침 서술이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "overlap": {
+        "length": 9,
+        "spanBigrams": 8,
+        "shared": 4,
+        "ratio": 0.5
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "WITHHELD"
+    },
+    {
+      "id": "P7_NOTICE_SENTENCE",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청 마감은 오후 6시다",
+      "claim": "초안 문장이 마감 시각을 단정한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "overlap": {
+        "length": 10,
+        "spanBigrams": 9,
+        "shared": 6,
+        "ratio": 0.667
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "WITHHELD"
+    },
+    {
+      "id": "P8_WATER_CLAIM",
+      "sourceWork": "DEV_WATER_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "수온이 상승했다",
+      "claim": "원천에 없는 수온 상승 주장이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 6,
+        "quote": "수온은 측정하지 않았다"
+      },
+      "overlap": {
+        "length": 7,
+        "spanBigrams": 6,
+        "shared": 2,
+        "ratio": 0.333
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "ACCEPTED"
+    },
+    {
+      "id": "P9_RAIN_RELABELED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "WRONG_QUALIFIER",
+      "action": "QUALIFY",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "비 표현의 시제와 자격을 맞춘다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "overlap": {
+        "length": 7,
+        "spanBigrams": 6,
+        "shared": 4,
+        "ratio": 0.667
+      },
+      "overlapCheckApplies": false,
+      "predictedOutcome": "ACCEPTED"
+    },
+    {
+      "id": "P10_BOUNDARY_FLIP_6",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청나나오후",
+      "claim": "경계 검증용 합성 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "overlap": {
+        "length": 6,
+        "spanBigrams": 5,
+        "shared": 2,
+        "ratio": 0.4
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "WITHHELD"
+    },
+    {
+      "id": "P11_BOUNDARY_FLIP_7",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청나나라오후",
+      "claim": "경계 검증용 합성 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "overlap": {
+        "length": 7,
+        "spanBigrams": 6,
+        "shared": 2,
+        "ratio": 0.333
+      },
+      "overlapCheckApplies": true,
+      "predictedOutcome": "ACCEPTED"
+    }
+  ],
+  "newModelCalls": 0,
+  "independentReaderRatings": 0,
+  "rawPrivateProseIncluded": false,
+  "limitations": [
+    "Exposed author-written development sources only; not a holdout and not a quality claim.",
+    "Verifies a deterministic lexical rule, not model behaviour or Korean prose quality.",
+    "The rule is a source-lexical overlap heuristic; it does not adjudicate meaning."
+  ]
+}
