@@ -19,14 +19,18 @@ function gateFor(row){
   hypotheses:[{id:row.id,kind:row.kind,action:row.action,draftSpan:row.draftSpan,claim:row.claim,sourceRef:row.sourceRef}]};
  return H.gate(proposal,task,probeDraft(row.draftSpan));
 }
+function minSharedForLength(bigrams){
+ const minBigrams=Math.min(bigrams,20);
+ if(minBigrams<V.V2.minMinBigrams)return null;
+ for(let s=V.V2.minSharedBigrams;s<=bigrams;s++){
+  if(Number((s/minBigrams).toFixed(3))>=V.V2.coefficient)return s;
+ }
+ return null;
+}
 function freshBoundaryV2(maxLength){
  const rows=[];
  for(let length=1;length<=maxLength;length++){
-  const bigrams=length-1,minBigrams=Math.min(bigrams,20);
-  let need=null;
-  for(let s=0;s<=bigrams;s++){
-   if(minBigrams>=V.V2.minMinBigrams&&s>=V.V2.minSharedBigrams&&Number((s/minBigrams).toFixed(3))>=V.V2.coefficient){need=s;break;}
-  }
+  const bigrams=length-1,minBigrams=Math.min(bigrams,20),need=minSharedForLength(bigrams);
   rows.push({length,bigrams,minBigrams,minShared:need,
    effectiveCoefficient:need===null?null:Number((need/minBigrams).toFixed(3)),possible:need!==null});
  }
