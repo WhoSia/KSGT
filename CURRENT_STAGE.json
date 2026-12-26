@@ -181,8 +181,8 @@
     "using synthetic or model-self judgments as independent Korean human preference",
     "deleting historical G9 evidence"
   ],
-  "next_scientific_action": "With separate authorization and a provisioned GROQ_API_KEY, run the R9.24 compact source-linked issue hypothesis four-arm slate on the three exposed development works, report each withheld item with its overlap counts and the R9.25 boundary table, and count F4 only when an author adjudicates the withheld span as source-supported; then use independent Korean readers on unseen works.",
-  "current_substage": "G10-P1 R9.25 — OVERLAP PRECHECK BOUNDARY VERIFICATION (OFFLINE; LIVE RUN NOT AUTHORIZED)",
+  "next_scientific_action": "With separate authorization and a provisioned GROQ_API_KEY, run the R9.24 compact source-linked issue hypothesis four-arm slate on the three exposed development works, report each withheld item with its overlap counts and the R9.25 boundary table, and count F4 only when an author adjudicates the withheld span as source-supported; before the live slate, decide whether to adopt a precheck rule (the R9.26 candidate v2 was tested offline only and its character-vs-bigram length floor is open) and whether to download the R9.27-admitted Hugging Face candidates (lr-sum kor, wikimedia/wikipedia 20231101.ko, 1930 novel text only) in an authorized round for method development; then use independent Korean readers on unseen works.",
+  "current_substage": "G10-P1 R9.27 — HF KOREAN CORPUS ADMISSION GATE + R9.26 PRECHECK v2 CANDIDATE (OFFLINE; LIVE RUN NOT AUTHORIZED)",
   "latest_experiment": {
     "identifier": "G10-P1 R9.23",
     "status": "REAL_GROQ_12_STAGE_OUTPUTS_COMPLETE_AFTER_ONE_TRUNCATED_RETRY_NO_HUMAN_GOLD",
@@ -206,19 +206,26 @@
     "note": "Generic edit and critic-conditioned edit use the same original draft, but 1-call vs 2-call edit comparison is not compute matched or independently quality rated."
   },
   "latest_offline_mechanism": {
-    "identifier": "G10-P1 R9.25",
-    "status": "OFFLINE_VERIFICATION_ONLY_NO_NEW_MODEL_CALLS",
-    "prereg": "experiments/g10-p1/paper/R9_25_OVERLAP_PRECHECK_BOUNDARY_PREREG_20261226.md",
-    "report": "experiments/g10-p1/paper/R9_25_OVERLAP_PRECHECK_BOUNDARY_VERIFICATION_20261226.md",
-    "audit": "experiments/g10-p1/r925_overlap_boundary_audit.py",
-    "crossCheckTest": "experiments/g10-p1/r925_overlap_boundary_fixture.test.cjs",
-    "aggregate": "experiments/g10-p1/fixtures/r925_overlap_boundary_aggregate_v01.json",
+    "identifier": "G10-P1 R9.27",
+    "status": "OFFLINE_GATE_AND_METADATA_ONLY_NO_NEW_MODEL_CALLS",
+    "prereg": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_PREREG_20261226.md",
+    "report": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_VERIFICATION_20261226.md",
+    "gate": "experiments/g10-p1/r927_hf_corpus_admission_v01.cjs",
+    "manifest": "experiments/g10-p1/fixtures/r927_hf_candidate_manifest_v01.json",
+    "aggregate": "experiments/g10-p1/fixtures/r927_hf_admission_aggregate_v01.json",
     "newModelCalls": 0,
     "independentNewReaderRatings": 0,
-    "nodeTestsPassed": "530_OF_530",
-    "pythonTestsPassed": "14_OF_14",
-    "ciRun": 51902364191,
-    "note": "The R9.24 lexical-overlap precheck withholds every 3-5 character source substring, never a 1-2 character span, flips outcome with one added character, applies only to UNSUPPORTED_ADDITION, and its F4 rain case is a spelling-overlap fact rather than semantic discrimination; the live slate remains unauthorized."
+    "nodeTestsPassed": "554_OF_554",
+    "pythonTestsPassed": "30_OF_30",
+    "note": "Metadata-only admission gate for 12 public Hugging Face Korean corpus candidates: 3 ADMIT_METHOD_DEV (bltlab/lr-sum kor, wikimedia/wikipedia 20231101.ko, werty1248 Korean-1930-Novel-Scene-Summarize text only), 7 HOLD, 2 REJECT; no text ingested, no training permission.",
+    "r926PrecheckV2": {
+      "identifier": "G10-P1 R9.26",
+      "prereg": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_PREREG_20261226.md",
+      "report": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_VERIFICATION_20261226.md",
+      "candidate": "experiments/g10-p1/r926_precheck_v2_candidate.cjs",
+      "aggregate": "experiments/g10-p1/fixtures/r926_precheck_v2_aggregate_v01.json",
+      "note": "Cited-quote, source-linked kind, length-floored candidate precheck v2: closes the label bypass for the same cited quote (P12/P13), raises the first withholdable span from 3 to 5, coefficient band [0.50,0.60] with 7 drops; E7 partly refuted (DEV_WATER_01 length-5 packet coverage 261/265 because of the distinct-bigram floor); frozen R9.24 gate unchanged."
+    }
   },
   "provider_connectivity": {
     "codeStatus": "ACTUAL_GROQ_API_PASS_GPTOSS20B_120B_QWEN27B_MULTISEED_AND_RAW_SOURCE",
