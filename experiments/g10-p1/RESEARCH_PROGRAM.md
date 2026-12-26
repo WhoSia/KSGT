@@ -66,4 +66,4 @@ No Groq network requests or independent reader judgments have been performed by 
 
 ### Preservation / authority
 
-Generation IX's entire exact previous CURRENT_STAGE snapshot is archived under `historical_g9_final_snapshot` in current root `CURRENT_STAGE.json`; old files and Git history preserved. The G9 latest scientifically closed stage remains G9-P58. G9-P59/P60 and P64 exploratory hypotheses were programmatically closed **without invented PASS results**. Human-authored Git commits only; CI cannot commit/push/merge/tag.
+Generation IX's entire exact previous CURRENT_STAGE snapshot is archived at `artifacts/g9_final_snapshot_20261103.json` and pointed to by `historical_g9_final_snapshot` in current root `CURRENT_STAGE.json`; old files and Git history preserved. The G9 latest scientifically closed stage remains G9-P58. G9-P59/P60 and P64 exploratory hypotheses were programmatically closed **without invented PASS results**. Human-authored Git commits only; CI cannot commit/push/merge/tag.
