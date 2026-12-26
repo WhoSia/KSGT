@@ -1,0 +1,1135 @@
+{
+  "schema": "ksgt.r928.flattening-guard-aggregate.v1",
+  "sourceSchema": "ksgt.r923.real-groq-pipeline.v1",
+  "model": "openai/gpt-oss-20b",
+  "documentCount": 9,
+  "newModelCalls": 0,
+  "rawTextIncluded": false,
+  "thresholds": {
+    "sentenceCvWarn": 0.35,
+    "sentenceCvFail": 0.25,
+    "minSentencesForCv": 5,
+    "paragraphCvWarn": 0.2,
+    "minParagraphs": 3,
+    "shortMaxWords": 8,
+    "shortRunWarn": 2,
+    "shortRunFail": 3,
+    "shortShareFail": 0.45,
+    "paragraphEndRunWarn": 2,
+    "paragraphEndRunFail": 3,
+    "endingWindow": 5,
+    "endingWindowDistinctWarn": 2,
+    "endingRunWarn": 3,
+    "compressionWarn": 0.6,
+    "compressionFail": 0.5
+  },
+  "documents": [
+    {
+      "sourceWork": "DEV_WATER_01",
+      "stage": "draft",
+      "textSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 720,
+          "proseChars": 546,
+          "words": 173,
+          "sentences": 8,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25",
+            "n": 8,
+            "mean": 21.63,
+            "sd": 5.34,
+            "cv": 0.247,
+            "min": 15,
+            "max": 33
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 57.7,
+            "sd": 2.9,
+            "cv": 0.05,
+            "min": 54,
+            "max": 61
+          },
+          "short_long_contrast": {
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE",
+            "shortMaxWords": 8,
+            "shortCount": 0,
+            "total": 8,
+            "shortShare": 0,
+            "longestShortRun": 0,
+            "shortestWords": 15,
+            "longestWords": 33,
+            "maxMinRatio": 2.2
+          },
+          "paragraph_end_function": {
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3",
+            "sequence": [
+              "LIMITATION",
+              "LIMITATION",
+              "LIMITATION"
+            ],
+            "longestRun": 3,
+            "distinct": 1
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 8
+            },
+            "typeCount": 1,
+            "longestRun": 8,
+            "windowCount": 4,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 4
+          }
+        },
+        "flags": [
+          {
+            "axis": "sentence_length_cv",
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25"
+          },
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "short_long_contrast",
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE"
+          },
+          {
+            "axis": "paragraph_end_function",
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "FAIL"
+      }
+    },
+    {
+      "sourceWork": "DEV_WATER_01",
+      "stage": "generic_revision",
+      "textSha256": "c16f30e4299b38b15d493b30da929ed83585132c44e97e0aa373f1ec6c865f4c",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 656,
+          "proseChars": 501,
+          "words": 154,
+          "sentences": 9,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25",
+            "n": 9,
+            "mean": 17.11,
+            "sd": 4.04,
+            "cv": 0.236,
+            "min": 11,
+            "max": 23
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 51.3,
+            "sd": 3.7,
+            "cv": 0.072,
+            "min": 47,
+            "max": 56
+          },
+          "short_long_contrast": {
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE",
+            "shortMaxWords": 8,
+            "shortCount": 0,
+            "total": 9,
+            "shortShare": 0,
+            "longestShortRun": 0,
+            "shortestWords": 11,
+            "longestWords": 23,
+            "maxMinRatio": 2.09
+          },
+          "paragraph_end_function": {
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3",
+            "sequence": [
+              "LIMITATION",
+              "LIMITATION",
+              "LIMITATION"
+            ],
+            "longestRun": 3,
+            "distinct": 1
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 9
+            },
+            "typeCount": 1,
+            "longestRun": 9,
+            "windowCount": 5,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 5
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 720,
+            "afterChars": 656,
+            "ratio": 0.9111,
+            "noSpaceRatio": 0.9176,
+            "marginToWarn": 0.3111,
+            "beforeSentences": 8,
+            "afterSentences": 9,
+            "deletedChars": 64,
+            "deletedSentences": -1,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "sentence_length_cv",
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25"
+          },
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "short_long_contrast",
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE"
+          },
+          {
+            "axis": "paragraph_end_function",
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "FAIL"
+      }
+    },
+    {
+      "sourceWork": "DEV_WATER_01",
+      "stage": "contextual_revision",
+      "textSha256": "2bb94e6dea28a5d8b4a57c2cbf027d7b1b84bb58bc878c4829c2023cbc51c293",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 712,
+          "proseChars": 541,
+          "words": 170,
+          "sentences": 8,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25",
+            "n": 8,
+            "mean": 21.25,
+            "sd": 5.24,
+            "cv": 0.246,
+            "min": 15,
+            "max": 33
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 56.7,
+            "sd": 2.1,
+            "cv": 0.036,
+            "min": 54,
+            "max": 59
+          },
+          "short_long_contrast": {
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE",
+            "shortMaxWords": 8,
+            "shortCount": 0,
+            "total": 8,
+            "shortShare": 0,
+            "longestShortRun": 0,
+            "shortestWords": 15,
+            "longestWords": 33,
+            "maxMinRatio": 2.2
+          },
+          "paragraph_end_function": {
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3",
+            "sequence": [
+              "LIMITATION",
+              "LIMITATION",
+              "LIMITATION"
+            ],
+            "longestRun": 3,
+            "distinct": 1
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 8
+            },
+            "typeCount": 1,
+            "longestRun": 8,
+            "windowCount": 4,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 4
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 720,
+            "afterChars": 712,
+            "ratio": 0.9889,
+            "noSpaceRatio": 0.9908,
+            "marginToWarn": 0.3889,
+            "beforeSentences": 8,
+            "afterSentences": 8,
+            "deletedChars": 8,
+            "deletedSentences": 0,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "sentence_length_cv",
+            "status": "FAIL",
+            "code": "SENTENCE_CV_BELOW_0_25"
+          },
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "short_long_contrast",
+            "status": "WARN",
+            "code": "NO_SHORT_SENTENCE"
+          },
+          {
+            "axis": "paragraph_end_function",
+            "status": "FAIL",
+            "code": "CLOSING_FUNCTION_RUN_3"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "FAIL"
+      }
+    },
+    {
+      "sourceWork": "DEV_NOTICE_01",
+      "stage": "draft",
+      "textSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 492,
+          "proseChars": 380,
+          "words": 111,
+          "sentences": 10,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "WARN",
+            "code": "SENTENCE_CV_BELOW_0_35",
+            "n": 10,
+            "mean": 11.1,
+            "sd": 3.83,
+            "cv": 0.345,
+            "min": 5,
+            "max": 19
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 37,
+            "sd": 4.5,
+            "cv": 0.123,
+            "min": 32,
+            "max": 43
+          },
+          "short_long_contrast": {
+            "status": "PASS",
+            "code": null,
+            "shortMaxWords": 8,
+            "shortCount": 3,
+            "total": 10,
+            "shortShare": 0.3,
+            "longestShortRun": 1,
+            "shortestWords": 5,
+            "longestWords": 19,
+            "maxMinRatio": 3.8
+          },
+          "paragraph_end_function": {
+            "status": "PASS",
+            "code": null,
+            "sequence": [
+              "RESULT",
+              "OTHER",
+              "ACTION"
+            ],
+            "longestRun": 1,
+            "distinct": 2
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 10
+            },
+            "typeCount": 1,
+            "longestRun": 10,
+            "windowCount": 6,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 6
+          }
+        },
+        "flags": [
+          {
+            "axis": "sentence_length_cv",
+            "status": "WARN",
+            "code": "SENTENCE_CV_BELOW_0_35"
+          },
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "WARN"
+      }
+    },
+    {
+      "sourceWork": "DEV_NOTICE_01",
+      "stage": "generic_revision",
+      "textSha256": "89d13bd8afb3f80fb3ffa42cae80b839a01746d2b6211c31dcd5b919f2ce3534",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 404,
+          "proseChars": 306,
+          "words": 93,
+          "sentences": 7,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "PASS",
+            "code": null,
+            "n": 7,
+            "mean": 13.29,
+            "sd": 7.24,
+            "cv": 0.545,
+            "min": 5,
+            "max": 28
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 31,
+            "sd": 6.2,
+            "cv": 0.199,
+            "min": 23,
+            "max": 38
+          },
+          "short_long_contrast": {
+            "status": "PASS",
+            "code": null,
+            "shortMaxWords": 8,
+            "shortCount": 2,
+            "total": 7,
+            "shortShare": 0.286,
+            "longestShortRun": 1,
+            "shortestWords": 5,
+            "longestWords": 28,
+            "maxMinRatio": 5.6
+          },
+          "paragraph_end_function": {
+            "status": "WARN",
+            "code": "CLOSING_FUNCTION_RUN_2",
+            "sequence": [
+              "RESULT",
+              "RESULT",
+              "ACTION"
+            ],
+            "longestRun": 2,
+            "distinct": 2
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 7
+            },
+            "typeCount": 1,
+            "longestRun": 7,
+            "windowCount": 3,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 3
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 492,
+            "afterChars": 404,
+            "ratio": 0.8211,
+            "noSpaceRatio": 0.8053,
+            "marginToWarn": 0.2211,
+            "beforeSentences": 10,
+            "afterSentences": 7,
+            "deletedChars": 88,
+            "deletedSentences": 3,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "paragraph_end_function",
+            "status": "WARN",
+            "code": "CLOSING_FUNCTION_RUN_2"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "WARN"
+      }
+    },
+    {
+      "sourceWork": "DEV_NOTICE_01",
+      "stage": "contextual_revision",
+      "textSha256": "f4e383c0d5cbc931bccc86a47767b65889e305a321383b6fc892a2be7d8164fc",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 496,
+          "proseChars": 380,
+          "words": 111,
+          "sentences": 10,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "WARN",
+            "code": "SENTENCE_CV_BELOW_0_35",
+            "n": 10,
+            "mean": 11.1,
+            "sd": 3.83,
+            "cv": 0.345,
+            "min": 5,
+            "max": 19
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 37,
+            "sd": 4.5,
+            "cv": 0.123,
+            "min": 32,
+            "max": 43
+          },
+          "short_long_contrast": {
+            "status": "PASS",
+            "code": null,
+            "shortMaxWords": 8,
+            "shortCount": 3,
+            "total": 10,
+            "shortShare": 0.3,
+            "longestShortRun": 1,
+            "shortestWords": 5,
+            "longestWords": 19,
+            "maxMinRatio": 3.8
+          },
+          "paragraph_end_function": {
+            "status": "PASS",
+            "code": null,
+            "sequence": [
+              "RESULT",
+              "OTHER",
+              "ACTION"
+            ],
+            "longestRun": 1,
+            "distinct": 2
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "NIDA": 10
+            },
+            "typeCount": 1,
+            "longestRun": 10,
+            "windowCount": 6,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 6
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 492,
+            "afterChars": 496,
+            "ratio": 1.0081,
+            "noSpaceRatio": 1,
+            "marginToWarn": 0.4081,
+            "beforeSentences": 10,
+            "afterSentences": 10,
+            "deletedChars": -4,
+            "deletedSentences": 0,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "sentence_length_cv",
+            "status": "WARN",
+            "code": "SENTENCE_CV_BELOW_0_35"
+          },
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "WARN"
+      }
+    },
+    {
+      "sourceWork": "DEV_SCENE_01",
+      "stage": "draft",
+      "textSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 519,
+          "proseChars": 385,
+          "words": 132,
+          "sentences": 14,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "PASS",
+            "code": null,
+            "n": 14,
+            "mean": 9.43,
+            "sd": 3.52,
+            "cv": 0.373,
+            "min": 4,
+            "max": 16
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 44,
+            "sd": 4.2,
+            "cv": 0.096,
+            "min": 41,
+            "max": 50
+          },
+          "short_long_contrast": {
+            "status": "WARN",
+            "code": "SHORT_RUN_2",
+            "shortMaxWords": 8,
+            "shortCount": 7,
+            "total": 14,
+            "shortShare": 0.5,
+            "longestShortRun": 2,
+            "shortestWords": 4,
+            "longestWords": 16,
+            "maxMinRatio": 4
+          },
+          "paragraph_end_function": {
+            "status": "PASS",
+            "code": null,
+            "sequence": [
+              "OTHER",
+              "OTHER",
+              "INTERPRETATION"
+            ],
+            "longestRun": 1,
+            "distinct": 1
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "PAST": 13,
+              "PRED": 1
+            },
+            "typeCount": 2,
+            "longestRun": 13,
+            "windowCount": 10,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 10
+          }
+        },
+        "flags": [
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "short_long_contrast",
+            "status": "WARN",
+            "code": "SHORT_RUN_2"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "WARN"
+      }
+    },
+    {
+      "sourceWork": "DEV_SCENE_01",
+      "stage": "generic_revision",
+      "textSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 403,
+          "proseChars": 299,
+          "words": 104,
+          "sentences": 10,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "PASS",
+            "code": null,
+            "n": 10,
+            "mean": 10.4,
+            "sd": 3.98,
+            "cv": 0.383,
+            "min": 4,
+            "max": 16
+          },
+          "paragraph_length_cv": {
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20",
+            "n": 3,
+            "mean": 34.7,
+            "sd": 4.5,
+            "cv": 0.13,
+            "min": 31,
+            "max": 41
+          },
+          "short_long_contrast": {
+            "status": "WARN",
+            "code": "SHORT_RUN_2",
+            "shortMaxWords": 8,
+            "shortCount": 4,
+            "total": 10,
+            "shortShare": 0.4,
+            "longestShortRun": 2,
+            "shortestWords": 4,
+            "longestWords": 16,
+            "maxMinRatio": 4
+          },
+          "paragraph_end_function": {
+            "status": "PASS",
+            "code": null,
+            "sequence": [
+              "OTHER",
+              "OTHER",
+              "OTHER"
+            ],
+            "longestRun": 0,
+            "distinct": 0
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "PAST": 10
+            },
+            "typeCount": 1,
+            "longestRun": 10,
+            "windowCount": 6,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 6
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 519,
+            "afterChars": 403,
+            "ratio": 0.7765,
+            "noSpaceRatio": 0.7766,
+            "marginToWarn": 0.1765,
+            "beforeSentences": 14,
+            "afterSentences": 10,
+            "deletedChars": 116,
+            "deletedSentences": 4,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "paragraph_length_cv",
+            "status": "WARN",
+            "code": "PARAGRAPH_CV_BELOW_0_20"
+          },
+          {
+            "axis": "short_long_contrast",
+            "status": "WARN",
+            "code": "SHORT_RUN_2"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "WARN"
+      }
+    },
+    {
+      "sourceWork": "DEV_SCENE_01",
+      "stage": "contextual_revision",
+      "textSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27",
+      "flattening": {
+        "schema": "ksgt.g10.p1.flattening-guard.v1",
+        "language": "ko",
+        "counts": {
+          "chars": 312,
+          "proseChars": 230,
+          "words": 82,
+          "sentences": 10,
+          "paragraphs": 3
+        },
+        "thresholds": {
+          "sentenceCvWarn": 0.35,
+          "sentenceCvFail": 0.25,
+          "minSentencesForCv": 5,
+          "paragraphCvWarn": 0.2,
+          "minParagraphs": 3,
+          "shortMaxWords": 8,
+          "shortRunWarn": 2,
+          "shortRunFail": 3,
+          "shortShareFail": 0.45,
+          "paragraphEndRunWarn": 2,
+          "paragraphEndRunFail": 3,
+          "endingWindow": 5,
+          "endingWindowDistinctWarn": 2,
+          "endingRunWarn": 3,
+          "compressionWarn": 0.6,
+          "compressionFail": 0.5
+        },
+        "axes": {
+          "sentence_length_cv": {
+            "status": "PASS",
+            "code": null,
+            "n": 10,
+            "mean": 8.2,
+            "sd": 4.35,
+            "cv": 0.531,
+            "min": 4,
+            "max": 18
+          },
+          "paragraph_length_cv": {
+            "status": "PASS",
+            "code": null,
+            "n": 3,
+            "mean": 27.3,
+            "sd": 6.2,
+            "cv": 0.226,
+            "min": 22,
+            "max": 36
+          },
+          "short_long_contrast": {
+            "status": "FAIL",
+            "code": "SHORT_RUN_3",
+            "shortMaxWords": 8,
+            "shortCount": 8,
+            "total": 10,
+            "shortShare": 0.8,
+            "longestShortRun": 4,
+            "shortestWords": 4,
+            "longestWords": 18,
+            "maxMinRatio": 4.5
+          },
+          "paragraph_end_function": {
+            "status": "PASS",
+            "code": null,
+            "sequence": [
+              "OTHER",
+              "OTHER",
+              "INTERPRETATION"
+            ],
+            "longestRun": 1,
+            "distinct": 1
+          },
+          "ending_diversity": {
+            "status": "WARN",
+            "code": "ENDING_RUN_3",
+            "window": 5,
+            "typeCounts": {
+              "PAST": 9,
+              "PRED": 1
+            },
+            "typeCount": 2,
+            "longestRun": 9,
+            "windowCount": 6,
+            "minWindowDistinct": 1,
+            "lowWindowCount": 6
+          },
+          "compression_boundary": {
+            "status": "PASS",
+            "code": null,
+            "beforeChars": 519,
+            "afterChars": 312,
+            "ratio": 0.6012,
+            "noSpaceRatio": 0.5974,
+            "marginToWarn": 0.0012,
+            "beforeSentences": 14,
+            "afterSentences": 10,
+            "deletedChars": 207,
+            "deletedSentences": 4,
+            "thresholdWarn": 0.6,
+            "thresholdFail": 0.5
+          }
+        },
+        "flags": [
+          {
+            "axis": "short_long_contrast",
+            "status": "FAIL",
+            "code": "SHORT_RUN_3"
+          },
+          {
+            "axis": "ending_diversity",
+            "status": "WARN",
+            "code": "ENDING_RUN_3"
+          }
+        ],
+        "status": "FAIL"
+      }
+    }
+  ]
+}
