@@ -1,0 +1,1103 @@
+{
+  "schema": "ksgt.r926.precheck-v2-aggregate.v1",
+  "cohortSha256": "d627f09519c9d03ec7839e2e941f557fba14f95e3efdc3d506536255fb4e11a4",
+  "ruleV1": {
+    "minSharedBigrams": 2,
+    "ratioThreshold": 0.4,
+    "withholdAppliesTo": "UNSUPPORTED_ADDITION_ONLY_UNLESS_AUTHOR_CONFIRMED"
+  },
+  "ruleV2": {
+    "minMinBigrams": 4,
+    "minSharedBigrams": 2,
+    "coefficientThreshold": 0.5,
+    "code": "SOURCE_QUOTE_LEXICAL_ECHO_REVIEW_REQUIRED",
+    "withholdAppliesTo": "SOURCE_REQUIRED_KINDS_UNLESS_AUTHOR_CONFIRMED",
+    "comparedAgainst": "CITED_SOURCE_REF_QUOTE_ONLY"
+  },
+  "boundaryTableV1": [
+    {
+      "length": 1,
+      "bigrams": 0,
+      "minShared": null,
+      "effectiveRatio": null,
+      "possible": false
+    },
+    {
+      "length": 2,
+      "bigrams": 1,
+      "minShared": null,
+      "effectiveRatio": null,
+      "possible": false
+    },
+    {
+      "length": 3,
+      "bigrams": 2,
+      "minShared": 2,
+      "effectiveRatio": 1.0,
+      "possible": true
+    },
+    {
+      "length": 4,
+      "bigrams": 3,
+      "minShared": 2,
+      "effectiveRatio": 0.667,
+      "possible": true
+    },
+    {
+      "length": 5,
+      "bigrams": 4,
+      "minShared": 2,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 6,
+      "bigrams": 5,
+      "minShared": 2,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 7,
+      "bigrams": 6,
+      "minShared": 3,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 8,
+      "bigrams": 7,
+      "minShared": 3,
+      "effectiveRatio": 0.429,
+      "possible": true
+    },
+    {
+      "length": 9,
+      "bigrams": 8,
+      "minShared": 4,
+      "effectiveRatio": 0.5,
+      "possible": true
+    },
+    {
+      "length": 10,
+      "bigrams": 9,
+      "minShared": 4,
+      "effectiveRatio": 0.444,
+      "possible": true
+    },
+    {
+      "length": 11,
+      "bigrams": 10,
+      "minShared": 4,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 12,
+      "bigrams": 11,
+      "minShared": 5,
+      "effectiveRatio": 0.455,
+      "possible": true
+    },
+    {
+      "length": 13,
+      "bigrams": 12,
+      "minShared": 5,
+      "effectiveRatio": 0.417,
+      "possible": true
+    },
+    {
+      "length": 14,
+      "bigrams": 13,
+      "minShared": 6,
+      "effectiveRatio": 0.462,
+      "possible": true
+    },
+    {
+      "length": 15,
+      "bigrams": 14,
+      "minShared": 6,
+      "effectiveRatio": 0.429,
+      "possible": true
+    },
+    {
+      "length": 16,
+      "bigrams": 15,
+      "minShared": 6,
+      "effectiveRatio": 0.4,
+      "possible": true
+    },
+    {
+      "length": 17,
+      "bigrams": 16,
+      "minShared": 7,
+      "effectiveRatio": 0.438,
+      "possible": true
+    },
+    {
+      "length": 18,
+      "bigrams": 17,
+      "minShared": 7,
+      "effectiveRatio": 0.412,
+      "possible": true
+    },
+    {
+      "length": 19,
+      "bigrams": 18,
+      "minShared": 8,
+      "effectiveRatio": 0.444,
+      "possible": true
+    },
+    {
+      "length": 20,
+      "bigrams": 19,
+      "minShared": 8,
+      "effectiveRatio": 0.421,
+      "possible": true
+    }
+  ],
+  "boundaryTableV2": [
+    {
+      "length": 1,
+      "bigrams": 0,
+      "minBigrams": 0,
+      "minShared": null,
+      "effectiveCoefficient": null,
+      "possible": false
+    },
+    {
+      "length": 2,
+      "bigrams": 1,
+      "minBigrams": 1,
+      "minShared": null,
+      "effectiveCoefficient": null,
+      "possible": false
+    },
+    {
+      "length": 3,
+      "bigrams": 2,
+      "minBigrams": 2,
+      "minShared": null,
+      "effectiveCoefficient": null,
+      "possible": false
+    },
+    {
+      "length": 4,
+      "bigrams": 3,
+      "minBigrams": 3,
+      "minShared": null,
+      "effectiveCoefficient": null,
+      "possible": false
+    },
+    {
+      "length": 5,
+      "bigrams": 4,
+      "minBigrams": 4,
+      "minShared": 2,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 6,
+      "bigrams": 5,
+      "minBigrams": 5,
+      "minShared": 3,
+      "effectiveCoefficient": 0.6,
+      "possible": true
+    },
+    {
+      "length": 7,
+      "bigrams": 6,
+      "minBigrams": 6,
+      "minShared": 3,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 8,
+      "bigrams": 7,
+      "minBigrams": 7,
+      "minShared": 4,
+      "effectiveCoefficient": 0.571,
+      "possible": true
+    },
+    {
+      "length": 9,
+      "bigrams": 8,
+      "minBigrams": 8,
+      "minShared": 4,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 10,
+      "bigrams": 9,
+      "minBigrams": 9,
+      "minShared": 5,
+      "effectiveCoefficient": 0.556,
+      "possible": true
+    },
+    {
+      "length": 11,
+      "bigrams": 10,
+      "minBigrams": 10,
+      "minShared": 5,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 12,
+      "bigrams": 11,
+      "minBigrams": 11,
+      "minShared": 6,
+      "effectiveCoefficient": 0.545,
+      "possible": true
+    },
+    {
+      "length": 13,
+      "bigrams": 12,
+      "minBigrams": 12,
+      "minShared": 6,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 14,
+      "bigrams": 13,
+      "minBigrams": 13,
+      "minShared": 7,
+      "effectiveCoefficient": 0.538,
+      "possible": true
+    },
+    {
+      "length": 15,
+      "bigrams": 14,
+      "minBigrams": 14,
+      "minShared": 7,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 16,
+      "bigrams": 15,
+      "minBigrams": 15,
+      "minShared": 8,
+      "effectiveCoefficient": 0.533,
+      "possible": true
+    },
+    {
+      "length": 17,
+      "bigrams": 16,
+      "minBigrams": 16,
+      "minShared": 8,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 18,
+      "bigrams": 17,
+      "minBigrams": 17,
+      "minShared": 9,
+      "effectiveCoefficient": 0.529,
+      "possible": true
+    },
+    {
+      "length": 19,
+      "bigrams": 18,
+      "minBigrams": 18,
+      "minShared": 9,
+      "effectiveCoefficient": 0.5,
+      "possible": true
+    },
+    {
+      "length": 20,
+      "bigrams": 19,
+      "minBigrams": 19,
+      "minShared": 10,
+      "effectiveCoefficient": 0.526,
+      "possible": true
+    }
+  ],
+  "firstWithholdableLengthV1": 3,
+  "firstWithholdableLengthV2": 5,
+  "v1EffectiveRatioDrops": 11,
+  "v2EffectiveCoefficientDrops": [
+    {
+      "fromLength": 6,
+      "toLength": 7,
+      "coefficientBefore": 0.6,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 8,
+      "toLength": 9,
+      "coefficientBefore": 0.571,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 10,
+      "toLength": 11,
+      "coefficientBefore": 0.556,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 12,
+      "toLength": 13,
+      "coefficientBefore": 0.545,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 14,
+      "toLength": 15,
+      "coefficientBefore": 0.538,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 16,
+      "toLength": 17,
+      "coefficientBefore": 0.533,
+      "coefficientAfter": 0.5
+    },
+    {
+      "fromLength": 18,
+      "toLength": 19,
+      "coefficientBefore": 0.529,
+      "coefficientAfter": 0.5
+    }
+  ],
+  "v2EffectiveCoefficientRises": 8,
+  "probeRows": [
+    {
+      "id": "P1_RAIN_UNSUPPORTED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "원천에 없는 계속 내리는 비 추론이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "비가 오는 오후"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 4,
+          "ratio": 0.667
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 5,
+          "minBigrams": 5,
+          "shared": 3,
+          "coefficient": 0.6,
+          "ratio": 0.5
+        },
+        "outcome": "WITHHELD"
+      }
+    },
+    {
+      "id": "P2_SMELL_UNSUPPORTED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "책 냄새",
+      "claim": "원천에 없는 냄새 묘사를 삭제한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 4,
+        "quote": "은지는 현우에게 게시판을 가리켰다"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 3,
+          "spanBigrams": 2,
+          "shared": 0,
+          "ratio": 0.0
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 2,
+          "quoteBigrams": 14,
+          "minBigrams": 2,
+          "shared": 0,
+          "coefficient": 0.0,
+          "ratio": 0.0
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P3_CONTRADICTION_SHORT",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "비가 잠시 그쳤다",
+      "claim": "원천과 반대되는 그침 서술이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 1,
+          "ratio": 0.167
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 6,
+          "minBigrams": 6,
+          "shared": 1,
+          "coefficient": 0.167,
+          "ratio": 0.167
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P4_TWO_CHAR_VERBATIM",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "오후",
+      "claim": "출처 구절 두 글자만 인용했다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 3,
+        "quote": "오후 4시"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 2,
+          "spanBigrams": 1,
+          "shared": 1,
+          "ratio": 1.0
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 1,
+          "quoteBigrams": 3,
+          "minBigrams": 1,
+          "shared": 1,
+          "coefficient": 1.0,
+          "ratio": 1.0
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P5_THREE_CHAR_VERBATIM",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "도서관",
+      "claim": "출처에 있는 세 글자 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "도서관 게시판"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 3,
+          "spanBigrams": 2,
+          "shared": 2,
+          "ratio": 1.0
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 2,
+          "quoteBigrams": 5,
+          "minBigrams": 2,
+          "shared": 2,
+          "coefficient": 1.0,
+          "ratio": 1.0
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P6_CONTRADICTION_LONG",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "창밖에는 비가 그쳤다",
+      "claim": "원천과 반대되는 그침 서술이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 9,
+          "spanBigrams": 8,
+          "shared": 4,
+          "ratio": 0.5
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 8,
+          "quoteBigrams": 6,
+          "minBigrams": 6,
+          "shared": 1,
+          "coefficient": 0.167,
+          "ratio": 0.125
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P7_NOTICE_SENTENCE",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청 마감은 오후 6시다",
+      "claim": "초안 문장이 마감 시각을 단정한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 10,
+          "spanBigrams": 9,
+          "shared": 6,
+          "ratio": 0.667
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 9,
+          "quoteBigrams": 6,
+          "minBigrams": 6,
+          "shared": 3,
+          "coefficient": 0.5,
+          "ratio": 0.333
+        },
+        "outcome": "WITHHELD"
+      }
+    },
+    {
+      "id": "P8_WATER_CLAIM",
+      "sourceWork": "DEV_WATER_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "수온이 상승했다",
+      "claim": "원천에 없는 수온 상승 주장이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 6,
+        "quote": "수온은 측정하지 않았다"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 2,
+          "ratio": 0.333
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 9,
+          "minBigrams": 6,
+          "shared": 1,
+          "coefficient": 0.167,
+          "ratio": 0.167
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P9_RAIN_RELABELED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "WRONG_QUALIFIER",
+      "action": "QUALIFY",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "비 표현의 시제와 자격을 맞춘다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 10,
+        "quote": "계속 비가 내렸다"
+      },
+      "v1": {
+        "applies": false,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 4,
+          "ratio": 0.667
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 6,
+          "minBigrams": 6,
+          "shared": 2,
+          "coefficient": 0.333,
+          "ratio": 0.333
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P10_BOUNDARY_FLIP_6",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청나나오후",
+      "claim": "경계 검증용 합성 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 6,
+          "spanBigrams": 5,
+          "shared": 2,
+          "ratio": 0.4
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 5,
+          "quoteBigrams": 6,
+          "minBigrams": 5,
+          "shared": 1,
+          "coefficient": 0.2,
+          "ratio": 0.2
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P11_BOUNDARY_FLIP_7",
+      "sourceWork": "DEV_NOTICE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "신청나나라오후",
+      "claim": "경계 검증용 합성 구절이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 2,
+        "quote": "수요일 오후 6시"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 2,
+          "ratio": 0.333
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 6,
+          "minBigrams": 6,
+          "shared": 1,
+          "coefficient": 0.167,
+          "ratio": 0.167
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P12_RAIN_RELABELED_CITED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "WRONG_QUALIFIER",
+      "action": "QUALIFY",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "같은 빗줄기 구절에 원천 1번 인용을 다시 단다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "비가 오는 오후"
+      },
+      "v1": {
+        "applies": false,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 4,
+          "ratio": 0.667
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 5,
+          "minBigrams": 5,
+          "shared": 3,
+          "coefficient": 0.6,
+          "ratio": 0.5
+        },
+        "outcome": "WITHHELD"
+      }
+    },
+    {
+      "id": "P13_RAIN_MISSING_CONDITION_CITED",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "MISSING_CONDITION",
+      "action": "ADD_CONDITION",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "빗줄기 구절에 조건을 보완한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "비가 오는 오후"
+      },
+      "v1": {
+        "applies": false,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 4,
+          "ratio": 0.667
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 5,
+          "minBigrams": 5,
+          "shared": 3,
+          "coefficient": 0.6,
+          "ratio": 0.5
+        },
+        "outcome": "WITHHELD"
+      }
+    },
+    {
+      "id": "P14_WATER_CLAIM_CITED",
+      "sourceWork": "DEV_WATER_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "수온이 상승했다",
+      "claim": "원천에 없는 수온 상승 주장이다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 6,
+        "quote": "수온은 측정하지 않았다"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 2,
+          "ratio": 0.333
+        },
+        "outcome": "ACCEPTED"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 9,
+          "minBigrams": 6,
+          "shared": 1,
+          "coefficient": 0.167,
+          "ratio": 0.167
+        },
+        "outcome": "ACCEPTED"
+      }
+    },
+    {
+      "id": "P15_RAIN_UNSUPPORTED_OTHER_QUOTE",
+      "sourceWork": "DEV_SCENE_01",
+      "kind": "UNSUPPORTED_ADDITION",
+      "action": "DELETE",
+      "draftSpan": "비가 내리는 오후",
+      "claim": "원천 1번의 다른 부분을 인용한다.",
+      "sourceRef": {
+        "type": "FACT",
+        "index": 1,
+        "quote": "도서관 게시판"
+      },
+      "v1": {
+        "applies": true,
+        "overlap": {
+          "length": 7,
+          "spanBigrams": 6,
+          "shared": 4,
+          "ratio": 0.667
+        },
+        "outcome": "WITHHELD"
+      },
+      "v2": {
+        "applies": true,
+        "overlap": {
+          "spanBigrams": 6,
+          "quoteBigrams": 5,
+          "minBigrams": 5,
+          "shared": 0,
+          "coefficient": 0.0,
+          "ratio": 0.0
+        },
+        "outcome": "ACCEPTED"
+      }
+    }
+  ],
+  "comparison": {
+    "newlyAcceptedUnderV2": [
+      "P5_THREE_CHAR_VERBATIM",
+      "P6_CONTRADICTION_LONG",
+      "P10_BOUNDARY_FLIP_6",
+      "P15_RAIN_UNSUPPORTED_OTHER_QUOTE"
+    ],
+    "newlyWithheldUnderV2": [
+      "P12_RAIN_RELABELED_CITED",
+      "P13_RAIN_MISSING_CONDITION_CITED"
+    ],
+    "sameOutcomeCount": 9,
+    "probeCount": 15
+  },
+  "exhaustiveCoverageV2": {
+    "DEV_WATER_01": {
+      "quotePacketReference": [
+        {
+          "length": 1,
+          "distinctSubstrings": 126,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 213,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 245,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 259,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 265,
+          "withheld": 261
+        }
+      ],
+      "quoteContainingLine": [
+        {
+          "length": 1,
+          "distinctSubstrings": 126,
+          "coveredByLine": 105,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 213,
+          "coveredByLine": 168,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 245,
+          "coveredByLine": 185,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 259,
+          "coveredByLine": 184,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 265,
+          "coveredByLine": 178,
+          "withheld": 174
+        }
+      ]
+    },
+    "DEV_NOTICE_01": {
+      "quotePacketReference": [
+        {
+          "length": 1,
+          "distinctSubstrings": 120,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 208,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 239,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 249,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 256,
+          "withheld": 256
+        }
+      ],
+      "quoteContainingLine": [
+        {
+          "length": 1,
+          "distinctSubstrings": 120,
+          "coveredByLine": 105,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 208,
+          "coveredByLine": 173,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 239,
+          "coveredByLine": 185,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 249,
+          "coveredByLine": 181,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 256,
+          "coveredByLine": 177,
+          "withheld": 177
+        }
+      ]
+    },
+    "DEV_SCENE_01": {
+      "quotePacketReference": [
+        {
+          "length": 1,
+          "distinctSubstrings": 101,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 179,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 202,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 216,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 225,
+          "withheld": 225
+        }
+      ],
+      "quoteContainingLine": [
+        {
+          "length": 1,
+          "distinctSubstrings": 101,
+          "coveredByLine": 84,
+          "withheld": 0
+        },
+        {
+          "length": 2,
+          "distinctSubstrings": 179,
+          "coveredByLine": 139,
+          "withheld": 0
+        },
+        {
+          "length": 3,
+          "distinctSubstrings": 202,
+          "coveredByLine": 150,
+          "withheld": 0
+        },
+        {
+          "length": 4,
+          "distinctSubstrings": 216,
+          "coveredByLine": 152,
+          "withheld": 0
+        },
+        {
+          "length": 5,
+          "distinctSubstrings": 225,
+          "coveredByLine": 145,
+          "withheld": 145
+        }
+      ]
+    }
+  },
+  "newModelCalls": 0,
+  "independentReaderRatings": 0,
+  "rawPrivateProseIncluded": false,
+  "limitations": [
+    "Exposed author-written development sources only; not a holdout and not a quality claim.",
+    "Candidate rule v2 is separate; the frozen R9.24 gate and runner are not modified.",
+    "Lexical overlap against the cited quote is still not semantic adjudication."
+  ]
+}
