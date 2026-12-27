@@ -1,0 +1,5 @@
+Ran 40 tests in 0.255s
+
+OK
+RECALL: 58/58 (100.0%) · FP: 0/6 clean cases · claim recall: 11/11
+SELFTEST: PASS

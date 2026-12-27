@@ -1,0 +1,3155 @@
+TAP version 13
+# Subtest: blind packet contains no arm or model metadata and blank human ratings
+ok 1 - blind packet contains no arm or model metadata and blank human ratings
+  ---
+  duration_ms: 1.063791
+  ...
+# Subtest: never treats synthetic dry runs as genuine reader data
+ok 2 - never treats synthetic dry runs as genuine reader data
+  ---
+  duration_ms: 0.354781
+  ...
+# Subtest: source-work collision and empty prose forbidden
+ok 3 - source-work collision and empty prose forbidden
+  ---
+  duration_ms: 0.17491
+  ...
+# Subtest: source-licensed chronological constraints preserved on shuffled science task
+ok 4 - source-licensed chronological constraints preserved on shuffled science task
+  ---
+  duration_ms: 4.993404
+  ...
+# Subtest: negative control reverses the plan order without corrupting the source
+ok 5 - negative control reverses the plan order without corrupting the source
+  ---
+  duration_ms: 0.861311
+  ...
+# Subtest: source authority is explicit; no invented cause or timing
+ok 6 - source authority is explicit; no invented cause or timing
+  ---
+  duration_ms: 0.36089
+  ...
+# Subtest: length control is exact character-level matching, not falsely token matching
+ok 7 - length control is exact character-level matching, not falsely token matching
+  ---
+  duration_ms: 0.11981
+  ...
+# Subtest: the plan never invents additional fact IDs and covers all facts exactly once
+ok 8 - the plan never invents additional fact IDs and covers all facts exactly once
+  ---
+  duration_ms: 2.958492
+  ...
+# Subtest: all three arms receive identical source facts and uncertainty statements
+ok 9 - all three arms receive identical source facts and uncertainty statements
+  ---
+  duration_ms: 0.34202
+  ...
+# Subtest: only guided arm has an explicit inspectable planning object
+ok 10 - only guided arm has an explicit inspectable planning object
+  ---
+  duration_ms: 0.13403
+  ...
+# Subtest: cannot silently run without explicit mode and input
+ok 11 - cannot silently run without explicit mode and input
+  ---
+  duration_ms: 0.32324
+  ...
+# Subtest: dry run never invokes any model endpoint
+ok 12 - dry run never invokes any model endpoint
+  ---
+  duration_ms: 1.190151
+  ...
+# Subtest: mock neural runner wiring is complete but proves no prose-quality gain
+ok 13 - mock neural runner wiring is complete but proves no prose-quality gain
+  ---
+  duration_ms: 0.20917
+  ...
+# Subtest: malformed source task is rejected
+ok 14 - malformed source task is rejected
+  ---
+  duration_ms: 0.14868
+  ...
+# Subtest: missing provider usage never gets silently billed at zero
+ok 15 - missing provider usage never gets silently billed at zero
+  ---
+  duration_ms: 0.62546
+  ...
+# Subtest: explicit rate produces reproducible amounts without fabricated pricing
+ok 16 - explicit rate produces reproducible amounts without fabricated pricing
+  ---
+  duration_ms: 0.192
+  ...
+# Subtest: dry runs cannot masquerade as cost evidence
+ok 17 - dry runs cannot masquerade as cost evidence
+  ---
+  duration_ms: 0.265481
+  ...
+# Subtest: blinding removes model and arm labels but preserves six real textual pairs
+ok 18 - blinding removes model and arm labels but preserves six real textual pairs
+  ---
+  duration_ms: 1.227911
+  ...
+# Subtest: no dry run and no partial pair can claim human comparison
+ok 19 - no dry run and no partial pair can claim human comparison
+  ---
+  duration_ms: 0.96778
+  ...
+# Subtest: every completed blind pair has private provenance and different arm labels
+ok 20 - every completed blind pair has private provenance and different arm labels
+  ---
+  duration_ms: 0.333531
+  ...
+# Subtest: opaque pair IDs change across repeated exports, preventing model-hash guessing
+ok 21 - opaque pair IDs change across repeated exports, preventing model-hash guessing
+  ---
+  duration_ms: 0.22954
+  ...
+# Subtest: three models and meaningful prose comparator across three works
+ok 22 - three models and meaningful prose comparator across three works
+  ---
+  duration_ms: 4.342754
+  ...
+# Subtest: all arms preserve identical source facts and annotations
+ok 23 - all arms preserve identical source facts and annotations
+  ---
+  duration_ms: 0.92588
+  ...
+# Subtest: injected outputs are not fake human preference; raw text excluded from public summary
+ok 24 - injected outputs are not fake human preference; raw text excluded from public summary
+  ---
+  duration_ms: 1.382481
+  ...
+# Subtest: arbitrary private source and oversized model usage forbidden
+ok 25 - arbitrary private source and oversized model usage forbidden
+  ---
+  duration_ms: 0.338921
+  ...
+# Subtest: raw source order can breach reader prerequisite
+ok 26 - raw source order can breach reader prerequisite
+  ---
+  duration_ms: 1.01616
+  ...
+# Subtest: stable topological order satisfies all declared prerequisites
+ok 27 - stable topological order satisfies all declared prerequisites
+  ---
+  duration_ms: 0.31304
+  ...
+# Subtest: edge ablation removes structural discrimination, not semantic doubt
+ok 28 - edge ablation removes structural discrimination, not semantic doubt
+  ---
+  duration_ms: 0.17509
+  ...
+# Subtest: unwitnessed relation is not promoted to source evidence
+ok 29 - unwitnessed relation is not promoted to source evidence
+  ---
+  duration_ms: 0.29104
+  ...
+# Subtest: directed cycles fail closed
+ok 30 - directed cycles fail closed
+  ---
+  duration_ms: 0.10799
+  ...
+# Subtest: duplicates or unknown facts fail closed
+ok 31 - duplicates or unknown facts fail closed
+  ---
+  duration_ms: 0.08593
+  ...
+# Subtest: with no edges stable plan keeps original order
+ok 32 - with no edges stable plan keeps original order
+  ---
+  duration_ms: 0.11188
+  ...
+# Subtest: keeps source fact identifiers, no invented content
+ok 33 - keeps source fact identifiers, no invented content
+  ---
+  duration_ms: 0.911001
+  ...
+# Subtest: explicit temporal edges can reorder without inventing causal relation
+ok 34 - explicit temporal edges can reorder without inventing causal relation
+  ---
+  duration_ms: 0.12172
+  ...
+# Subtest: unannotated source does not imply interpreted relations
+ok 35 - unannotated source does not imply interpreted relations
+  ---
+  duration_ms: 0.15259
+  ...
+# Subtest: invalid relation or unsupported interpretive labels never pass
+ok 36 - invalid relation or unsupported interpretive labels never pass
+  ---
+  duration_ms: 0.340301
+  ...
+# Subtest: compact prompt carries facts IDs/epistemic status but no invented text
+ok 37 - compact prompt carries facts IDs/epistemic status but no invented text
+  ---
+  duration_ms: 0.17873
+  ...
+# Subtest: same underlying source annotations exposed in every treatment arm
+ok 38 - same underlying source annotations exposed in every treatment arm
+  ---
+  duration_ms: 3.233162
+  ...
+# Subtest: char-matched rich rival and compact plan have exactly same user message length
+ok 39 - char-matched rich rival and compact plan have exactly same user message length
+  ---
+  duration_ms: 0.317031
+  ...
+# Subtest: bad ordering is negative control rather than an extra source-information advantage
+ok 40 - bad ordering is negative control rather than an extra source-information advantage
+  ---
+  duration_ms: 0.22508
+  ...
+# Subtest: strict request allows only two distinct target models, fixed public synthetic work and budgets
+ok 41 - strict request allows only two distinct target models, fixed public synthetic work and budgets
+  ---
+  duration_ms: 0.41011
+  ...
+# Subtest: dry run schedules 3 sources x 2 models x 4 arms without external requests
+ok 42 - dry run schedules 3 sources x 2 models x 4 arms without external requests
+  ---
+  duration_ms: 1.774581
+  ...
+# Subtest: injected real-like responses remain unrated and raw prose excluded from safe summary
+ok 43 - injected real-like responses remain unrated and raw prose excluded from safe summary
+  ---
+  duration_ms: 2.336862
+  ...
+# Subtest: failed model arms kept in original assignment denominator
+ok 44 - failed model arms kept in original assignment denominator
+  ---
+  duration_ms: 2.119182
+  ...
+# Subtest: six-arm v05 has specific equal-char rich comparator
+ok 45 - six-arm v05 has specific equal-char rich comparator
+  ---
+  duration_ms: 6.340245
+  ...
+# Subtest: source facts remain shared by every candidate
+ok 46 - source facts remain shared by every candidate
+  ---
+  duration_ms: 1.649081
+  ...
+# Subtest: dry-run factorial grid has thirty-six distinct cells
+ok 47 - dry-run factorial grid has thirty-six distinct cells
+  ---
+  duration_ms: 2.651652
+  ...
+# Subtest: mock outputs never create a human preference score
+ok 48 - mock outputs never create a human preference score
+  ---
+  duration_ms: 1.927381
+  ...
+# Subtest: 5 distinct arms
+ok 49 - 5 distinct arms
+  ---
+  duration_ms: 1.697131
+  ...
+# Subtest: all arms inherit exactly the same authoritative source packet
+ok 50 - all arms inherit exactly the same authoritative source packet
+  ---
+  duration_ms: 0.81634
+  ...
+# Subtest: plan-only excludes Korean module
+ok 51 - plan-only excludes Korean module
+  ---
+  duration_ms: 0.105691
+  ...
+# Subtest: Korean-only excludes explicit plan ordering
+ok 52 - Korean-only excludes explicit plan ordering
+  ---
+  duration_ms: 0.08961
+  ...
+# Subtest: joint arm includes both effects
+ok 53 - joint arm includes both effects
+  ---
+  duration_ms: 0.13498
+  ...
+# Subtest: author-declared precedence respected
+ok 54 - author-declared precedence respected
+  ---
+  duration_ms: 0.38485
+  ...
+# Subtest: non-temporal relation does not invent precedence
+ok 55 - non-temporal relation does not invent precedence
+  ---
+  duration_ms: 0.14902
+  ...
+# Subtest: cycle is rejected instead of inventing a plan
+ok 56 - cycle is rejected instead of inventing a plan
+  ---
+  duration_ms: 0.24358
+  ...
+# Subtest: invalid author relation rejected
+ok 57 - invalid author relation rejected
+  ---
+  duration_ms: 0.253541
+  ...
+# Subtest: invalid fact annotation length rejected
+ok 58 - invalid fact annotation length rejected
+  ---
+  duration_ms: 0.22925
+  ...
+# Subtest: no model calls in five-arm manifest
+ok 59 - no model calls in five-arm manifest
+  ---
+  duration_ms: 0.43167
+  ...
+# Subtest: different source units cannot share work ID
+ok 60 - different source units cannot share work ID
+  ---
+  duration_ms: 1.002501
+  ...
+# Subtest: missing source is rejected
+ok 61 - missing source is rejected
+  ---
+  duration_ms: 0.09322
+  ...
+# Subtest: all source facts assigned exactly once
+ok 62 - all source facts assigned exactly once
+  ---
+  duration_ms: 1.266501
+  ...
+# Subtest: ablated plan preserves fact multiset but changes paragraph placement
+ok 63 - ablated plan preserves fact multiset but changes paragraph placement
+  ---
+  duration_ms: 1.388611
+  ...
+# Subtest: unknown source conditions remain explicit
+ok 64 - unknown source conditions remain explicit
+  ---
+  duration_ms: 0.15421
+  ...
+# Subtest: implementation describes its linguistic limits truthfully
+ok 65 - implementation describes its linguistic limits truthfully
+  ---
+  duration_ms: 0.07949
+  ...
+# Subtest: all four arms see identical source facts and uncertainty statements
+ok 66 - all four arms see identical source facts and uncertainty statements
+  ---
+  duration_ms: 2.594822
+  ...
+# Subtest: 36 source/model/arm cells in offline pilot
+ok 67 - 36 source/model/arm cells in offline pilot
+  ---
+  duration_ms: 1.594351
+  ...
+# Subtest: global plan and perturbation preserve source words but differ in structure
+ok 68 - global plan and perturbation preserve source words but differ in structure
+  ---
+  duration_ms: 0.136151
+  ...
+# Subtest: real-like injection never prints private Korean text in public summaries
+ok 69 - real-like injection never prints private Korean text in public summaries
+  ---
+  duration_ms: 0.86043
+  ...
+# Subtest: genre-level ends have distinct rhetorical functions
+ok 70 - genre-level ends have distinct rhetorical functions
+  ---
+  duration_ms: 1.798701
+  ...
+# Subtest: reader-purpose map includes all source fact identifiers without extra content
+ok 71 - reader-purpose map includes all source fact identifiers without extra content
+  ---
+  duration_ms: 0.29021
+  ...
+# Subtest: no pretend semantic inference or generated quality judgments
+ok 72 - no pretend semantic inference or generated quality judgments
+  ---
+  duration_ms: 0.09221
+  ...
+# Subtest: public CI summary has metadata but never outputs private completion or prompts
+ok 73 - public CI summary has metadata but never outputs private completion or prompts
+  ---
+  duration_ms: 0.66227
+  ...
+# Subtest: dry-run metadata not accepted as a generated-prose report
+ok 74 - dry-run metadata not accepted as a generated-prose report
+  ---
+  duration_ms: 0.26019
+  ...
+# Subtest: all five models failing is a failing experiment despite completed GitHub workflow
+ok 75 - all five models failing is a failing experiment despite completed GitHub workflow
+  ---
+  duration_ms: 0.15652
+  ...
+# Subtest: the strict verifier passes only when all five different arms have nonempty output
+ok 76 - the strict verifier passes only when all five different arms have nonempty output
+  ---
+  duration_ms: 0.11673
+  ...
+# Subtest: approved synthetic one-work model request exposes no private keys
+ok 77 - approved synthetic one-work model request exposes no private keys
+  ---
+  duration_ms: 0.580521
+  ...
+# Subtest: rejects arbitrary source paths and injected outputs
+ok 78 - rejects arbitrary source paths and injected outputs
+  ---
+  duration_ms: 0.30553
+  ...
+# Subtest: caps token use and forbids unknown model
+ok 79 - caps token use and forbids unknown model
+  ---
+  duration_ms: 0.09693
+  ...
+# Subtest: allows only the original three-work author synthetic development cohort
+ok 80 - allows only the original three-work author synthetic development cohort
+  ---
+  duration_ms: 0.07573
+  ...
+# Subtest: allows fixed author-synthetic shuffled discourse challenge cohort but no external paths
+ok 81 - allows fixed author-synthetic shuffled discourse challenge cohort but no external paths
+  ---
+  duration_ms: 0.10647
+  ...
+# Subtest: one unambiguous repeated author-tagged referent receives a cautious optional ellipsis hint
+ok 82 - one unambiguous repeated author-tagged referent receives a cautious optional ellipsis hint
+  ---
+  duration_ms: 0.878351
+  ...
+# Subtest: multiple antecedent labels block automatic omission even if most recent matches
+ok 83 - multiple antecedent labels block automatic omission even if most recent matches
+  ---
+  duration_ms: 0.14527
+  ...
+# Subtest: explicit topic is not inferred from a source lacking annotations
+ok 84 - explicit topic is not inferred from a source lacking annotations
+  ---
+  duration_ms: 0.15235
+  ...
+# Subtest: human annotator relation remains read only
+ok 85 - human annotator relation remains read only
+  ---
+  duration_ms: 0.28906
+  ...
+# Subtest: no semantic or naturalness PASS label is emitted
+ok 86 - no semantic or naturalness PASS label is emitted
+  ---
+  duration_ms: 0.12505
+  ...
+# Subtest: five distinct policies exist
+ok 87 - five distinct policies exist
+  ---
+  duration_ms: 0.503791
+  ...
+# Subtest: all five arms receive identical source facts and edges byte-for-byte
+ok 88 - all five arms receive identical source facts and edges byte-for-byte
+  ---
+  duration_ms: 1.182181
+  ...
+# Subtest: graph plan moves prerequisite before dependent; ablation retains original
+ok 89 - graph plan moves prerequisite before dependent; ablation retains original
+  ---
+  duration_ms: 0.1842
+  ...
+# Subtest: strong direct and explicit edge arm both see the edge
+ok 90 - strong direct and explicit edge arm both see the edge
+  ---
+  duration_ms: 0.235761
+  ...
+# Subtest: all arms are prompt-only, do not certify matched compute
+ok 91 - all arms are prompt-only, do not certify matched compute
+  ---
+  duration_ms: 0.21451
+  ...
+# Subtest: no edge implies graph and ablation same order
+ok 92 - no edge implies graph and ablation same order
+  ---
+  duration_ms: 0.09381
+  ...
+# Subtest: invalid semantic attribution never enters matched cohort
+ok 93 - invalid semantic attribution never enters matched cohort
+  ---
+  duration_ms: 0.27883
+  ...
+# Subtest: source fact text and IDs are mandatory
+ok 94 - source fact text and IDs are mandatory
+  ---
+  duration_ms: 0.09443
+  ...
+# Subtest: no invented genre-specific paragraph eligibility claims
+ok 95 - no invented genre-specific paragraph eligibility claims
+  ---
+  duration_ms: 0.21584
+  ...
+# Subtest: reader booklet generator uses cryptographically opaque pair IDs
+ok 96 - reader booklet generator uses cryptographically opaque pair IDs
+  ---
+  duration_ms: 0.430581
+  ...
+# Subtest: public booklet text excludes model and arm metadata by schema
+ok 97 - public booklet text excludes model and arm metadata by schema
+  ---
+  duration_ms: 0.27601
+  ...
+# Subtest: private mapping exists outside public packet directory
+ok 98 - private mapping exists outside public packet directory
+  ---
+  duration_ms: 0.07679
+  ...
+# Subtest: full assigned denominator and source-linked suspicious-number audit
+ok 99 - full assigned denominator and source-linked suspicious-number audit
+  ---
+  duration_ms: 3.342862
+  ...
+# Subtest: failed generations still count, no silent survivor-only evaluation
+ok 100 - failed generations still count, no silent survivor-only evaluation
+  ---
+  duration_ms: 0.2314
+  ...
+# Subtest: must not fabricate a missing arm or misattribute a source work
+ok 101 - must not fabricate a missing arm or misattribute a source work
+  ---
+  duration_ms: 0.43438
+  ...
+# Subtest: no dry-run report becomes an output review
+ok 102 - no dry-run report becomes an output review
+  ---
+  duration_ms: 0.12201
+  ...
+# Subtest: pilot has three independent author-generated source-work components
+ok 103 - pilot has three independent author-generated source-work components
+  ---
+  duration_ms: 0.874691
+  ...
+# Subtest: all four arms receive exactly same factual/uncertainty literals
+ok 104 - all four arms receive exactly same factual/uncertainty literals
+  ---
+  duration_ms: 2.558532
+  ...
+# Subtest: seeded order is repeatable, all arms present
+ok 105 - seeded order is repeatable, all arms present
+  ---
+  duration_ms: 0.85466
+  ...
+# Subtest: dry run reports 15 condition rows and never calls any model
+ok 106 - dry run reports 15 condition rows and never calls any model
+  ---
+  duration_ms: 1.019041
+  ...
+# Subtest: injected run wires actual response rows but no human quality claims
+ok 107 - injected run wires actual response rows but no human quality claims
+  ---
+  duration_ms: 1.070081
+  ...
+# Subtest: failed arms remain in the denominator, not silently removed
+ok 108 - failed arms remain in the denominator, not silently removed
+  ---
+  duration_ms: 0.4833
+  ...
+# Subtest: cannot treat repeated task ID or missing work as independent
+ok 109 - cannot treat repeated task ID or missing work as independent
+  ---
+  duration_ms: 0.32959
+  ...
+# Subtest: schema rejects invalid cli flags and nonexplicit mode
+ok 110 - schema rejects invalid cli flags and nonexplicit mode
+  ---
+  duration_ms: 0.153241
+  ...
+# Subtest: annotated discourse information is available to all arms, never only KSGT
+ok 111 - annotated discourse information is available to all arms, never only KSGT
+  ---
+  duration_ms: 0.56082
+  ...
+# Subtest: v0.3 arm adds possible Korean realization decisions but uses the same source and annotated evidence
+ok 112 - v0.3 arm adds possible Korean realization decisions but uses the same source and annotated evidence
+  ---
+  duration_ms: 0.32941
+  ...
+# Subtest: Groq live path uses provider-specific key; no accidental OpenAI credential fallback
+ok 113 - Groq live path uses provider-specific key; no accidental OpenAI credential fallback
+  ---
+  duration_ms: 0.23921
+  ...
+# Subtest: explicit CLI Groq selection is required for live run
+ok 114 - explicit CLI Groq selection is required for live run
+  ---
+  duration_ms: 0.108481
+  ...
+# Subtest: Groq selection requires its own key and never falls back to OpenAI
+ok 115 - Groq selection requires its own key and never falls back to OpenAI
+  ---
+  duration_ms: 0.911821
+  ...
+# Subtest: body uses supported chat fields, never secret
+ok 116 - body uses supported chat fields, never secret
+  ---
+  duration_ms: 0.14643
+  ...
+# Subtest: mock request routes only to Groq and does not log credentials
+ok 117 - mock request routes only to Groq and does not log credentials
+  ---
+  duration_ms: 0.700221
+  ...
+# Subtest: Qwen Groq non-thinking mode is explicit and model-specific
+ok 118 - Qwen Groq non-thinking mode is explicit and model-specific
+  ---
+  duration_ms: 0.18497
+  ...
+# Subtest: provider error omits private server response and credential
+ok 119 - provider error omits private server response and credential
+  ---
+  duration_ms: 0.18229
+  ...
+# Subtest: pair has two uniquely identified arms
+ok 120 - pair has two uniquely identified arms
+  ---
+  duration_ms: 1.474241
+  ...
+# Subtest: same source and equal serialized prompt characters on all development works
+ok 121 - same source and equal serialized prompt characters on all development works
+  ---
+  duration_ms: 1.01749
+  ...
+# Subtest: notice prerequisite changes order but nothing else in prompt
+ok 122 - notice prerequisite changes order but nothing else in prompt
+  ---
+  duration_ms: 0.16654
+  ...
+# Subtest: science edges already in source order can be nonbinding
+ok 123 - science edges already in source order can be nonbinding
+  ---
+  duration_ms: 0.162401
+  ...
+# Subtest: edge-free narrative is an identical-prompt negative control
+ok 124 - edge-free narrative is an identical-prompt negative control
+  ---
+  duration_ms: 0.11405
+  ...
+# Subtest: same information does not mean equal provider token budget
+ok 125 - same information does not mean equal provider token budget
+  ---
+  duration_ms: 0.1518
+  ...
+# Subtest: unknown policy fails closed
+ok 126 - unknown policy fails closed
+  ---
+  duration_ms: 0.26808
+  ...
+# Subtest: model invented edge rejected for both arms
+ok 127 - model invented edge rejected for both arms
+  ---
+  duration_ms: 0.09146
+  ...
+# Subtest: dependency cycles rejected before any prompt can be emitted
+ok 128 - dependency cycles rejected before any prompt can be emitted
+  ---
+  duration_ms: 0.20225
+  ...
+# Subtest: preflight identifies only an actual order intervention
+ok 129 - preflight identifies only an actual order intervention
+  ---
+  duration_ms: 1.579001
+  ...
+# Subtest: preflight never counts generated texts or human preferences
+ok 130 - preflight never counts generated texts or human preferences
+  ---
+  duration_ms: 0.326451
+  ...
+# Subtest: dry run does not call provider
+ok 131 - dry run does not call provider
+  ---
+  duration_ms: 1.05422
+  ...
+# Subtest: injected mock execution preserves pair and metadata
+ok 132 - injected mock execution preserves pair and metadata
+  ---
+  duration_ms: 0.450341
+  ...
+# Subtest: mock provider failure remains in the denominator
+ok 133 - mock provider failure remains in the denominator
+  ---
+  duration_ms: 0.58951
+  ...
+# Subtest: invalid request provider or unfrozen parameters rejected
+ok 134 - invalid request provider or unfrozen parameters rejected
+  ---
+  duration_ms: 0.25598
+  ...
+# Subtest: cohort duplication and fake holdout rejected
+ok 135 - cohort duplication and fake holdout rejected
+  ---
+  duration_ms: 0.11275
+  ...
+# Subtest: no graph effect is claimed on preordered science source
+ok 136 - no graph effect is claimed on preordered science source
+  ---
+  duration_ms: 0.172981
+  ...
+# Subtest: all source works included in denominator
+ok 137 - all source works included in denominator
+  ---
+  duration_ms: 0.60346
+  ...
+# Subtest: no synthetic output becomes provider generation or reader vote
+ok 138 - no synthetic output becomes provider generation or reader vote
+  ---
+  duration_ms: 0.137321
+  ...
+# Subtest: unverified external source disjointness rejected
+ok 139 - unverified external source disjointness rejected
+  ---
+  duration_ms: 0.23331
+  ...
+# Subtest: duplicate source works rejected
+ok 140 - duplicate source works rejected
+  ---
+  duration_ms: 0.07672
+  ...
+# Subtest: empty ballot does not create ratings
+ok 141 - empty ballot does not create ratings
+  ---
+  duration_ms: 0.21223
+  ...
+# Subtest: mock ballot stays descriptive and clustered by source work
+ok 142 - mock ballot stays descriptive and clustered by source work
+  ---
+  duration_ms: 0.37533
+  ...
+# Subtest: duplicate same-reader same-source same-pair disallowed even if A/B swapped
+ok 143 - duplicate same-reader same-source same-pair disallowed even if A/B swapped
+  ---
+  duration_ms: 0.09937
+  ...
+# Subtest: unblinded and artificial reader votes rejected
+ok 144 - unblinded and artificial reader votes rejected
+  ---
+  duration_ms: 0.07825
+  ...
+# Subtest: unknown work or unknown arm rejected
+ok 145 - unknown work or unknown arm rejected
+  ---
+  duration_ms: 0.178431
+  ...
+# Subtest: ties do not create wins
+ok 146 - ties do not create wins
+  ---
+  duration_ms: 0.24509
+  ...
+# Subtest: all 3 source works and all 9 cells preserved
+ok 147 - all 3 source works and all 9 cells preserved
+  ---
+  duration_ms: 2.127281
+  ...
+# Subtest: same information per task and 3 distinct arms
+ok 148 - same information per task and 3 distinct arms
+  ---
+  duration_ms: 0.36637
+  ...
+# Subtest: same edges visible in direct and explicit and graph arms
+ok 149 - same edges visible in direct and explicit and graph arms
+  ---
+  duration_ms: 0.169441
+  ...
+# Subtest: graph plan reorders the notice prerequisite
+ok 150 - graph plan reorders the notice prerequisite
+  ---
+  duration_ms: 0.23346
+  ...
+# Subtest: invalid edges fail closed before model invocation
+ok 151 - invalid edges fail closed before model invocation
+  ---
+  duration_ms: 0.23882
+  ...
+# Subtest: dry run sends zero requests
+ok 152 - dry run sends zero requests
+  ---
+  duration_ms: 1.121171
+  ...
+# Subtest: live mode requires explicit provider injection
+ok 153 - live mode requires explicit provider injection
+  ---
+  duration_ms: 0.40282
+  ...
+# Subtest: mock execution retains all nine cells
+ok 154 - mock execution retains all nine cells
+  ---
+  duration_ms: 0.47248
+  ...
+# Subtest: partial failures remain denominator
+ok 155 - partial failures remain denominator
+  ---
+  duration_ms: 1.261521
+  ...
+# Subtest: invalid model config rejected
+ok 156 - invalid model config rejected
+  ---
+  duration_ms: 0.272341
+  ...
+# Subtest: duplicate work is a failed gate
+ok 157 - duplicate work is a failed gate
+  ---
+  duration_ms: 0.17952
+  ...
+# Subtest: frozen R6 config valid and exactly 18 calls
+ok 158 - frozen R6 config valid and exactly 18 calls
+  ---
+  duration_ms: 2.656292
+  ...
+# Subtest: three unique arms and identical source per work
+ok 159 - three unique arms and identical source per work
+  ---
+  duration_ms: 5.217544
+  ...
+# Subtest: rotation deterministic by source ID
+ok 160 - rotation deterministic by source ID
+  ---
+  duration_ms: 0.13188
+  ...
+# Subtest: dry-run makes zero calls
+ok 161 - dry-run makes zero calls
+  ---
+  duration_ms: 1.439771
+  ...
+# Subtest: live invocation requires explicit injection
+ok 162 - live invocation requires explicit injection
+  ---
+  duration_ms: 0.586211
+  ...
+# Subtest: mock run retains usage and all 18 outcomes
+ok 163 - mock run retains usage and all 18 outcomes
+  ---
+  duration_ms: 1.174551
+  ...
+# Subtest: mock failures stay in denominator
+ok 164 - mock failures stay in denominator
+  ---
+  duration_ms: 1.330101
+  ...
+# Subtest: empty completion counts as failure
+ok 165 - empty completion counts as failure
+  ---
+  duration_ms: 0.97771
+  ...
+# Subtest: provider or model substitution rejected
+ok 166 - provider or model substitution rejected
+  ---
+  duration_ms: 0.216371
+  ...
+# Subtest: call count cannot increase
+ok 167 - call count cannot increase
+  ---
+  duration_ms: 0.20835
+  ...
+# Subtest: unlicensed source fails before any provider calls
+ok 168 - unlicensed source fails before any provider calls
+  ---
+  duration_ms: 0.18015
+  ...
+# Subtest: exactly six authored development source works and eighteen policy cells
+ok 169 - exactly six authored development source works and eighteen policy cells
+  ---
+  duration_ms: 1.714271
+  ...
+# Subtest: all policies see identical source packet and author protections
+ok 170 - all policies see identical source packet and author protections
+  ---
+  duration_ms: 1.248601
+  ...
+# Subtest: notices preserve unknown and negated source clauses
+ok 171 - notices preserve unknown and negated source clauses
+  ---
+  duration_ms: 0.09996
+  ...
+# Subtest: scientific uncertainty and noncausality both declared
+ok 172 - scientific uncertainty and noncausality both declared
+  ---
+  duration_ms: 0.188671
+  ...
+# Subtest: narratives authorize no new source events
+ok 173 - narratives authorize no new source events
+  ---
+  duration_ms: 0.06912
+  ...
+# Subtest: KSGT changes instruction not source packet
+ok 174 - KSGT changes instruction not source packet
+  ---
+  duration_ms: 0.12863
+  ...
+# Subtest: duplicate work rejected
+ok 175 - duplicate work rejected
+  ---
+  duration_ms: 0.58495
+  ...
+# Subtest: invalid source fact ID rejected
+ok 176 - invalid source fact ID rejected
+  ---
+  duration_ms: 0.09042
+  ...
+# Subtest: unlicensed edge rejected
+ok 177 - unlicensed edge rejected
+  ---
+  duration_ms: 0.19292
+  ...
+# Subtest: protected claim with unknown fact rejected
+ok 178 - protected claim with unknown fact rejected
+  ---
+  duration_ms: 0.219261
+  ...
+# Subtest: cyclic dependency rejected
+ok 179 - cyclic dependency rejected
+  ---
+  duration_ms: 0.11608
+  ...
+# Subtest: no external holdout and no human quality claimed
+ok 180 - no external holdout and no human quality claimed
+  ---
+  duration_ms: 0.79295
+  ...
+# Subtest: six source works and two genuine two-call rivals
+ok 181 - six source works and two genuine two-call rivals
+  ---
+  duration_ms: 0.917581
+  ...
+# Subtest: same exact source in all arms
+ok 182 - same exact source in all arms
+  ---
+  duration_ms: 0.46631
+  ...
+# Subtest: witnessed plan parses without becoming semantic gold
+ok 183 - witnessed plan parses without becoming semantic gold
+  ---
+  duration_ms: 0.36652
+  ...
+# Subtest: fenced JSON accepted
+ok 184 - fenced JSON accepted
+  ---
+  duration_ms: 0.15527
+  ...
+# Subtest: nonsyntactic plan rejected
+ok 185 - nonsyntactic plan rejected
+  ---
+  duration_ms: 0.299191
+  ...
+# Subtest: source claim needs evidence ID
+ok 186 - source claim needs evidence ID
+  ---
+  duration_ms: 0.15025
+  ...
+# Subtest: unknown ID rejected
+ok 187 - unknown ID rejected
+  ---
+  duration_ms: 0.09264
+  ...
+# Subtest: interpretation needs qualification
+ok 188 - interpretation needs qualification
+  ---
+  duration_ms: 0.17781
+  ...
+# Subtest: bridge cannot add world state
+ok 189 - bridge cannot add world state
+  ---
+  duration_ms: 0.22721
+  ...
+# Subtest: duplicate unit rejected
+ok 190 - duplicate unit rejected
+  ---
+  duration_ms: 0.28917
+  ...
+# Subtest: invalid phase rejected
+ok 191 - invalid phase rejected
+  ---
+  duration_ms: 0.670591
+  ...
+# Subtest: final stage still references original source
+ok 192 - final stage still references original source
+  ---
+  duration_ms: 0.18637
+  ...
+# Subtest: frozen config must cap 30 calls
+ok 193 - frozen config must cap 30 calls
+  ---
+  duration_ms: 0.70202
+  ...
+# Subtest: three policies and six sources give eighteen assignments
+ok 194 - three policies and six sources give eighteen assignments
+  ---
+  duration_ms: 0.575321
+  ...
+# Subtest: live requires explicit provider adapter
+ok 195 - live requires explicit provider adapter
+  ---
+  duration_ms: 0.19782
+  ...
+# Subtest: successful simulated execution totals thirty provider calls
+ok 196 - successful simulated execution totals thirty provider calls
+  ---
+  duration_ms: 2.614942
+  ...
+# Subtest: unparseable intermediate stops final and preserves failure denominator
+ok 197 - unparseable intermediate stops final and preserves failure denominator
+  ---
+  duration_ms: 1.074601
+  ...
+# Subtest: one provider exception is not silently discarded
+ok 198 - one provider exception is not silently discarded
+  ---
+  duration_ms: 1.18599
+  ...
+# Subtest: empty provider result fails instead of pretending output
+ok 199 - empty provider result fails instead of pretending output
+  ---
+  duration_ms: 1.772432
+  ...
+# Subtest: mock outcomes never become human or source-truth gold
+ok 200 - mock outcomes never become human or source-truth gold
+  ---
+  duration_ms: 0.13441
+  ...
+# Subtest: wrong model cannot contact provider
+ok 201 - wrong model cannot contact provider
+  ---
+  duration_ms: 0.27498
+  ...
+# Subtest: source ID laundering of invented chime still passes structural checking
+ok 202 - source ID laundering of invented chime still passes structural checking
+  ---
+  duration_ms: 1.558001
+  ...
+# Subtest: bridge claiming a new character action can falsely label itself addsWorldFact=false
+ok 203 - bridge claiming a new character action can falsely label itself addsWorldFact=false
+  ---
+  duration_ms: 0.188231
+  ...
+# Subtest: source fact turned into weak hypothesis cannot be rejected by schema alone
+ok 204 - source fact turned into weak hypothesis cannot be rejected by schema alone
+  ---
+  duration_ms: 0.24233
+  ...
+# Subtest: plan can omit a protected source fact without violating ID validation
+ok 205 - plan can omit a protected source fact without violating ID validation
+  ---
+  duration_ms: 0.14662
+  ...
+# Subtest: frozen request validates
+ok 206 - frozen request validates
+  ---
+  duration_ms: 0.485441
+  ...
+# Subtest: config refuses larger call count
+ok 207 - config refuses larger call count
+  ---
+  duration_ms: 0.21887
+  ...
+# Subtest: dry run makes zero calls
+ok 208 - dry run makes zero calls
+  ---
+  duration_ms: 1.044971
+  ...
+# Subtest: live run requires explicit provider
+ok 209 - live run requires explicit provider
+  ---
+  duration_ms: 0.1857
+  ...
+# Subtest: simulated 18-stage run preserves shared draft identity
+ok 210 - simulated 18-stage run preserves shared draft identity
+  ---
+  duration_ms: 1.663251
+  ...
+# Subtest: draft failure counts unattempted revisions
+ok 211 - draft failure counts unattempted revisions
+  ---
+  duration_ms: 0.5713
+  ...
+# Subtest: reviser failure remains a failure
+ok 212 - reviser failure remains a failure
+  ---
+  duration_ms: 1.206491
+  ...
+# Subtest: no human or semantic gold is invented
+ok 213 - no human or semantic gold is invented
+  ---
+  duration_ms: 0.22541
+  ...
+# Subtest: three distinct arms and eighteen intended outputs
+ok 214 - three distinct arms and eighteen intended outputs
+  ---
+  duration_ms: 0.881941
+  ...
+# Subtest: all policies see byte-identical original source JSON
+ok 215 - all policies see byte-identical original source JSON
+  ---
+  duration_ms: 0.51212
+  ...
+# Subtest: revisions share exact same draft SHA
+ok 216 - revisions share exact same draft SHA
+  ---
+  duration_ms: 0.18073
+  ...
+# Subtest: source accountability prioritizes minimal edits
+ok 217 - source accountability prioritizes minimal edits
+  ---
+  duration_ms: 0.14081
+  ...
+# Subtest: generic reviser has equal source access
+ok 218 - generic reviser has equal source access
+  ---
+  duration_ms: 0.09464
+  ...
+# Subtest: revision refuses empty or missing draft
+ok 219 - revision refuses empty or missing draft
+  ---
+  duration_ms: 0.24453
+  ...
+# Subtest: unrecognized arm is refused
+ok 220 - unrecognized arm is refused
+  ---
+  duration_ms: 0.06586
+  ...
+# Subtest: invalid work provenance fails closed
+ok 221 - invalid work provenance fails closed
+  ---
+  duration_ms: 0.05408
+  ...
+# Subtest: duplicate source-work fails closed
+ok 222 - duplicate source-work fails closed
+  ---
+  duration_ms: 0.22362
+  ...
+# Subtest: source metadata does not claim human preference or matched tokens
+ok 223 - source metadata does not claim human preference or matched tokens
+  ---
+  duration_ms: 0.24676
+  ...
+# Subtest: R8 six exposed development works: two identical four unknown
+ok 224 - R8 six exposed development works: two identical four unknown
+  ---
+  duration_ms: 0.76928
+  ...
+# Subtest: R8 genre notice: one identical one unknown
+ok 225 - R8 genre notice: one identical one unknown
+  ---
+  duration_ms: 0.07989
+  ...
+# Subtest: R8 genre science: one identical one unknown
+ok 226 - R8 genre science: one identical one unknown
+  ---
+  duration_ms: 0.08602
+  ...
+# Subtest: R8 genre scenes: two distinct unrated
+ok 227 - R8 genre scenes: two distinct unrated
+  ---
+  duration_ms: 0.06067
+  ...
+# Subtest: all identical outputs leave zero possible preference difference
+ok 228 - all identical outputs leave zero possible preference difference
+  ---
+  duration_ms: 0.09488
+  ...
+# Subtest: reject degenerate sample
+ok 229 - reject degenerate sample
+  ---
+  duration_ms: 0.21373
+  ...
+# Subtest: reject negative counts
+ok 230 - reject negative counts
+  ---
+  duration_ms: 0.09846
+  ...
+# Subtest: no human evidence implied
+ok 231 - no human evidence implied
+  ---
+  duration_ms: 0.05199
+  ...
+# Subtest: calibrated evidence yields proposal but not automatic edit
+ok 232 - calibrated evidence yields proposal but not automatic edit
+  ---
+  duration_ms: 0.6084
+  ...
+# Subtest: unreviewed evidence yields review
+ok 233 - unreviewed evidence yields review
+  ---
+  duration_ms: 1.01519
+  ...
+# Subtest: uncalibrated evidence yields review
+ok 234 - uncalibrated evidence yields review
+  ---
+  duration_ms: 0.06873
+  ...
+# Subtest: low benefit yields keep
+ok 235 - low benefit yields keep
+  ---
+  duration_ms: 0.09994
+  ...
+# Subtest: unsupported fact id rejected
+ok 236 - unsupported fact id rejected
+  ---
+  duration_ms: 0.248361
+  ...
+# Subtest: stale patch rejected
+ok 237 - stale patch rejected
+  ---
+  duration_ms: 0.36383
+  ...
+# Subtest: approval required
+ok 238 - approval required
+  ---
+  duration_ms: 0.1149
+  ...
+# Subtest: codepoint safe Unicode patch
+ok 239 - codepoint safe Unicode patch
+  ---
+  duration_ms: 0.09133
+  ...
+# Subtest: invalid reference rejected
+ok 240 - invalid reference rejected
+  ---
+  duration_ms: 0.21617
+  ...
+# Subtest: oversized rewrite is blocked
+ok 241 - oversized rewrite is blocked
+  ---
+  duration_ms: 0.28531
+  ...
+# Subtest: three source works and fifteen assignments
+ok 242 - three source works and fifteen assignments
+  ---
+  duration_ms: 2.649212
+  ...
+# Subtest: different arms are permutation of five policies
+ok 243 - different arms are permutation of five policies
+  ---
+  duration_ms: 0.51685
+  ...
+# Subtest: randomized order reproducible from seed
+ok 244 - randomized order reproducible from seed
+  ---
+  duration_ms: 0.11872
+  ...
+# Subtest: dry-run actually uses no provider
+ok 245 - dry-run actually uses no provider
+  ---
+  duration_ms: 1.272461
+  ...
+# Subtest: injected mock can exercise all 15 rows without remote calls
+ok 246 - injected mock can exercise all 15 rows without remote calls
+  ---
+  duration_ms: 1.501401
+  ...
+# Subtest: errors are preserved and not confused with generated passages
+ok 247 - errors are preserved and not confused with generated passages
+  ---
+  duration_ms: 1.433711
+  ...
+# Subtest: model-finished-by-length is not counted as success
+ok 248 - model-finished-by-length is not counted as success
+  ---
+  duration_ms: 1.215251
+  ...
+# Subtest: valid research-only row emits hashes but not text
+ok 249 - valid research-only row emits hashes but not text
+  ---
+  duration_ms: 0.808971
+  ...
+# Subtest: no raw text in inventory
+ok 250 - no raw text in inventory
+  ---
+  duration_ms: 0.914021
+  ...
+# Subtest: training requires separately established rights
+ok 251 - training requires separately established rights
+  ---
+  duration_ms: 0.30157
+  ...
+# Subtest: not-yet-verified rights cannot enter
+ok 252 - not-yet-verified rights cannot enter
+  ---
+  duration_ms: 0.08676
+  ...
+# Subtest: source work cannot leak across partitions
+ok 253 - source work cannot leak across partitions
+  ---
+  duration_ms: 0.15527
+  ...
+# Subtest: same source work across records same split is allowed
+ok 254 - same source work across records same split is allowed
+  ---
+  duration_ms: 0.1351
+  ...
+# Subtest: invalid split rejected
+ok 255 - invalid split rejected
+  ---
+  duration_ms: 0.10467
+  ...
+# Subtest: duplicate source works across datasets not blindly merged
+ok 256 - duplicate source works across datasets not blindly merged
+  ---
+  duration_ms: 0.07219
+  ...
+# Subtest: four strategy profiles
+ok 257 - four strategy profiles
+  ---
+  duration_ms: 1.293841
+  ...
+# Subtest: source sha identical for all profiles
+ok 258 - source sha identical for all profiles
+  ---
+  duration_ms: 0.618481
+  ...
+# Subtest: prompt sha differs across profiles
+ok 259 - prompt sha differs across profiles
+  ---
+  duration_ms: 0.24288
+  ...
+# Subtest: four conditions for each distinct source work
+ok 260 - four conditions for each distinct source work
+  ---
+  duration_ms: 0.24734
+  ...
+# Subtest: no fake model calls
+ok 261 - no fake model calls
+  ---
+  duration_ms: 0.12016
+  ...
+# Subtest: no fake human preferences
+ok 262 - no fake human preferences
+  ---
+  duration_ms: 0.09656
+  ...
+# Subtest: unknown profile rejected
+ok 263 - unknown profile rejected
+  ---
+  duration_ms: 0.273581
+  ...
+# Subtest: blank source rejected
+ok 264 - blank source rejected
+  ---
+  duration_ms: 0.08205
+  ...
+# Subtest: bad relation rejected
+ok 265 - bad relation rejected
+  ---
+  duration_ms: 0.21288
+  ...
+# Subtest: duplicate source unit rejected
+ok 266 - duplicate source unit rejected
+  ---
+  duration_ms: 0.3203
+  ...
+# Subtest: meta language is diagnostic not score
+ok 267 - meta language is diagnostic not score
+  ---
+  duration_ms: 0.37645
+  ...
+# Subtest: reader first asks not to delete important facts
+ok 268 - reader first asks not to delete important facts
+  ---
+  duration_ms: 0.100451
+  ...
+# Subtest: rhythm profile does not enforce monotonous short sentences
+ok 269 - rhythm profile does not enforce monotonous short sentences
+  ---
+  duration_ms: 0.03855
+  ...
+# Subtest: read-only source input is not mutated
+ok 270 - read-only source input is not mutated
+  ---
+  duration_ms: 0.6672
+  ...
+# Subtest: isolated source works partition independently
+ok 271 - isolated source works partition independently
+  ---
+  duration_ms: 3.227052
+  ...
+# Subtest: NFC and whitespace equivalent texts cannot cross split
+ok 272 - NFC and whitespace equivalent texts cannot cross split
+  ---
+  duration_ms: 0.455831
+  ...
+# Subtest: same text across distinct dataset ids cannot cross split
+ok 273 - same text across distinct dataset ids cannot cross split
+  ---
+  duration_ms: 0.20509
+  ...
+# Subtest: same source-work cannot be re-labeled as heldout
+ok 274 - same source-work cannot be re-labeled as heldout
+  ---
+  duration_ms: 0.17356
+  ...
+# Subtest: transitive ancestry reaches parent with no direct text match
+ok 275 - transitive ancestry reaches parent with no direct text match
+  ---
+  duration_ms: 0.14749
+  ...
+# Subtest: author groups do not split across development and heldout
+ok 276 - author groups do not split across development and heldout
+  ---
+  duration_ms: 0.10789
+  ...
+# Subtest: research-only license cannot silently become training permission
+ok 277 - research-only license cannot silently become training permission
+  ---
+  duration_ms: 0.11619
+  ...
+# Subtest: training permission is explicitly recorded but is not independently verified
+ok 278 - training permission is explicitly recorded but is not independently verified
+  ---
+  duration_ms: 0.1153
+  ...
+# Subtest: scores are independent observations, not a generated preference label
+ok 279 - scores are independent observations, not a generated preference label
+  ---
+  duration_ms: 0.401921
+  ...
+# Subtest: no raw text or author ids emitted in inventory
+ok 280 - no raw text or author ids emitted in inventory
+  ---
+  duration_ms: 0.29057
+  ...
+# Subtest: invalid scores are rejected not silently replaced
+ok 281 - invalid scores are rejected not silently replaced
+  ---
+  duration_ms: 0.14384
+  ...
+# Subtest: empty corpus yields honest zero counts
+ok 282 - empty corpus yields honest zero counts
+  ---
+  duration_ms: 0.05741
+  ...
+# Subtest: single reader cannot be training gold with default minimum two
+ok 283 - single reader cannot be training gold with default minimum two
+  ---
+  duration_ms: 1.792871
+  ...
+# Subtest: two independent agreeing readers produce a locally held contrast pair
+ok 284 - two independent agreeing readers produce a locally held contrast pair
+  ---
+  duration_ms: 0.18875
+  ...
+# Subtest: opposed readers never create a pair
+ok 285 - opposed readers never create a pair
+  ---
+  duration_ms: 0.09985
+  ...
+# Subtest: other dimension does not masquerade as naturalness
+ok 286 - other dimension does not masquerade as naturalness
+  ---
+  duration_ms: 0.13872
+  ...
+# Subtest: research only does not export raw outputs
+ok 287 - research only does not export raw outputs
+  ---
+  duration_ms: 0.15788
+  ...
+# Subtest: same rater cannot vote twice per axis
+ok 288 - same rater cannot vote twice per axis
+  ---
+  duration_ms: 0.25627
+  ...
+# Subtest: ties and abstentions do not count toward decisive reader requirement
+ok 289 - ties and abstentions do not count toward decisive reader requirement
+  ---
+  duration_ms: 0.14159
+  ...
+# Subtest: identical candidates are not a preference
+ok 290 - identical candidates are not a preference
+  ---
+  duration_ms: 0.07807
+  ...
+# Subtest: same prompt copied as a different source work is blocked
+ok 291 - same prompt copied as a different source work is blocked
+  ---
+  duration_ms: 0.249471
+  ...
+# Subtest: unsupported preference axis rejected
+ok 292 - unsupported preference axis rejected
+  ---
+  duration_ms: 0.30061
+  ...
+# Subtest: five source-identical architecture arms
+ok 293 - five source-identical architecture arms
+  ---
+  duration_ms: 1.825281
+  ...
+# Subtest: model and training counts are zero
+ok 294 - model and training counts are zero
+  ---
+  duration_ms: 0.37974
+  ...
+# Subtest: adjacent entity label never certifies coreference
+ok 295 - adjacent entity label never certifies coreference
+  ---
+  duration_ms: 0.120251
+  ...
+# Subtest: competing entity blocks automatic omission
+ok 296 - competing entity blocks automatic omission
+  ---
+  duration_ms: 0.08028
+  ...
+# Subtest: unannotated entity never compels omission
+ok 297 - unannotated entity never compels omission
+  ---
+  duration_ms: 0.10932
+  ...
+# Subtest: different discourse relation types preserved
+ok 298 - different discourse relation types preserved
+  ---
+  duration_ms: 0.06384
+  ...
+# Subtest: no authored relation cannot become causal relation
+ok 299 - no authored relation cannot become causal relation
+  ---
+  duration_ms: 0.08198
+  ...
+# Subtest: genre role is advice not authoritative source amendment
+ok 300 - genre role is advice not authoritative source amendment
+  ---
+  duration_ms: 0.04997
+  ...
+# Subtest: notice and science have distinct reader functions
+ok 301 - notice and science have distinct reader functions
+  ---
+  duration_ms: 0.18608
+  ...
+# Subtest: each arm shares literal source JSON
+ok 302 - each arm shares literal source JSON
+  ---
+  duration_ms: 0.37906
+  ...
+# Subtest: bad relation indices blocked by existing schema
+ok 303 - bad relation indices blocked by existing schema
+  ---
+  duration_ms: 0.285271
+  ...
+# Subtest: duplicate source work rejected
+ok 304 - duplicate source work rejected
+  ---
+  duration_ms: 0.65543
+  ...
+# Subtest: 3 authored dev tasks each have exactly 3 source-equal candidate plans
+ok 305 - 3 authored dev tasks each have exactly 3 source-equal candidate plans
+  ---
+  duration_ms: 1.822902
+  ...
+# Subtest: science: time facts are ordered as sow -> sprout -> leaves
+ok 306 - science: time facts are ordered as sow -> sprout -> leaves
+  ---
+  duration_ms: 0.21211
+  ...
+# Subtest: scene: original time constraints override author fact array order
+ok 307 - scene: original time constraints override author fact array order
+  ---
+  duration_ms: 0.10168
+  ...
+# Subtest: source ties are deterministic and stable
+ok 308 - source ties are deterministic and stable
+  ---
+  duration_ms: 1.418021
+  ...
+# Subtest: reader strategy uses only author-provided move tags
+ok 309 - reader strategy uses only author-provided move tags
+  ---
+  duration_ms: 0.2258
+  ...
+# Subtest: unknown and absent move tags do not authorize omission or new facts
+ok 310 - unknown and absent move tags do not authorize omission or new facts
+  ---
+  duration_ms: 0.19297
+  ...
+# Subtest: content is never rewritten by ordering
+ok 311 - content is never rewritten by ordering
+  ---
+  duration_ms: 0.95327
+  ...
+# Subtest: candidate messages have no free-standing source drift
+ok 312 - candidate messages have no free-standing source drift
+  ---
+  duration_ms: 0.34457
+  ...
+# Subtest: spoofed manual order is rejected
+ok 313 - spoofed manual order is rejected
+  ---
+  duration_ms: 0.290571
+  ...
+# Subtest: temporal cycles are detected and are not silently broken
+ok 314 - temporal cycles are detected and are not silently broken
+  ---
+  duration_ms: 0.25696
+  ...
+# Subtest: self temporal edge is forbidden
+ok 315 - self temporal edge is forbidden
+  ---
+  duration_ms: 0.12064
+  ...
+# Subtest: duplicate identical temporal edge is deduplicated
+ok 316 - duplicate identical temporal edge is deduplicated
+  ---
+  duration_ms: 0.08643
+  ...
+# Subtest: non temporal relation cannot assert temporal precedence
+ok 317 - non temporal relation cannot assert temporal precedence
+  ---
+  duration_ms: 0.07189
+  ...
+# Subtest: fact annotation count mismatch rejected before generation
+ok 318 - fact annotation count mismatch rejected before generation
+  ---
+  duration_ms: 0.09375
+  ...
+# Subtest: exact text receipts are NOT quality scores
+ok 319 - exact text receipts are NOT quality scores
+  ---
+  duration_ms: 0.11777
+  ...
+# Subtest: empty generation cannot masquerade as completed text
+ok 320 - empty generation cannot masquerade as completed text
+  ---
+  duration_ms: 0.050211
+  ...
+# Subtest: same input can legitimately produce the same ordering for multiple methods
+ok 321 - same input can legitimately produce the same ordering for multiple methods
+  ---
+  duration_ms: 0.15045
+  ...
+# Subtest: three NEW author-written development works, no external corpus
+ok 322 - three NEW author-written development works, no external corpus
+  ---
+  duration_ms: 0.614461
+  ...
+# Subtest: 27 complete Korean text candidates are composed, no model calls
+ok 323 - 27 complete Korean text candidates are composed, no model calls
+  ---
+  duration_ms: 4.146583
+  ...
+# Subtest: each of 9 cells has identical authoritative source hash
+ok 324 - each of 9 cells has identical authoritative source hash
+  ---
+  duration_ms: 0.806061
+  ...
+# Subtest: all fact IDs are represented once in every candidate
+ok 325 - all fact IDs are represented once in every candidate
+  ---
+  duration_ms: 2.995792
+  ...
+# Subtest: realized text has no internal labels or annotations
+ok 326 - realized text has no internal labels or annotations
+  ---
+  duration_ms: 1.272201
+  ...
+# Subtest: notice: application closes before program start in every plan
+ok 327 - notice: application closes before program start in every plan
+  ---
+  duration_ms: 0.33996
+  ...
+# Subtest: science: observation setup before seventh day in every plan
+ok 328 - science: observation setup before seventh day in every plan
+  ---
+  duration_ms: 0.33427
+  ...
+# Subtest: narrative: tickets pocketed before following Harin
+ok 329 - narrative: tickets pocketed before following Harin
+  ---
+  duration_ms: 0.31161
+  ...
+# Subtest: surface and ordering can be separately varied
+ok 330 - surface and ordering can be separately varied
+  ---
+  duration_ms: 0.320171
+  ...
+# Subtest: candidate segmentation is source-aligned, including multi-sentence segments
+ok 331 - candidate segmentation is source-aligned, including multi-sentence segments
+  ---
+  duration_ms: 0.3114
+  ...
+# Subtest: all variants must be explicitly author confirmed
+ok 332 - all variants must be explicitly author confirmed
+  ---
+  duration_ms: 0.38324
+  ...
+# Subtest: any missing surface style blocks production
+ok 333 - any missing surface style blocks production
+  ---
+  duration_ms: 0.11222
+  ...
+# Subtest: misaligned fact IDs block silently swapped surfaces
+ok 334 - misaligned fact IDs block silently swapped surfaces
+  ---
+  duration_ms: 0.07083
+  ...
+# Subtest: untrusted raw line breaks reject prompt injection disguised as a sentence
+ok 335 - untrusted raw line breaks reject prompt injection disguised as a sentence
+  ---
+  duration_ms: 0.06541
+  ...
+# Subtest: unapproved surface is not invented when the array is empty
+ok 336 - unapproved surface is not invented when the array is empty
+  ---
+  duration_ms: 0.057241
+  ...
+# Subtest: invalid order or style axis is not coerced to default
+ok 337 - invalid order or style axis is not coerced to default
+  ---
+  duration_ms: 0.069
+  ...
+# Subtest: summary never discloses original authored Korean sentences
+ok 338 - summary never discloses original authored Korean sentences
+  ---
+  duration_ms: 2.124101
+  ...
+# Subtest: script reports descriptive candidate diversity not naturalness
+ok 339 - script reports descriptive candidate diversity not naturalness
+  ---
+  duration_ms: 0.699241
+  ...
+# Subtest: synthetic contradictory temporal cycle is refused
+ok 340 - synthetic contradictory temporal cycle is refused
+  ---
+  duration_ms: 0.14736
+  ...
+# Subtest: wrong surface punctuation stops rather than silently autofixing
+ok 341 - wrong surface punctuation stops rather than silently autofixing
+  ---
+  duration_ms: 0.11505
+  ...
+# Subtest: shuffled source makes order styles genuinely distinguishable on all new works
+ok 342 - shuffled source makes order styles genuinely distinguishable on all new works
+  ---
+  duration_ms: 0.67035
+  ...
+# Subtest: fact-to-surface identity persists under nonchronological input fixture order
+ok 343 - fact-to-surface identity persists under nonchronological input fixture order
+  ---
+  duration_ms: 0.05536
+  ...
+# Subtest: three source works and 54 actual Korean composition cells
+ok 344 - three source works and 54 actual Korean composition cells
+  ---
+  duration_ms: 8.113776
+  ...
+# Subtest: three axes contain independent 3x3x2 combinations
+ok 345 - three axes contain independent 3x3x2 combinations
+  ---
+  duration_ms: 0.695021
+  ...
+# Subtest: BASE exact text matches R9.20 despite new boundary metadata
+ok 346 - BASE exact text matches R9.20 despite new boundary metadata
+  ---
+  duration_ms: 4.972143
+  ...
+# Subtest: boundary changes only exact adjacent fact pair and exact style
+ok 347 - boundary changes only exact adjacent fact pair and exact style
+  ---
+  duration_ms: 3.822293
+  ...
+# Subtest: no generated sentence is silently changed by an invalid or unmatched boundary rule
+ok 348 - no generated sentence is silently changed by an invalid or unmatched boundary rule
+  ---
+  duration_ms: 1.882081
+  ...
+# Subtest: at least one real authored boundary rule applies to a source-work plan
+ok 349 - at least one real authored boundary rule applies to a source-work plan
+  ---
+  duration_ms: 2.445842
+  ...
+# Subtest: source and time order are fixed when realization mode changes
+ok 350 - source and time order are fixed when realization mode changes
+  ---
+  duration_ms: 10.051077
+  ...
+# Subtest: duplicate author override is an error, no secret precedence by file order
+ok 351 - duplicate author override is an error, no secret precedence by file order
+  ---
+  duration_ms: 0.456571
+  ...
+# Subtest: unconfirmed author override must not enter output
+ok 352 - unconfirmed author override must not enter output
+  ---
+  duration_ms: 0.30471
+  ...
+# Subtest: incomplete or newline-injected replacement is rejected
+ok 353 - incomplete or newline-injected replacement is rejected
+  ---
+  duration_ms: 0.31994
+  ...
+# Subtest: author override with invalid fact reference fails closed
+ok 354 - author override with invalid fact reference fails closed
+  ---
+  duration_ms: 0.15552
+  ...
+# Subtest: self boundary is rejected
+ok 355 - self boundary is rejected
+  ---
+  duration_ms: 0.07987
+  ...
+# Subtest: missing surface fact text still fails in upstream validator
+ok 356 - missing surface fact text still fails in upstream validator
+  ---
+  duration_ms: 0.07241
+  ...
+# Subtest: invalid ordering method and style never silently default
+ok 357 - invalid ordering method and style never silently default
+  ---
+  duration_ms: 0.075521
+  ...
+# Subtest: empty rules are allowed but cannot imply boundary improvement
+ok 358 - empty rules are allowed but cannot imply boundary improvement
+  ---
+  duration_ms: 0.95322
+  ...
+# Subtest: safe receipt contains no Korean source prose or authored replacements
+ok 359 - safe receipt contains no Korean source prose or authored replacements
+  ---
+  duration_ms: 3.784403
+  ...
+# Subtest: all 54 results refuse to claim semantic quality or human preference
+ok 360 - all 54 results refuse to claim semantic quality or human preference
+  ---
+  duration_ms: 6.779995
+  ...
+# Subtest: same text may occur in multiple authored cells, do not inflate uniqueness
+ok 361 - same text may occur in multiple authored cells, do not inflate uniqueness
+  ---
+  duration_ms: 2.088631
+  ...
+# Subtest: three original works 54 actual composition slots from 3x3x2 design
+ok 362 - three original works 54 actual composition slots from 3x3x2 design
+  ---
+  duration_ms: 6.085715
+  ...
+# Subtest: BASE mode EXACTLY equals R9.21 boundary-adapted result for every condition
+ok 363 - BASE mode EXACTLY equals R9.21 boundary-adapted result for every condition
+  ---
+  duration_ms: 3.526802
+  ...
+# Subtest: new context rulebook is explicitly source-work and exact-facts bound
+ok 364 - new context rulebook is explicitly source-work and exact-facts bound
+  ---
+  duration_ms: 0.38205
+  ...
+# Subtest: rewrites keep fact ID trace, length of segments, and temporal plan unchanged
+ok 365 - rewrites keep fact ID trace, length of segments, and temporal plan unchanged
+  ---
+  duration_ms: 3.594953
+  ...
+# Subtest: Science: repeated seventh-day cue removed ONLY when exactly licensed by previous fact text
+ok 366 - Science: repeated seventh-day cue removed ONLY when exactly licensed by previous fact text
+  ---
+  duration_ms: 0.39579
+  ...
+# Subtest: a valid but differently ordered science plan does not get an unwarranted science rewrite
+ok 367 - a valid but differently ordered science plan does not get an unwarranted science rewrite
+  ---
+  duration_ms: 1.171401
+  ...
+# Subtest: rulebook with duplicated matching conditions must abort rather than choose by file order
+ok 368 - rulebook with duplicated matching conditions must abort rather than choose by file order
+  ---
+  duration_ms: 0.35144
+  ...
+# Subtest: corrupted source-text criterion cannot invoke a guessed rewrite
+ok 369 - corrupted source-text criterion cannot invoke a guessed rewrite
+  ---
+  duration_ms: 3.438843
+  ...
+# Subtest: invalid unapproved and multiline replacement refused
+ok 370 - invalid unapproved and multiline replacement refused
+  ---
+  duration_ms: 0.48186
+  ...
+# Subtest: unrecognized paragraph mode rejected
+ok 371 - unrecognized paragraph mode rejected
+  ---
+  duration_ms: 0.309681
+  ...
+# Subtest: source-independent semantically identical-looking text is not certified
+ok 372 - source-independent semantically identical-looking text is not certified
+  ---
+  duration_ms: 3.785852
+  ...
+# Subtest: safe receipt excludes all author-written Korean passages
+ok 373 - safe receipt excludes all author-written Korean passages
+  ---
+  duration_ms: 2.643612
+  ...
+# Subtest: source fact mutability is not hidden by same sourceWork name
+ok 374 - source fact mutability is not hidden by same sourceWork name
+  ---
+  duration_ms: 0.13658
+  ...
+# Subtest: all 3 genre rulebooks exercise at least one real match
+ok 375 - all 3 genre rulebooks exercise at least one real match
+  ---
+  duration_ms: 4.013613
+  ...
+# Subtest: all stages see identical authored source packet
+ok 376 - all stages see identical authored source packet
+  ---
+  duration_ms: 2.137841
+  ...
+# Subtest: generic and contextual revision use the EXACT same text of initial draft
+ok 377 - generic and contextual revision use the EXACT same text of initial draft
+  ---
+  duration_ms: 0.19155
+  ...
+# Subtest: dependency-less diagnostic rewrite never fabricates a draft
+ok 378 - dependency-less diagnostic rewrite never fabricates a draft
+  ---
+  duration_ms: 0.261681
+  ...
+# Subtest: unknown stages rejected
+ok 379 - unknown stages rejected
+  ---
+  duration_ms: 0.09015
+  ...
+# Subtest: dry-run requires no real provider and creates no simulated completions
+ok 380 - dry-run requires no real provider and creates no simulated completions
+  ---
+  duration_ms: 0.72402
+  ...
+# Subtest: twelve mocked generation calls make nine model-text slots plus three critiques; no human gold
+ok 381 - twelve mocked generation calls make nine model-text slots plus three critiques; no human gold
+  ---
+  duration_ms: 0.692241
+  ...
+# Subtest: failed draft skips its dependent editing calls instead of inventing evidence
+ok 382 - failed draft skips its dependent editing calls instead of inventing evidence
+  ---
+  duration_ms: 0.39329
+  ...
+# Subtest: non-stop truncations are retained as INCOMPLETE and not used as the shared draft
+ok 383 - non-stop truncations are retained as INCOMPLETE and not used as the shared draft
+  ---
+  duration_ms: 0.22782
+  ...
+# Subtest: safe summary cannot expose raw model prose or critic text
+ok 384 - safe summary cannot expose raw model prose or critic text
+  ---
+  duration_ms: 0.443281
+  ...
+# Subtest: resumes ONLY two unfinished stages, never successful old calls
+ok 385 - resumes ONLY two unfinished stages, never successful old calls
+  ---
+  duration_ms: 3.032502
+  ...
+# Subtest: source drift is fatal, never silently reuses a revision
+ok 386 - source drift is fatal, never silently reuses a revision
+  ---
+  duration_ms: 0.61651
+  ...
+# Subtest: missing earlier generic success stops before any retry
+ok 387 - missing earlier generic success stops before any retry
+  ---
+  duration_ms: 0.40014
+  ...
+# Subtest: a repeated truncation is preserved, not upgraded to success
+ok 388 - a repeated truncation is preserved, not upgraded to success
+  ---
+  duration_ms: 1.037091
+  ...
+# Subtest: reject a fake prior dry-run or missing raw source
+ok 389 - reject a fake prior dry-run or missing raw source
+  ---
+  duration_ms: 0.26975
+  ...
+# Subtest: dry run without drafts never calls a provider and marks all arms awaiting the shared draft
+ok 390 - dry run without drafts never calls a provider and marks all arms awaiting the shared draft
+  ---
+  duration_ms: 1.340191
+  ...
+# Subtest: dry run with drafts keeps the exact R9.23 generic prompt and waits for a compact proposal
+ok 391 - dry run with drafts keeps the exact R9.23 generic prompt and waits for a compact proposal
+  ---
+  duration_ms: 0.57493
+  ...
+# Subtest: dry run compact arm carries only accepted hypotheses in its user packet
+ok 392 - dry run compact arm carries only accepted hypotheses in its user packet
+  ---
+  duration_ms: 1.063471
+  ...
+# Subtest: mocked live execution runs 12 calls across four arms with one shared draft per work
+ok 393 - mocked live execution runs 12 calls across four arms with one shared draft per work
+  ---
+  duration_ms: 1.947911
+  ...
+# Subtest: safe summary omits draft, source, claim and generated prose
+ok 394 - safe summary omits draft, source, claim and generated prose
+  ---
+  duration_ms: 0.63444
+  ...
+# Subtest: zero accepted hypotheses in the two-call arm yields NO_CHANGE_AFTER_GATE with only the diagnosis call
+ok 395 - zero accepted hypotheses in the two-call arm yields NO_CHANGE_AFTER_GATE with only the diagnosis call
+  ---
+  duration_ms: 0.47949
+  ...
+# Subtest: invalid diagnosis JSON never reaches a revision call
+ok 396 - invalid diagnosis JSON never reaches a revision call
+  ---
+  duration_ms: 0.893341
+  ...
+# Subtest: truncated diagnosis is INCOMPLETE and does not trigger revision
+ok 397 - truncated diagnosis is INCOMPLETE and does not trigger revision
+  ---
+  duration_ms: 0.37975
+  ...
+# Subtest: one-call compact arm skips its call when every supplied hypothesis is rejected
+ok 398 - one-call compact arm skips its call when every supplied hypothesis is rejected
+  ---
+  duration_ms: 0.577351
+  ...
+# Subtest: missing provider sub-usage stays null instead of counting as zero tokens
+ok 399 - missing provider sub-usage stays null instead of counting as zero tokens
+  ---
+  duration_ms: 0.64414
+  ...
+# Subtest: accepts one grounded compact hypothesis and condenses it to one line
+ok 400 - accepts one grounded compact hypothesis and condenses it to one line
+  ---
+  duration_ms: 2.047451
+  ...
+# Subtest: rejects a draft span that is not a verbatim draft substring or has a wrong start offset
+ok 401 - rejects a draft span that is not a verbatim draft substring or has a wrong start offset
+  ---
+  duration_ms: 0.473071
+  ...
+# Subtest: source-requiring kinds need an exact quote in the declared fact or uncertainty
+ok 402 - source-requiring kinds need an exact quote in the declared fact or uncertainty
+  ---
+  duration_ms: 0.25819
+  ...
+# Subtest: R9.23 rain counterexample is withheld by the lexical overlap precheck; author confirmation can admit it
+ok 403 - R9.23 rain counterexample is withheld by the lexical overlap precheck; author confirmation can admit it
+  ---
+  duration_ms: 0.840731
+  ...
+# Subtest: a genuinely new draft detail with low lexical overlap is accepted
+ok 404 - a genuinely new draft detail with low lexical overlap is accepted
+  ---
+  duration_ms: 0.21181
+  ...
+# Subtest: duplicates by id or by kind-span-action are rejected
+ok 405 - duplicates by id or by kind-span-action are rejected
+  ---
+  duration_ms: 0.11314
+  ...
+# Subtest: caps at five hypotheses and at 600 condensed characters without silent truncation
+ok 406 - caps at five hypotheses and at 600 condensed characters without silent truncation
+  ---
+  duration_ms: 0.23224
+  ...
+# Subtest: invalid claims, unknown kinds and malformed proposals are rejected
+ok 407 - invalid claims, unknown kinds and malformed proposals are rejected
+  ---
+  duration_ms: 0.11992
+  ...
+# Subtest: diagnosis JSON parser accepts fenced valid JSON and never repairs invalid text
+ok 408 - diagnosis JSON parser accepts fenced valid JSON and never repairs invalid text
+  ---
+  duration_ms: 0.3674
+  ...
+# Subtest: safe summary exposes only counts, codes and hashes, never draft, source or claim prose
+ok 409 - safe summary exposes only counts, codes and hashes, never draft, source or claim prose
+  ---
+  duration_ms: 0.478781
+  ...
+# Subtest: the committed aggregate belongs to the committed cohort and declares zero live work
+ok 410 - the committed aggregate belongs to the committed cohort and declares zero live work
+  ---
+  duration_ms: 0.95862
+  ...
+# Subtest: every Python probe prediction matches the actual R9.24 gate outcome and overlap
+ok 411 - every Python probe prediction matches the actual R9.24 gate outcome and overlap
+  ---
+  duration_ms: 3.167893
+  ...
+# Subtest: the rain claim is withheld as UNSUPPORTED_ADDITION and accepted unchanged as WRONG_QUALIFIER
+ok 412 - the rain claim is withheld as UNSUPPORTED_ADDITION and accepted unchanged as WRONG_QUALIFIER
+  ---
+  duration_ms: 0.19512
+  ...
+# Subtest: two-character source spans escape the shared>=2 floor while three-character spans are withheld
+ok 413 - two-character source spans escape the shared>=2 floor while three-character spans are withheld
+  ---
+  duration_ms: 0.19884
+  ...
+# Subtest: the 6-to-7-character boundary witnesses share two bigrams but flip withheld to accepted
+ok 414 - the 6-to-7-character boundary witnesses share two bigrams but flip withheld to accepted
+  ---
+  duration_ms: 0.17576
+  ...
+# Subtest: boundary table is a non-monotonic staircase over span length with first withholdable length 3
+ok 415 - boundary table is a non-monotonic staircase over span length with first withholdable length 3
+  ---
+  duration_ms: 0.25696
+  ...
+# Subtest: committed exhaustive substring coverage matches a fresh recount with the actual gate rule
+ok 416 - committed exhaustive substring coverage matches a fresh recount with the actual gate rule
+  ---
+  duration_ms: 57.553232
+  ...
+# Subtest: the committed aggregate belongs to the committed cohort and declares zero live work
+ok 417 - the committed aggregate belongs to the committed cohort and declares zero live work
+  ---
+  duration_ms: 1.024811
+  ...
+# Subtest: every v1 column matches the actual frozen R9.24 gate and every v2 column matches the candidate module
+ok 418 - every v1 column matches the actual frozen R9.24 gate and every v2 column matches the candidate module
+  ---
+  duration_ms: 3.013232
+  ...
+# Subtest: the kind bypass closes only when the same cited quote is used
+ok 419 - the kind bypass closes only when the same cited quote is used
+  ---
+  duration_ms: 0.207711
+  ...
+# Subtest: candidate v2 is not applied to non-source kinds or confirmed hypotheses
+ok 420 - candidate v2 is not applied to non-source kinds or confirmed hypotheses
+  ---
+  duration_ms: 0.14947
+  ...
+# Subtest: the committed v2 boundary table matches a fresh recount and keeps seven drops
+ok 421 - the committed v2 boundary table matches a fresh recount and keeps seven drops
+  ---
+  duration_ms: 0.23028
+  ...
+# Subtest: committed exhaustive v2 coverage matches a fresh recount in both quote conditions
+ok 422 - committed exhaustive v2 coverage matches a fresh recount in both quote conditions
+  ---
+  duration_ms: 64.453916
+  ...
+# Subtest: quote overlap reports counts against the cited quote, not the packet
+ok 423 - quote overlap reports counts against the cited quote, not the packet
+  ---
+  duration_ms: 2.068882
+  ...
+# Subtest: a four-bigram floor blocks short verbatim source spans
+ok 424 - a four-bigram floor blocks short verbatim source spans
+  ---
+  duration_ms: 0.22127
+  ...
+# Subtest: the coefficient threshold holds exactly at one half and rejects one shared bigram
+ok 425 - the coefficient threshold holds exactly at one half and rejects one shared bigram
+  ---
+  duration_ms: 0.23334
+  ...
+# Subtest: the rain span is withheld while it cites the rain quote and accepted while it cites another quote
+ok 426 - the rain span is withheld while it cites the rain quote and accepted while it cites another quote
+  ---
+  duration_ms: 0.12455
+  ...
+# Subtest: the kind bypass closes for WRONG_QUALIFIER and MISSING_CONDITION that cite the echoed quote
+ok 427 - the kind bypass closes for WRONG_QUALIFIER and MISSING_CONDITION that cite the echoed quote
+  ---
+  duration_ms: 0.163541
+  ...
+# Subtest: non-source kinds and author-confirmed hypotheses are not checked
+ok 428 - non-source kinds and author-confirmed hypotheses are not checked
+  ---
+  duration_ms: 0.16869
+  ...
+# Subtest: an invalid source quote is rejected with the frozen R9.24 code instead of held
+ok 429 - an invalid source quote is rejected with the frozen R9.24 code instead of held
+  ---
+  duration_ms: 0.1058
+  ...
+# Subtest: malformed inputs raise explicit error codes
+ok 430 - malformed inputs raise explicit error codes
+  ---
+  duration_ms: 0.30633
+  ...
+# Subtest: the committed aggregate reproduces from the committed manifest and counts 3 admit, 7 hold, 2 reject
+ok 431 - the committed aggregate reproduces from the committed manifest and counts 3 admit, 7 hold, 2 reject
+  ---
+  duration_ms: 1.851502
+  ...
+# Subtest: the twelve decisions match the preregistered table
+ok 432 - the twelve decisions match the preregistered table
+  ---
+  duration_ms: 0.20342
+  ...
+# Subtest: a non-allowlisted or missing license is rejected
+ok 433 - a non-allowlisted or missing license is rejected
+  ---
+  duration_ms: 0.11005
+  ...
+# Subtest: gated or private candidates are rejected
+ok 434 - gated or private candidates are rejected
+  ---
+  duration_ms: 0.08268
+  ...
+# Subtest: revision pin, license evidence URL and Korean language tag are checked
+ok 435 - revision pin, license evidence URL and Korean language tag are checked
+  ---
+  duration_ms: 0.1248
+  ...
+# Subtest: admitting an AI-annotated field is a hard failure
+ok 436 - admitting an AI-annotated field is a hard failure
+  ---
+  duration_ms: 0.06639
+  ...
+# Subtest: synthetic, mixed, open terms risk, unverified rows and oversized configs hold
+ok 437 - synthetic, mixed, open terms risk, unverified rows and oversized configs hold
+  ---
+  duration_ms: 0.15094
+  ...
+# Subtest: adapterRecord feeds the R9.16 provenance gate with RESEARCH_ONLY and no training permission
+ok 438 - adapterRecord feeds the R9.16 provenance gate with RESEARCH_ONLY and no training permission
+  ---
+  duration_ms: 1.270561
+  ...
+# Subtest: the manifest stores hashes, lengths and a Hangul ratio, never corpus text
+ok 439 - the manifest stores hashes, lengths and a Hangul ratio, never corpus text
+  ---
+  duration_ms: 0.40612
+  ...
+# Subtest: validateManifest reports shape errors without throwing
+ok 440 - validateManifest reports shape errors without throwing
+  ---
+  duration_ms: 0.35289
+  ...
+# Subtest: a flat AI-slop fixture fails the rhythm and closing-function axes
+ok 441 - a flat AI-slop fixture fails the rhythm and closing-function axes
+  ---
+  duration_ms: 2.146022
+  ...
+# Subtest: a rhythm-varied human fixture passes every axis
+ok 442 - a rhythm-varied human fixture passes every axis
+  ---
+  duration_ms: 0.749121
+  ...
+# Subtest: short formula, table and meta text raises no flag
+ok 443 - short formula, table and meta text raises no flag
+  ---
+  duration_ms: 0.24921
+  ...
+# Subtest: there is no single composite score field anywhere in the report
+ok 444 - there is no single composite score field anywhere in the report
+  ---
+  duration_ms: 0.32931
+  ...
+# Subtest: ending types separate formal, polite, past, present, predicate and question forms
+ok 445 - ending types separate formal, polite, past, present, predicate and question forms
+  ---
+  duration_ms: 0.08267
+  ...
+# Subtest: closing function classifies limitation, action, result, interpretation and question endings
+ok 446 - closing function classifies limitation, action, result, interpretation and question endings
+  ---
+  duration_ms: 0.970341
+  ...
+# Subtest: compression boundary holds exactly at 0.60 warn and 0.50 fail
+ok 447 - compression boundary holds exactly at 0.60 warn and 0.50 fail
+  ---
+  duration_ms: 0.3751
+  ...
+# Subtest: compression boundary reports deleted sentences from an edited revision
+ok 448 - compression boundary reports deleted sentences from an edited revision
+  ---
+  duration_ms: 0.08621
+  ...
+# Subtest: an English document skips Korean-only axes but still measures sentence CV
+ok 449 - an English document skips Korean-only axes but still measures sentence CV
+  ---
+  duration_ms: 0.486741
+  ...
+# Subtest: rescoreR923 rejects a non-R9.23 document and never copies raw text
+ok 450 - rescoreR923 rejects a non-R9.23 document and never copies raw text
+  ---
+  duration_ms: 1.318601
+  ...
+# Subtest: empty or non-string input raises explicit error codes
+ok 451 - empty or non-string input raises explicit error codes
+  ---
+  duration_ms: 0.64814
+  ...
+# Subtest: length_top20 flags only the paragraph top 20 percent sentences
+ok 452 - length_top20 flags only the paragraph top 20 percent sentences
+  ---
+  duration_ms: 1.587031
+  ...
+# Subtest: hapax_content flags a sentence carrying a document-once content word
+ok 453 - hapax_content flags a sentence carrying a document-once content word
+  ---
+  duration_ms: 0.39302
+  ...
+# Subtest: speaker_marker flags a quotation and a speech verb sentence
+ok 454 - speaker_marker flags a quotation and a speech verb sentence
+  ---
+  duration_ms: 0.16327
+  ...
+# Subtest: peakLabels reports the union of families and no composite score field
+ok 455 - peakLabels reports the union of families and no composite score field
+  ---
+  duration_ms: 0.433741
+  ...
+# Subtest: containment is content-word overlap and survival holds at the 0.60 boundary
+ok 456 - containment is content-word overlap and survival holds at the 0.60 boundary
+  ---
+  duration_ms: 0.19779
+  ...
+# Subtest: pairPeaks keeps every peak when the edit repeats the draft
+ok 457 - pairPeaks keeps every peak when the edit repeats the draft
+  ---
+  duration_ms: 0.14823
+  ...
+# Subtest: pairPeaks drops a peak that the edit deleted
+ok 458 - pairPeaks drops a peak that the edit deleted
+  ---
+  duration_ms: 0.13504
+  ...
+# Subtest: evaluateR923 groups six pairs by R9.28 status and reports the FAIL minus WARN difference
+ok 459 - evaluateR923 groups six pairs by R9.28 status and reports the FAIL minus WARN difference
+  ---
+  duration_ms: 1.701451
+  ...
+# Subtest: falsification fires when all six pairs are at least 0.90
+ok 460 - falsification fires when all six pairs are at least 0.90
+  ---
+  duration_ms: 0.243991
+  ...
+# Subtest: falsification fires when the FAIL minus WARN difference is zero
+ok 461 - falsification fires when the FAIL minus WARN difference is zero
+  ---
+  duration_ms: 0.27401
+  ...
+# Subtest: manual agreement below 0.70 invalidates the rule
+ok 462 - manual agreement below 0.70 invalidates the rule
+  ---
+  duration_ms: 0.2787
+  ...
+# Subtest: evaluateR923 rejects a non-R9.23 input and never copies raw text into the result
+ok 463 - evaluateR923 rejects a non-R9.23 input and never copies raw text into the result
+  ---
+  duration_ms: 0.5564
+  ...
+# Subtest: the CLI exits with code 2 when required arguments are missing
+ok 464 - the CLI exits with code 2 when required arguments are missing
+  ---
+  duration_ms: 18.702364
+  ...
+# Subtest: empty input raises explicit error codes
+ok 465 - empty input raises explicit error codes
+  ---
+  duration_ms: 0.30851
+  ...
+# Subtest: brokenReferences is empty for a paragraph whose demonstrative has its antecedent
+ok 466 - brokenReferences is empty for a paragraph whose demonstrative has its antecedent
+  ---
+  duration_ms: 1.789901
+  ...
+# Subtest: brokenReferences flags a demonstrative noun whose antecedent was removed
+ok 467 - brokenReferences flags a demonstrative noun whose antecedent was removed
+  ---
+  duration_ms: 0.34654
+  ...
+# Subtest: brokenReferences flags a pronoun with no entity in the preceding context
+ok 468 - brokenReferences flags a pronoun with no entity in the preceding context
+  ---
+  duration_ms: 0.13028
+  ...
+# Subtest: brokenReferences resolves a pronoun when the previous sentence names an entity
+ok 469 - brokenReferences resolves a pronoun when the previous sentence names an entity
+  ---
+  duration_ms: 0.09877
+  ...
+# Subtest: brokenReferences skips time deictics and document-once summative nouns
+ok 470 - brokenReferences skips time deictics and document-once summative nouns
+  ---
+  duration_ms: 0.16438
+  ...
+# Subtest: revisionDependencyCone returns a zero cone when nothing changed
+ok 471 - revisionDependencyCone returns a zero cone when nothing changed
+  ---
+  duration_ms: 0.788191
+  ...
+# Subtest: revisionDependencyCone opens a cone over same and adjacent paragraphs and counts recheck-only sentences
+ok 472 - revisionDependencyCone opens a cone over same and adjacent paragraphs and counts recheck-only sentences
+  ---
+  duration_ms: 1.03122
+  ...
+# Subtest: alignAfter keeps containment at or above 0.90 as unchanged
+ok 473 - alignAfter keeps containment at or above 0.90 as unchanged
+  ---
+  duration_ms: 0.137621
+  ...
+# Subtest: evaluateR923 returns cone pairs, clean false positives and no raw text
+ok 474 - evaluateR923 returns cone pairs, clean false positives and no raw text
+  ---
+  duration_ms: 0.79708
+  ...
+# Subtest: falsification fires when a synthetic failure is missed
+ok 475 - falsification fires when a synthetic failure is missed
+  ---
+  duration_ms: 0.553031
+  ...
+# Subtest: falsification fires when clean documents exceed one false positive
+ok 476 - falsification fires when clean documents exceed one false positive
+  ---
+  duration_ms: 0.38452
+  ...
+# Subtest: evaluateR923 rejects a non-R9.23 input and empty text
+ok 477 - evaluateR923 rejects a non-R9.23 input and empty text
+  ---
+  duration_ms: 1.779691
+  ...
+# Subtest: the CLI exits with code 2 when the input argument is missing
+ok 478 - the CLI exits with code 2 when the input argument is missing
+  ---
+  duration_ms: 17.428443
+  ...
+# Subtest: the module carries the same 18 connective keys as slop_gate v1.1.0
+ok 479 - the module carries the same 18 connective keys as slop_gate v1.1.0
+  ---
+  duration_ms: 1.971041
+  ...
+# Subtest: analyzeConnectiveGaps counts connectives and distinct types per document
+ok 480 - analyzeConnectiveGaps counts connectives and distinct types per document
+  ---
+  duration_ms: 1.316551
+  ...
+# Subtest: sentence gap and paragraph gap are measured between repeated occurrences
+ok 481 - sentence gap and paragraph gap are measured between repeated occurrences
+  ---
+  duration_ms: 0.24122
+  ...
+# Subtest: a connective repeated in adjacent paragraphs raises the long-gap and opening warnings
+ok 482 - a connective repeated in adjacent paragraphs raises the long-gap and opening warnings
+  ---
+  duration_ms: 0.214961
+  ...
+# Subtest: a connective repeated two paragraphs apart without opening repeats raises no warning
+ok 483 - a connective repeated two paragraphs apart without opening repeats raises no warning
+  ---
+  duration_ms: 0.17047
+  ...
+# Subtest: this module warns on an adjacent-paragraph repeat that the slop_gate short-gap rule misses
+ok 484 - this module warns on an adjacent-paragraph repeat that the slop_gate short-gap rule misses
+  ---
+  duration_ms: 0.14871
+  ...
+# Subtest: transition diversity is the share of distinct connectives among paragraph openings
+ok 485 - transition diversity is the share of distinct connectives among paragraph openings
+  ---
+  duration_ms: 0.21583
+  ...
+# Subtest: repeatedMinSentenceGap is null when no connective repeats
+ok 486 - repeatedMinSentenceGap is null when no connective repeats
+  ---
+  duration_ms: 0.789561
+  ...
+# Subtest: analyzeConnectiveGaps rejects empty input
+ok 487 - analyzeConnectiveGaps rejects empty input
+  ---
+  duration_ms: 0.39557
+  ...
+# Subtest: evaluateDocs flags zero warnings across the sample as falsification
+ok 488 - evaluateDocs flags zero warnings across the sample as falsification
+  ---
+  duration_ms: 0.57483
+  ...
+# Subtest: evaluateDocs compares FAIL WARN and PASS repeated gaps within one sentence
+ok 489 - evaluateDocs compares FAIL WARN and PASS repeated gaps within one sentence
+  ---
+  duration_ms: 0.323901
+  ...
+# Subtest: evaluateDocs notes a missing R9.28 PASS group
+ok 490 - evaluateDocs notes a missing R9.28 PASS group
+  ---
+  duration_ms: 0.12592
+  ...
+# Subtest: the CLI exits with code 2 when required arguments are missing
+ok 491 - the CLI exits with code 2 when required arguments are missing
+  ---
+  duration_ms: 18.859653
+  ...
+# Subtest: the colour lexicon catches a colour word and skips an ordinary noun
+ok 492 - the colour lexicon catches a colour word and skips an ordinary noun
+  ---
+  duration_ms: 2.301612
+  ...
+# Subtest: the mimetic lexicon catches an onomatopoeia
+ok 493 - the mimetic lexicon catches an onomatopoeia
+  ---
+  duration_ms: 0.2439
+  ...
+# Subtest: the adnominal detector counts determiners, genitive forms and adnominal forms
+ok 494 - the adnominal detector counts determiners, genitive forms and adnominal forms
+  ---
+  duration_ms: 1.724931
+  ...
+# Subtest: endingType separates formal polite, past, present, question and copula forms
+ok 495 - endingType separates formal polite, past, present, question and copula forms
+  ---
+  duration_ms: 0.16487
+  ...
+# Subtest: preservation gives after over before types and a loss rate
+ok 496 - preservation gives after over before types and a loss rate
+  ---
+  duration_ms: 0.616061
+  ...
+# Subtest: a category absent before the edit reports a null preservation rate
+ok 497 - a category absent before the edit reports a null preservation rate
+  ---
+  duration_ms: 0.15778
+  ...
+# Subtest: preservation rejects empty input
+ok 498 - preservation rejects empty input
+  ---
+  duration_ms: 0.25294
+  ...
+# Subtest: evaluatePilot pools types and treats a net loss below five percent as no signal
+ok 499 - evaluatePilot pools types and treats a net loss below five percent as no signal
+  ---
+  duration_ms: 0.49467
+  ...
+# Subtest: evaluatePilot invalidates the pilot when lexicon recall is below 0.80
+ok 500 - evaluatePilot invalidates the pilot when lexicon recall is below 0.80
+  ---
+  duration_ms: 0.348131
+  ...
+# Subtest: evaluatePilot reports lost types and never copies raw text
+ok 501 - evaluatePilot reports lost types and never copies raw text
+  ---
+  duration_ms: 0.36653
+  ...
+# Subtest: the CLI exits with code 2 when required arguments are missing
+ok 502 - the CLI exits with code 2 when required arguments are missing
+  ---
+  duration_ms: 17.292342
+  ...
+# Subtest: inversionFragment flags a predicate-less sentence as a fragment
+ok 503 - inversionFragment flags a predicate-less sentence as a fragment
+  ---
+  duration_ms: 1.494561
+  ...
+# Subtest: inversionFragment flags a particle-final sentence as inversion
+ok 504 - inversionFragment flags a particle-final sentence as inversion
+  ---
+  duration_ms: 0.13924
+  ...
+# Subtest: length_top20 marks only the paragraph top 20 percent sentences
+ok 505 - length_top20 marks only the paragraph top 20 percent sentences
+  ---
+  duration_ms: 1.17298
+  ...
+# Subtest: hapax_content marks a sentence with a document-once content word
+ok 506 - hapax_content marks a sentence with a document-once content word
+  ---
+  duration_ms: 0.321981
+  ...
+# Subtest: wildnessProfile reports peak density per 1000 tokens
+ok 507 - wildnessProfile reports peak density per 1000 tokens
+  ---
+  duration_ms: 0.33935
+  ...
+# Subtest: survival holds at the 0.60 containment boundary
+ok 508 - survival holds at the 0.60 containment boundary
+  ---
+  duration_ms: 0.29619
+  ...
+# Subtest: pairSurvival keeps peaks on an identical edit and drops deleted peaks
+ok 509 - pairSurvival keeps peaks on an identical edit and drops deleted peaks
+  ---
+  duration_ms: 0.28398
+  ...
+# Subtest: cohenKappa reports 1 for perfect agreement and null for degenerate all-positive labels
+ok 510 - cohenKappa reports 1 for perfect agreement and null for degenerate all-positive labels
+  ---
+  duration_ms: 0.17643
+  ...
+# Subtest: summarizePairs falsifies at 0.85 all pairs or a zero FAIL minus WARN difference
+ok 511 - summarizePairs falsifies at 0.85 all pairs or a zero FAIL minus WARN difference
+  ---
+  duration_ms: 0.324361
+  ...
+# Subtest: evaluateR923 returns six pairs, density rows and a FAIL minus WARN difference
+ok 512 - evaluateR923 returns six pairs, density rows and a FAIL minus WARN difference
+  ---
+  duration_ms: 2.082211
+  ...
+# Subtest: manual labels feed the kappa test and a low kappa invalidates the rule
+ok 513 - manual labels feed the kappa test and a low kappa invalidates the rule
+  ---
+  duration_ms: 0.915891
+  ...
+# Subtest: evaluateR923 rejects bad input and empty text
+ok 514 - evaluateR923 rejects bad input and empty text
+  ---
+  duration_ms: 0.31339
+  ...
+# Subtest: the CLI exits with code 2 when required arguments are missing
+ok 515 - the CLI exits with code 2 when required arguments are missing
+  ---
+  duration_ms: 19.282164
+  ...
+# Subtest: different anchor groups permit three conditional boundaries
+ok 516 - different anchor groups permit three conditional boundaries
+  ---
+  duration_ms: 0.519771
+  ...
+# Subtest: adjacent anchors only conditionally identify
+ok 517 - adjacent anchors only conditionally identify
+  ---
+  duration_ms: 0.16278
+  ...
+# Subtest: same-group anchors do not create transition
+ok 518 - same-group anchors do not create transition
+  ---
+  duration_ms: 0.07834
+  ...
+# Subtest: crossing candidate groups detected
+ok 519 - crossing candidate groups detected
+  ---
+  duration_ms: 0.15002
+  ...
+# Subtest: conflicting evidence rejected
+ok 520 - conflicting evidence rejected
+  ---
+  duration_ms: 0.271761
+  ...
+# Subtest: invalid index rejected
+ok 521 - invalid index rejected
+  ---
+  duration_ms: 0.09817
+  ...
+# Subtest: identical duplicate anchors deduplicated
+ok 522 - identical duplicate anchors deduplicated
+  ---
+  duration_ms: 0.10911
+  ...
+# Subtest: valid unscored packet is not evidence of superiority
+ok 523 - valid unscored packet is not evidence of superiority
+  ---
+  duration_ms: 0.680721
+  ...
+# Subtest: reject same source across splits
+ok 524 - reject same source across splits
+  ---
+  duration_ms: 0.13263
+  ...
+# Subtest: reject revealed arm key
+ok 525 - reject revealed arm key
+  ---
+  duration_ms: 0.11009
+  ...
+# Subtest: reject simulated unadmitted reader
+ok 526 - reject simulated unadmitted reader
+  ---
+  duration_ms: 0.08397
+  ...
+# Subtest: reject malformed output digest
+ok 527 - reject malformed output digest
+  ---
+  duration_ms: 0.12644
+  ...
+# Subtest: reject identical outputs
+ok 528 - reject identical outputs
+  ---
+  duration_ms: 0.08221
+  ...
+# Subtest: reject duplicated work id
+ok 529 - reject duplicated work id
+  ---
+  duration_ms: 0.12983
+  ...
+# Subtest: ratings still do not independently prove superiority
+ok 530 - ratings still do not independently prove superiority
+  ---
+  duration_ms: 0.07516
+  ...
+# Subtest: NFC and whitespace normalized
+ok 531 - NFC and whitespace normalized
+  ---
+  duration_ms: 0.60892
+  ...
+# Subtest: source repeats preserve ambiguity
+ok 532 - source repeats preserve ambiguity
+  ---
+  duration_ms: 0.16954
+  ...
+# Subtest: multiplicities count all pairs
+ok 533 - multiplicities count all pairs
+  ---
+  duration_ms: 0.07413
+  ...
+# Subtest: no raw text in census
+ok 534 - no raw text in census
+  ---
+  duration_ms: 0.07705
+  ...
+# Subtest: reject non-text rows
+ok 535 - reject non-text rows
+  ---
+  duration_ms: 0.220561
+  ...
+# Subtest: one work two repeats requires fourteen provider calls
+ok 536 - one work two repeats requires fourteen provider calls
+  ---
+  duration_ms: 1.855941
+  ...
+# Subtest: each draft reused by two revisers
+ok 537 - each draft reused by two revisers
+  ---
+  duration_ms: 0.24462
+  ...
+# Subtest: retain strong direct one-call baseline
+ok 538 - retain strong direct one-call baseline
+  ---
+  duration_ms: 0.11779
+  ...
+# Subtest: seeded reproducibility
+ok 539 - seeded reproducibility
+  ---
+  duration_ms: 0.56666
+  ...
+# Subtest: distinct replicates
+ok 540 - distinct replicates
+  ---
+  duration_ms: 0.11846
+  ...
+# Subtest: no source text in output
+ok 541 - no source text in output
+  ---
+  duration_ms: 0.0678
+  ...
+# Subtest: reject duplicate source work IDs
+ok 542 - reject duplicate source work IDs
+  ---
+  duration_ms: 0.331971
+  ...
+# Subtest: reject invalid source hash
+ok 543 - reject invalid source hash
+  ---
+  duration_ms: 0.08929
+  ...
+# Subtest: each draft reviser order reverses between two replicates
+ok 544 - each draft reviser order reverses between two replicates
+  ---
+  duration_ms: 0.26615
+  ...
+# Subtest: same source under different work identifiers is not an independent unit
+ok 545 - same source under different work identifiers is not an independent unit
+  ---
+  duration_ms: 0.25186
+  ...
+# Subtest: task-local human action is not semantic gold or preference
+ok 546 - task-local human action is not semantic gold or preference
+  ---
+  duration_ms: 1.476661
+  ...
+# Subtest: missing source bytes HOLD even when published report is real
+ok 547 - missing source bytes HOLD even when published report is real
+  ---
+  duration_ms: 0.22274
+  ...
+# Subtest: licensing uncertainty blocks admission
+ok 548 - licensing uncertainty blocks admission
+  ---
+  duration_ms: 0.07654
+  ...
+# Subtest: claimed native fluency never inferred from Korean rewrite
+ok 549 - claimed native fluency never inferred from Korean rewrite
+  ---
+  duration_ms: 0.07109
+  ...
+# Subtest: AI-assisted provenance cannot count as fully independent human record
+ok 550 - AI-assisted provenance cannot count as fully independent human record
+  ---
+  duration_ms: 0.0746
+  ...
+# Subtest: invented semantic gold blocked
+ok 551 - invented semantic gold blocked
+  ---
+  duration_ms: 0.05871
+  ...
+# Subtest: invented new output native preference blocked
+ok 552 - invented new output native preference blocked
+  ---
+  duration_ms: 0.09057
+  ...
+# Subtest: source work cannot move into different groups
+ok 553 - source work cannot move into different groups
+  ---
+  duration_ms: 0.38637
+  ...
+# Subtest: same group cannot leak between dev and test
+ok 554 - same group cannot leak between dev and test
+  ---
+  duration_ms: 0.265451
+  ...
+# Subtest: different works grouped by human provenance remain a single source group
+ok 555 - different works grouped by human provenance remain a single source group
+  ---
+  duration_ms: 0.32994
+  ...
+# Subtest: new recruitment cannot be switched on via options
+ok 556 - new recruitment cannot be switched on via options
+  ---
+  duration_ms: 0.11896
+  ...
+# Subtest: invalid source license and lane rejected
+ok 557 - invalid source license and lane rejected
+  ---
+  duration_ms: 0.09531
+  ...
+# Subtest: missing essay source group blocks even raw and licensed corpus
+ok 558 - missing essay source group blocks even raw and licensed corpus
+  ---
+  duration_ms: 0.04983
+  ...
+# Subtest: empty manifest cannot establish evidence
+ok 559 - empty manifest cannot establish evidence
+  ---
+  duration_ms: 0.04173
+  ...
+# Subtest: missing references never counted as human agreement
+ok 560 - missing references never counted as human agreement
+  ---
+  duration_ms: 1.893341
+  ...
+# Subtest: source-to-source keep is counted only among real pairs
+ok 561 - source-to-source keep is counted only among real pairs
+  ---
+  duration_ms: 0.1937
+  ...
+# Subtest: missing second references share a distinct repeated fingerprint
+ok 562 - missing second references share a distinct repeated fingerprint
+  ---
+  duration_ms: 0.472
+  ...
+# Subtest: cannot present human corpus as model accuracy
+ok 563 - cannot present human corpus as model accuracy
+  ---
+  duration_ms: 0.18689
+  ...
+# Subtest: invalid source block fails
+ok 564 - invalid source block fails
+  ---
+  duration_ms: 0.295521
+  ...
+# Subtest: both human annotator edits are reconstructible from M2
+ok 565 - both human annotator edits are reconstructible from M2
+  ---
+  duration_ms: 0.609311
+  ...
+# Subtest: hidden annotator 0 maps to candidate, other to visible
+ok 566 - hidden annotator 0 maps to candidate, other to visible
+  ---
+  duration_ms: 1.554311
+  ...
+# Subtest: hidden annotator 1 maps to candidate, other to visible
+ok 567 - hidden annotator 1 maps to candidate, other to visible
+  ---
+  duration_ms: 0.25117
+  ...
+# Subtest: M2 missing second reference is preserved not hallucinated
+ok 568 - M2 missing second reference is preserved not hallucinated
+  ---
+  duration_ms: 0.13084
+  ...
+# Subtest: source-to-M2 mismatch identified even with plausible refs
+ok 569 - source-to-M2 mismatch identified even with plausible refs
+  ---
+  duration_ms: 0.182141
+  ...
+# Subtest: M2 rejects corrupt source and wrong annotator
+ok 570 - M2 rejects corrupt source and wrong annotator
+  ---
+  duration_ms: 0.2862
+  ...
+# Subtest: M2 de-duplication and no new reader gold
+ok 571 - M2 de-duplication and no new reader gold
+  ---
+  duration_ms: 0.17453
+  ...
+# Subtest: audit separates human observed reference from candidate
+ok 572 - audit separates human observed reference from candidate
+  ---
+  duration_ms: 1.736952
+  ...
+# Subtest: CSV parser safely supports quoted comma and doubled quotes
+ok 573 - CSV parser safely supports quoted comma and doubled quotes
+  ---
+  duration_ms: 0.2024
+  ...
+# Subtest: duplicate reference challenge cannot be double counted
+ok 574 - duplicate reference challenge cannot be double counted
+  ---
+  duration_ms: 0.29168
+  ...
+# Subtest: identical row sha across independent IDs blocked
+ok 575 - identical row sha across independent IDs blocked
+  ---
+  duration_ms: 0.11157
+  ...
+# Subtest: garbled row rejected
+ok 576 - garbled row rejected
+  ---
+  duration_ms: 0.09606
+  ...
+# Subtest: schema mismatch rejected
+ok 577 - schema mismatch rejected
+  ---
+  duration_ms: 0.07772
+  ...
+# Subtest: unclosed quotes fail closed
+ok 578 - unclosed quotes fail closed
+  ---
+  duration_ms: 0.058741
+  ...
+# Subtest: invalid row hash rejected
+ok 579 - invalid row hash rejected
+  ---
+  duration_ms: 0.07707
+  ...
+# Subtest: both KoLLA packet correction fields are HUMAN references
+ok 580 - both KoLLA packet correction fields are HUMAN references
+  ---
+  duration_ms: 0.19999
+  ...
+# Subtest: synthetic test is not native preference measurement
+ok 581 - synthetic test is not native preference measurement
+  ---
+  duration_ms: 0.25036
+  ...
+# Subtest: public KL sentence IDs produce candidate essay-group labels only
+ok 582 - public KL sentence IDs produce candidate essay-group labels only
+  ---
+  duration_ms: 1.18689
+  ...
+# Subtest: Unicode NFC normalization and spaces support exact equal text only
+ok 583 - Unicode NFC normalization and spaces support exact equal text only
+  ---
+  duration_ms: 0.52514
+  ...
+# Subtest: duplicate source lines are ambiguous, not silently linked
+ok 584 - duplicate source lines are ambiguous, not silently linked
+  ---
+  duration_ms: 0.14967
+  ...
+# Subtest: identical original cannot be two essay groups without collision
+ok 585 - identical original cannot be two essay groups without collision
+  ---
+  duration_ms: 0.11406
+  ...
+# Subtest: non-KoLLA UD records do not mix into KoLLA match
+ok 586 - non-KoLLA UD records do not mix into KoLLA match
+  ---
+  duration_ms: 0.10851
+  ...
+# Subtest: row without KL text fails closed
+ok 587 - row without KL text fails closed
+  ---
+  duration_ms: 1.289371
+  ...
+# Subtest: empty source corpus never provides verified groups
+ok 588 - empty source corpus never provides verified groups
+  ---
+  duration_ms: 0.16723
+  ...
+# Subtest: NFC and whitespace only
+ok 589 - NFC and whitespace only
+  ---
+  duration_ms: 0.56518
+  ...
+# Subtest: unique two docs remain candidate not proven
+ok 590 - unique two docs remain candidate not proven
+  ---
+  duration_ms: 0.970421
+  ...
+# Subtest: duplicate original surface is ambiguous
+ok 591 - duplicate original surface is ambiguous
+  ---
+  duration_ms: 0.14673
+  ...
+# Subtest: no fuzzy matching
+ok 592 - no fuzzy matching
+  ---
+  duration_ms: 0.07168
+  ...
+# Subtest: reject duplicate ID and invented groups
+ok 593 - reject duplicate ID and invented groups
+  ---
+  duration_ms: 0.26432
+  ...
+# Subtest: detect crossing group intervals
+ok 594 - detect crossing group intervals
+  ---
+  duration_ms: 0.285171
+  ...
+# Subtest: detect reversed local sentence numbering
+ok 595 - detect reversed local sentence numbering
+  ---
+  duration_ms: 0.11008
+  ...
+# Subtest: normalize NFC and whitespace
+ok 596 - normalize NFC and whitespace
+  ---
+  duration_ms: 0.859311
+  ...
+# Subtest: unique digest does not certify essay
+ok 597 - unique digest does not certify essay
+  ---
+  duration_ms: 1.096111
+  ...
+# Subtest: duplicate source ambiguous
+ok 598 - duplicate source ambiguous
+  ---
+  duration_ms: 0.15055
+  ...
+# Subtest: missing source stays missing
+ok 599 - missing source stays missing
+  ---
+  duration_ms: 0.07364
+  ...
+# Subtest: invalid hash and duplicate ID rejected
+ok 600 - invalid hash and duplicate ID rejected
+  ---
+  duration_ms: 0.27933
+  ...
+# Subtest: detect crossing group spans
+ok 601 - detect crossing group spans
+  ---
+  duration_ms: 0.17115
+  ...
+# Subtest: detect inversion
+ok 602 - detect inversion
+  ---
+  duration_ms: 0.11337
+  ...
+# Subtest: same ordinal split suffixes are incomparable
+ok 603 - same ordinal split suffixes are incomparable
+  ---
+  duration_ms: 0.07268
+  ...
+# Subtest: normalization is not byte identity
+ok 604 - normalization is not byte identity
+  ---
+  duration_ms: 0.19935
+  ...
+# Subtest: extract Korean 7일째 and 14일째 without manual annotations
+ok 605 - extract Korean 7일째 and 14일째 without manual annotations
+  ---
+  duration_ms: 1.071621
+  ...
+# Subtest: non-chronological narrative and notice abstain instead of inventing chronology
+ok 606 - non-chronological narrative and notice abstain instead of inventing chronology
+  ---
+  duration_ms: 1.444421
+  ...
+# Subtest: dates or quantities without observed day marker do not become chronological edges
+ok 607 - dates or quantities without observed day marker do not become chronological edges
+  ---
+  duration_ms: 0.10007
+  ...
+# Subtest: raw-source arm must not see any human-provided discourse/entity annotations
+ok 608 - raw-source arm must not see any human-provided discourse/entity annotations
+  ---
+  duration_ms: 1.675471
+  ...
+# Subtest: raw v06 is a separate plan over same source and abstains for narrative/notice
+ok 609 - raw v06 is a separate plan over same source and abstains for narrative/notice
+  ---
+  duration_ms: 0.225811
+  ...
+# Subtest: offline design contains 27 unique source-model-arm assignments
+ok 610 - offline design contains 27 unique source-model-arm assignments
+  ---
+  duration_ms: 1.653071
+  ...
+# Subtest: private completions omitted from public summary
+ok 611 - private completions omitted from public summary
+  ---
+  duration_ms: 0.69564
+  ...
+# Subtest: real-vote input is descriptive per model and never independently verified
+ok 612 - real-vote input is descriptive per model and never independently verified
+  ---
+  duration_ms: 0.667961
+  ...
+# Subtest: missing human votes not silently converted to KSGT wins
+ok 613 - missing human votes not silently converted to KSGT wins
+  ---
+  duration_ms: 0.28245
+  ...
+# Subtest: duplicate, unidentified or self-assigned ratings rejected
+ok 614 - duplicate, unidentified or self-assigned ratings rejected
+  ---
+  duration_ms: 0.13079
+  ...
+# Subtest: self-attested mock ratings summarize source-work metrics without claiming proven independence
+ok 615 - self-attested mock ratings summarize source-work metrics without claiming proven independence
+  ---
+  duration_ms: 0.55728
+  ...
+# Subtest: no ratings or partial assessment cannot become quality evidence
+ok 616 - no ratings or partial assessment cannot become quality evidence
+  ---
+  duration_ms: 0.27909
+  ...
+# Subtest: attestation, fabricated scores, repeated judgments rejected
+ok 617 - attestation, fabricated scores, repeated judgments rejected
+  ---
+  duration_ms: 0.12818
+  ...
+# Subtest: science plan first introduces experimental setup, then temporal observations and measurement limit
+ok 618 - science plan first introduces experimental setup, then temporal observations and measurement limit
+  ---
+  duration_ms: 1.752781
+  ...
+# Subtest: notice preserves author licensed orientation before the lab, and condition-bearing source IDs
+ok 619 - notice preserves author licensed orientation before the lab, and condition-bearing source IDs
+  ---
+  duration_ms: 0.21284
+  ...
+# Subtest: narrative preserves author temporal edges without claiming coreference validity
+ok 620 - narrative preserves author temporal edges without claiming coreference validity
+  ---
+  duration_ms: 0.175611
+  ...
+# Subtest: cycles in author temporal/background constraints are rejected
+ok 621 - cycles in author temporal/background constraints are rejected
+  ---
+  duration_ms: 0.26152
+  ...
+# Subtest: corrective plan never inserts unprovided facts
+ok 622 - corrective plan never inserts unprovided facts
+  ---
+  duration_ms: 0.10675
+  ...
+# Subtest: source and output comparable numeric forms
+ok 623 - source and output comparable numeric forms
+  ---
+  duration_ms: 1.263751
+  ...
+# Subtest: unsupported output number becomes a diagnostic, not a semantic verdict
+ok 624 - unsupported output number becomes a diagnostic, not a semantic verdict
+  ---
+  duration_ms: 0.24299
+  ...
+# Subtest: missing numbers may be stylistic omission, never automatic source failure
+ok 625 - missing numbers may be stylistic omission, never automatic source failure
+  ---
+  duration_ms: 0.12606
+  ...
+# Subtest: empty numeric observations are handled without imaginary statistics
+ok 626 - empty numeric observations are handled without imaginary statistics
+  ---
+  duration_ms: 0.07265
+  ...
+# Subtest: local report contains only source-linked diagnostics, not raw prose text
+ok 627 - local report contains only source-linked diagnostics, not raw prose text
+  ---
+  duration_ms: 2.415932
+  ...
+# Subtest: missing provider usage is unknown rather than free
+ok 628 - missing provider usage is unknown rather than free
+  ---
+  duration_ms: 0.36781
+  ...
+# Subtest: dry run never qualifies for scientific output inspection
+ok 629 - dry run never qualifies for scientific output inspection
+  ---
+  duration_ms: 0.259121
+  ...
+1..629
+# tests 629
+# suites 0
+# pass 629
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1105.474611

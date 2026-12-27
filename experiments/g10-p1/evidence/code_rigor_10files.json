@@ -1,0 +1,11 @@
+{
+ "tool": "code-rigor",
+ "version": "0.2.0",
+ "files_checked": 10,
+ "summary": {
+  "errors": 0,
+  "warnings": 0
+ },
+ "findings": [],
+ "next_action": "NEXT: clean — write or run the test for this slice, then commit (small, single-purpose)."
+}

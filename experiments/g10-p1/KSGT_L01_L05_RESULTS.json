@@ -1,0 +1,1717 @@
+{
+  "schema": "ksgt.l01-l05.results.v1",
+  "generatedAt": "2026-12-26T22:38:09.507Z",
+  "task": "KSGT L-01~L-05 경량 실측 실험 (R9.23 9편) — 모델 호출 0회 · GitHub 푸시 0 · Notion 수정 0",
+  "newModelCalls": 0,
+  "rawTextIncluded": false,
+  "sources": {
+    "r923_zip_id": "1jcrvtyllt6rjxSVJ1DGq2HWWhUfOF_q6",
+    "r923_zip_sha256": "25ac4ffac1b0d0f71e09569f5ddc8a78e7e746df5066432d834077cce3eddb11",
+    "r923_complete_sha256": "844284c907fdffdcdb8f696e6d70aaca37397b035a1f7d941127c5fc0e55073d",
+    "r928_aggregate": "experiments/g10-p1/fixtures/r928_flattening_guard_r923_aggregate_v01.json",
+    "r928_aggregate_sha256": "17acec160546634c5ec5c131f632f7f05d5917ace29832668e43fcb95fd67d27",
+    "manual_labels_sha256": "971eaeee891e480d2eba1983d8a9bf40b14d9b978d1e602db8fe35dd0e19319d",
+    "r932_gold_sha256": "baa244fcbe9d1beae5f48d75d9068b34d9ee22b0c1cb57b364f72c8c869f6cdc",
+    "xai_draft2_sha256": "635b6cbd5278b88da2b9cd129d33d06b4352c7c282ae3e9ade9f4d708cbda338",
+    "xai_draft2_chars": 16422,
+    "connective_source": "slop_gate v1.1.0 rules_kr_en.json connectives_ko (18)"
+  },
+  "experiments": {
+    "L-01": {
+      "schema": "ksgt.r929.peak-preservation-eval.v1",
+      "sourceSchema": "ksgt.r923.real-groq-pipeline.v1",
+      "newModelCalls": 0,
+      "rawTextIncluded": false,
+      "thresholds": {
+        "lengthTopFraction": 0.2,
+        "matchMinContainment": 0.6,
+        "falsifyAllAtLeast": 0.9,
+        "manualAgreementMin": 0.7
+      },
+      "peakFamilies": [
+        "length_top20",
+        "hapax_content",
+        "speaker_marker"
+      ],
+      "pairs": [
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "generic_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 8,
+          "survivedCount": 6,
+          "peakSurvivalRate": 0.75,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 1,
+              "rate": 0.3333
+            },
+            "hapax_content": {
+              "total": 8,
+              "survived": 6,
+              "rate": 0.75
+            },
+            "speaker_marker": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "c16f30e4299b38b15d493b30da929ed83585132c44e97e0aa373f1ec6c865f4c"
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "contextual_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 8,
+          "survivedCount": 8,
+          "peakSurvivalRate": 1,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 3,
+              "rate": 1
+            },
+            "hapax_content": {
+              "total": 8,
+              "survived": 8,
+              "rate": 1
+            },
+            "speaker_marker": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "2bb94e6dea28a5d8b4a57c2cbf027d7b1b84bb58bc878c4829c2023cbc51c293"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "generic_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 10,
+          "survivedCount": 7,
+          "peakSurvivalRate": 0.7,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 2,
+              "rate": 0.6667
+            },
+            "hapax_content": {
+              "total": 10,
+              "survived": 7,
+              "rate": 0.7
+            },
+            "speaker_marker": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "89d13bd8afb3f80fb3ffa42cae80b839a01746d2b6211c31dcd5b919f2ce3534"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "contextual_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 10,
+          "survivedCount": 10,
+          "peakSurvivalRate": 1,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 3,
+              "rate": 1
+            },
+            "hapax_content": {
+              "total": 10,
+              "survived": 10,
+              "rate": 1
+            },
+            "speaker_marker": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "f4e383c0d5cbc931bccc86a47767b65889e305a321383b6fc892a2be7d8164fc"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "generic_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 14,
+          "survivedCount": 11,
+          "peakSurvivalRate": 0.7857,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 2,
+              "rate": 0.6667
+            },
+            "hapax_content": {
+              "total": 14,
+              "survived": 11,
+              "rate": 0.7857
+            },
+            "speaker_marker": {
+              "total": 1,
+              "survived": 1,
+              "rate": 1
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "contextual_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 14,
+          "survivedCount": 5,
+          "peakSurvivalRate": 0.3571,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 1,
+              "rate": 0.3333
+            },
+            "hapax_content": {
+              "total": 14,
+              "survived": 5,
+              "rate": 0.3571
+            },
+            "speaker_marker": {
+              "total": 1,
+              "survived": 0,
+              "rate": 0
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27"
+        }
+      ],
+      "failMean": 0.7024,
+      "warnMean": 0.8286,
+      "difference": -0.1262,
+      "allPairsAtLeast": false,
+      "falsified": false,
+      "falsifiedBy": null,
+      "hapaxSentenceShareMax": 1,
+      "manualAgreement": {
+        "agreement": 1,
+        "rows": [
+          {
+            "key": "DEV_WATER_01::draft",
+            "total": 8,
+            "match": 8,
+            "agreement": 1,
+            "manualPeaks": 8,
+            "rulePeaks": 8
+          },
+          {
+            "key": "DEV_WATER_01::generic",
+            "total": 9,
+            "match": 9,
+            "agreement": 1,
+            "manualPeaks": 9,
+            "rulePeaks": 9
+          },
+          {
+            "key": "DEV_WATER_01::contextual",
+            "total": 8,
+            "match": 8,
+            "agreement": 1,
+            "manualPeaks": 8,
+            "rulePeaks": 8
+          },
+          {
+            "key": "DEV_NOTICE_01::draft",
+            "total": 10,
+            "match": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_NOTICE_01::generic",
+            "total": 7,
+            "match": 7,
+            "agreement": 1,
+            "manualPeaks": 7,
+            "rulePeaks": 7
+          },
+          {
+            "key": "DEV_NOTICE_01::contextual",
+            "total": 10,
+            "match": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_SCENE_01::draft",
+            "total": 14,
+            "match": 14,
+            "agreement": 1,
+            "manualPeaks": 14,
+            "rulePeaks": 14
+          },
+          {
+            "key": "DEV_SCENE_01::generic",
+            "total": 10,
+            "match": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_SCENE_01::contextual",
+            "total": 10,
+            "match": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          }
+        ],
+        "threshold": 0.7,
+        "valid": true
+      },
+      "valid": true,
+      "verdict": "NOT_REJECTED"
+    },
+    "L-02": {
+      "schema": "ksgt.r930.revision-dependency-cone-eval.v1",
+      "sourceSchema": "ksgt.r923.real-groq-pipeline.v1",
+      "newModelCalls": 0,
+      "rawTextIncluded": false,
+      "thresholds": {
+        "unchangedMinContainment": 0.9,
+        "cleanFalsePositiveMax": 1,
+        "syntheticRequiredHits": 3
+      },
+      "pairs": [
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "generic_revision",
+          "changedCount": 5,
+          "coneSize": 9,
+          "recheckOnly": 4,
+          "recheckNotRewriteRatio": 0.4444,
+          "conePerChanged": [
+            8,
+            9,
+            9,
+            9,
+            7
+          ],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "c16f30e4299b38b15d493b30da929ed83585132c44e97e0aa373f1ec6c865f4c"
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "contextual_revision",
+          "changedCount": 0,
+          "coneSize": 0,
+          "recheckOnly": 0,
+          "recheckNotRewriteRatio": null,
+          "conePerChanged": [],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "2bb94e6dea28a5d8b4a57c2cbf027d7b1b84bb58bc878c4829c2023cbc51c293"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "generic_revision",
+          "changedCount": 4,
+          "coneSize": 7,
+          "recheckOnly": 3,
+          "recheckNotRewriteRatio": 0.4286,
+          "conePerChanged": [
+            7,
+            7,
+            7,
+            5
+          ],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "89d13bd8afb3f80fb3ffa42cae80b839a01746d2b6211c31dcd5b919f2ce3534"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "contextual_revision",
+          "changedCount": 0,
+          "coneSize": 0,
+          "recheckOnly": 0,
+          "recheckNotRewriteRatio": null,
+          "conePerChanged": [],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "f4e383c0d5cbc931bccc86a47767b65889e305a321383b6fc892a2be7d8164fc"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "generic_revision",
+          "changedCount": 3,
+          "coneSize": 10,
+          "recheckOnly": 7,
+          "recheckNotRewriteRatio": 0.7,
+          "conePerChanged": [
+            8,
+            10,
+            8
+          ],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "contextual_revision",
+          "changedCount": 7,
+          "coneSize": 10,
+          "recheckOnly": 3,
+          "recheckNotRewriteRatio": 0.3,
+          "conePerChanged": [
+            9,
+            8,
+            8,
+            10,
+            10,
+            7,
+            7
+          ],
+          "brokenReferenceCount": 0,
+          "beforeTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27"
+        }
+      ],
+      "changedPairCount": 4,
+      "meanConeSize": 9,
+      "meanRecheckNotRewriteRatio": 0.4682,
+      "cleanDocs": [
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "draft",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "generic",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "contextual",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "draft",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "generic",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "contextual",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "draft",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "generic",
+          "brokenReferenceCount": 0
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "contextual",
+          "brokenReferenceCount": 0
+        }
+      ],
+      "cleanFalsePositives": 0,
+      "synthetic": {
+        "hits": 3,
+        "total": 3,
+        "required": 3,
+        "rows": [
+          {
+            "id": "SYN_01_ANAPHORA_ANTECEDENT_DELETED",
+            "caught": true,
+            "brokenReferenceCount": 1,
+            "broken": [
+              {
+                "type": "DEM_N",
+                "paragraph": 0,
+                "sentence": 2,
+                "marker": "그",
+                "head": "글자"
+              }
+            ]
+          },
+          {
+            "id": "SYN_02_TERM_ANTECEDENT_REPLACED",
+            "caught": true,
+            "brokenReferenceCount": 1,
+            "broken": [
+              {
+                "type": "DEM_N",
+                "paragraph": 0,
+                "sentence": 2,
+                "marker": "이와",
+                "head": "종수"
+              }
+            ]
+          },
+          {
+            "id": "SYN_03_PRONOUN_NO_ANTECEDENT",
+            "caught": true,
+            "brokenReferenceCount": 1,
+            "broken": [
+              {
+                "type": "PRONOUN",
+                "paragraph": 0,
+                "sentence": 0,
+                "marker": "그는",
+                "head": null
+              }
+            ]
+          }
+        ]
+      },
+      "falsified": false,
+      "verdict": "NOT_REJECTED",
+      "synthTextSha256": [
+        {
+          "id": "SYN_01_ANAPHORA_ANTECEDENT_DELETED",
+          "afterTextSha256": "4172ba0ce0dc85acf35539ce0de64fc670f300e4b1b6e40aa21e9698a944c18e"
+        },
+        {
+          "id": "SYN_02_TERM_ANTECEDENT_REPLACED",
+          "afterTextSha256": "b65ccee1ccb5e158d939c490f445c41046696ee0ade731f05901f4bd3e24104d"
+        },
+        {
+          "id": "SYN_03_PRONOUN_NO_ANTECEDENT",
+          "afterTextSha256": "624a69648e8975761ccb0b625a4f320b64317be01f687e98fba84e56f68ae404"
+        }
+      ]
+    },
+    "L-03": {
+      "schema": "ksgt.r931.connective-long-range-gap-eval.v1",
+      "newModelCalls": 0,
+      "rawTextIncluded": false,
+      "thresholds": {
+        "longRangeMinCount": 2,
+        "adjacentParagraphGap": 1,
+        "openingRepeatMin": 2,
+        "transitionDiversityWarn": 0.5,
+        "transitionMinOpenings": 3,
+        "overlapGapTolerance": 1
+      },
+      "connectiveCount": 18,
+      "docs": [
+        {
+          "id": "DEV_WATER_01::draft",
+          "r928Status": "FAIL",
+          "sentenceCount": 8,
+          "distinctConnectives": 2,
+          "usedConnectives": {
+            "따라서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            },
+            "또한": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 1
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 1,
+            "distinctOpeningConnectives": 1,
+            "ratio": 1,
+            "openingKeys": [
+              "또한"
+            ]
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8"
+        },
+        {
+          "id": "DEV_WATER_01::generic_revision",
+          "r928Status": "FAIL",
+          "sentenceCount": 9,
+          "distinctConnectives": 1,
+          "usedConnectives": {
+            "따라서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "c16f30e4299b38b15d493b30da929ed83585132c44e97e0aa373f1ec6c865f4c"
+        },
+        {
+          "id": "DEV_WATER_01::contextual_revision",
+          "r928Status": "FAIL",
+          "sentenceCount": 8,
+          "distinctConnectives": 1,
+          "usedConnectives": {
+            "따라서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "2bb94e6dea28a5d8b4a57c2cbf027d7b1b84bb58bc878c4829c2023cbc51c293"
+        },
+        {
+          "id": "DEV_NOTICE_01::draft",
+          "r928Status": "WARN",
+          "sentenceCount": 10,
+          "distinctConnectives": 2,
+          "usedConnectives": {
+            "따라서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            },
+            "또한": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1"
+        },
+        {
+          "id": "DEV_NOTICE_01::generic_revision",
+          "r928Status": "WARN",
+          "sentenceCount": 7,
+          "distinctConnectives": 1,
+          "usedConnectives": {
+            "또한": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "89d13bd8afb3f80fb3ffa42cae80b839a01746d2b6211c31dcd5b919f2ce3534"
+        },
+        {
+          "id": "DEV_NOTICE_01::contextual_revision",
+          "r928Status": "WARN",
+          "sentenceCount": 10,
+          "distinctConnectives": 2,
+          "usedConnectives": {
+            "따라서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            },
+            "또한": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "f4e383c0d5cbc931bccc86a47767b65889e305a321383b6fc892a2be7d8164fc"
+        },
+        {
+          "id": "DEV_SCENE_01::draft",
+          "r928Status": "WARN",
+          "sentenceCount": 14,
+          "distinctConnectives": 0,
+          "usedConnectives": {},
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc"
+        },
+        {
+          "id": "DEV_SCENE_01::generic_revision",
+          "r928Status": "WARN",
+          "sentenceCount": 10,
+          "distinctConnectives": 0,
+          "usedConnectives": {},
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092"
+        },
+        {
+          "id": "DEV_SCENE_01::contextual_revision",
+          "r928Status": "FAIL",
+          "sentenceCount": 10,
+          "distinctConnectives": 0,
+          "usedConnectives": {},
+          "repeatedMinSentenceGap": null,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 0,
+            "distinctOpeningConnectives": 0,
+            "ratio": null,
+            "openingKeys": []
+          },
+          "warnings": [],
+          "warningCount": 0,
+          "textSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27"
+        },
+        {
+          "id": "XAI_2027::draft2_ko",
+          "r928Status": "FAIL",
+          "sentenceCount": 297,
+          "distinctConnectives": 5,
+          "usedConnectives": {
+            "그러나": {
+              "count": 2,
+              "minSentenceGap": 37,
+              "minParagraphGap": 6,
+              "paragraphInitialCount": 1
+            },
+            "그런데": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            },
+            "따라서": {
+              "count": 4,
+              "minSentenceGap": 3,
+              "minParagraphGap": 1,
+              "paragraphInitialCount": 0
+            },
+            "반면": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            },
+            "그래서": {
+              "count": 1,
+              "minSentenceGap": null,
+              "minParagraphGap": null,
+              "paragraphInitialCount": 0
+            }
+          },
+          "repeatedMinSentenceGap": 3,
+          "transitionDiversity": {
+            "openingParagraphsWithConnective": 1,
+            "distinctOpeningConnectives": 1,
+            "ratio": 1,
+            "openingKeys": [
+              "그러나"
+            ]
+          },
+          "warnings": [
+            {
+              "rule": "flat_connective_long_gap",
+              "key": "따라서",
+              "count": 4,
+              "minSentenceGap": 3,
+              "minParagraphGap": 1
+            }
+          ],
+          "warningCount": 1,
+          "textSha256": "635b6cbd5278b88da2b9cd129d33d06b4352c7c282ae3e9ade9f4d708cbda338"
+        }
+      ],
+      "docCount": 10,
+      "warnedDocCount": 1,
+      "warnedDocIds": [
+        "XAI_2027::draft2_ko"
+      ],
+      "warningsTotal": 1,
+      "repeatedDocCount": 1,
+      "fwGroupSize": 10,
+      "passGroupSize": 0,
+      "fwMeanRepeatedSentenceGap": 3,
+      "passMeanRepeatedSentenceGap": null,
+      "overlapByNoWarnings": false,
+      "overlapByGap": false,
+      "falsified": false,
+      "falsifiedBy": null,
+      "falsificationNote": "NO_R928_PASS_DOC_IN_SAMPLE",
+      "verdict": "NOT_REJECTED",
+      "xai": {
+        "path": "work/xai2027_draft3_lncs_20261227/DRAFT2_CORRECTED_PREVIEW.md",
+        "chars": 16422,
+        "textSha256": "635b6cbd5278b88da2b9cd129d33d06b4352c7c282ae3e9ade9f4d708cbda338",
+        "r928Axes": {
+          "sentence_length_cv": "PASS",
+          "paragraph_length_cv": "PASS",
+          "short_long_contrast": "FAIL",
+          "paragraph_end_function": "PASS",
+          "ending_diversity": "WARN"
+        }
+      }
+    },
+    "L-04": {
+      "schema": "ksgt.r932.resource-preservation-eval.v1",
+      "newModelCalls": 0,
+      "rawTextIncluded": false,
+      "thresholds": {
+        "lossWarn": 0.2,
+        "noSignalLoss": 0.05,
+        "recallMin": 0.8
+      },
+      "categories": [
+        "color",
+        "mimetic",
+        "adnominal",
+        "ending"
+      ],
+      "pairs": [
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "work": "DEV_SCENE_01",
+          "categories": {
+            "color": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "mimetic": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "adnominal": {
+              "beforeTypes": 22,
+              "afterTypes": 18,
+              "preservation": 0.8182,
+              "lossRate": 0.1818,
+              "lost": [
+                "그",
+                "그들의",
+                "이동하는",
+                "이어진"
+              ],
+              "added": []
+            },
+            "ending": {
+              "beforeTypes": 2,
+              "afterTypes": 1,
+              "preservation": 0.5,
+              "lossRate": 0.5,
+              "lost": [
+                "이다"
+              ],
+              "added": []
+            }
+          },
+          "activeCategories": [
+            "adnominal",
+            "ending"
+          ],
+          "netLossRate": 0.2083,
+          "pooledBeforeTypes": 24,
+          "pooledAfterTypes": 19,
+          "beforeTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092",
+          "compressionRatioNoSpace": 0.7766
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "work": "DEV_SCENE_01",
+          "categories": {
+            "color": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "mimetic": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "adnominal": {
+              "beforeTypes": 22,
+              "afterTypes": 13,
+              "preservation": 0.5909,
+              "lossRate": 0.4091,
+              "lost": [
+                "내리는",
+                "차분한",
+                "뒤섞인",
+                "자신의",
+                "내부의",
+                "그들의",
+                "이동하는",
+                "이어진",
+                "이",
+                "작은"
+              ],
+              "added": [
+                "오는"
+              ]
+            },
+            "ending": {
+              "beforeTypes": 2,
+              "afterTypes": 2,
+              "preservation": 1,
+              "lossRate": 0,
+              "lost": [],
+              "added": []
+            }
+          },
+          "activeCategories": [
+            "adnominal",
+            "ending"
+          ],
+          "netLossRate": 0.375,
+          "pooledBeforeTypes": 24,
+          "pooledAfterTypes": 15,
+          "beforeTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27",
+          "compressionRatioNoSpace": 0.5974
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "work": "261123",
+          "categories": {
+            "color": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "mimetic": {
+              "beforeTypes": 0,
+              "afterTypes": 0,
+              "preservation": null,
+              "lossRate": null,
+              "lost": [],
+              "added": []
+            },
+            "adnominal": {
+              "beforeTypes": 20,
+              "afterTypes": 27,
+              "preservation": 1.35,
+              "lossRate": -0.35,
+              "lost": [
+                "시작한",
+                "일하던",
+                "큰",
+                "있는",
+                "했던",
+                "퇴근한",
+                "알아보았던",
+                "이번",
+                "자기",
+                "쉬는",
+                "구한",
+                "만나는",
+                "있던",
+                "따뜻한"
+              ],
+              "added": [
+                "하는",
+                "지긋한",
+                "기다란",
+                "굴리는",
+                "생긴",
+                "저",
+                "지난",
+                "몇",
+                "않은",
+                "아는",
+                "보았던",
+                "한",
+                "제일",
+                "같은",
+                "많은",
+                "보는",
+                "정해진",
+                "무슨",
+                "G의",
+                "만나긴",
+                "내려가는"
+              ]
+            },
+            "ending": {
+              "beforeTypes": 3,
+              "afterTypes": 4,
+              "preservation": 1.3333,
+              "lossRate": -0.3333,
+              "lost": [],
+              "added": [
+                "지"
+              ]
+            }
+          },
+          "activeCategories": [
+            "adnominal",
+            "ending"
+          ],
+          "netLossRate": -0.3478,
+          "pooledBeforeTypes": 23,
+          "pooledAfterTypes": 31,
+          "beforeTextSha256": "a5dd4db7fe2b480469b47c086a77f655566fa8f405c87bf78414fcaa0cde50eb",
+          "afterTextSha256": "f6680ab8dd3458b6f7b159562c2b244b573d8a082c0a461b75881142d398a5f9",
+          "compressionRatioNoSpace": 1.1855
+        }
+      ],
+      "pooledBeforeTypes": 71,
+      "pooledAfterTypes": 65,
+      "netLossRate": 0.0845,
+      "lostTypes": [
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "category": "adnominal",
+          "type": "그"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "category": "adnominal",
+          "type": "그들의"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "category": "adnominal",
+          "type": "이동하는"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "category": "adnominal",
+          "type": "이어진"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_generic",
+          "category": "ending",
+          "type": "이다"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "내리는"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "차분한"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "뒤섞인"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "자신의"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "내부의"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "그들의"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "이동하는"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "이어진"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "이"
+        },
+        {
+          "id": "DEV_SCENE_01::draft_to_contextual",
+          "category": "adnominal",
+          "type": "작은"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "시작한"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "일하던"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "큰"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "있는"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "했던"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "퇴근한"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "알아보았던"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "이번"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "자기"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "쉬는"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "구한"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "만나는"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "있던"
+        },
+        {
+          "id": "261123::8O_to_8X",
+          "category": "adnominal",
+          "type": "따뜻한"
+        }
+      ],
+      "recall": {
+        "total": 72,
+        "hit": 71,
+        "recall": 0.9861,
+        "threshold": 0.8,
+        "valid": true
+      },
+      "falsified": false,
+      "valid": true,
+      "verdict": "NOT_REJECTED",
+      "pilotSources": {
+        "261123_scene_page": "425ef561-cf92-819e-afb0-fe77551a3bb0",
+        "261123_scene_title": "#261123 — MICRO-03 / SCENE-01 · PACE-03-r1 제8·15장 경쟁 개작",
+        "8O_sha256": "a5dd4db7fe2b480469b47c086a77f655566fa8f405c87bf78414fcaa0cde50eb",
+        "8X_sha256": "f6680ab8dd3458b6f7b159562c2b244b573d8a082c0a461b75881142d398a5f9",
+        "8O_chars": 1057,
+        "8X_chars": 1247
+      }
+    },
+    "L-05": {
+      "schema": "ksgt.r933.wildness-peak-survival-eval.v1",
+      "sourceSchema": "ksgt.r923.real-groq-pipeline.v1",
+      "newModelCalls": 0,
+      "rawTextIncluded": false,
+      "thresholds": {
+        "lengthTopFraction": 0.2,
+        "matchMinContainment": 0.6,
+        "falsifyAllAtLeast": 0.85,
+        "kappaMin": 0.6
+      },
+      "peakFamilies": [
+        "length_top20",
+        "hapax_content",
+        "inversion_fragment"
+      ],
+      "pairs": [
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "generic_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 8,
+          "survivedCount": 6,
+          "survivalRate": 0.75,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 1,
+              "rate": 0.3333
+            },
+            "hapax_content": {
+              "total": 8,
+              "survived": 6,
+              "rate": 0.75
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "c16f30e4299b38b15d493b30da929ed83585132c44e97e0aa373f1ec6c865f4c"
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "contextual_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 8,
+          "survivedCount": 8,
+          "survivalRate": 1,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 3,
+              "rate": 1
+            },
+            "hapax_content": {
+              "total": 8,
+              "survived": 8,
+              "rate": 1
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "eecd5e362cffc8db0e1ac3bd1ddb63b0f2f6c3d4b9fd341ebbee92b46f8b67b8",
+          "afterTextSha256": "2bb94e6dea28a5d8b4a57c2cbf027d7b1b84bb58bc878c4829c2023cbc51c293"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "generic_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 10,
+          "survivedCount": 7,
+          "survivalRate": 0.7,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 2,
+              "rate": 0.6667
+            },
+            "hapax_content": {
+              "total": 10,
+              "survived": 7,
+              "rate": 0.7
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "89d13bd8afb3f80fb3ffa42cae80b839a01746d2b6211c31dcd5b919f2ce3534"
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "contextual_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 10,
+          "survivedCount": 10,
+          "survivalRate": 1,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 3,
+              "rate": 1
+            },
+            "hapax_content": {
+              "total": 10,
+              "survived": 10,
+              "rate": 1
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "62e4ce16758414b47f5ff7d8cc17de9f0323c24007af77c0e752eaf286b3fbf1",
+          "afterTextSha256": "f4e383c0d5cbc931bccc86a47767b65889e305a321383b6fc892a2be7d8164fc"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "generic_revision",
+          "r928Status": "WARN",
+          "draftPeakCount": 14,
+          "survivedCount": 11,
+          "survivalRate": 0.7857,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 2,
+              "rate": 0.6667
+            },
+            "hapax_content": {
+              "total": 14,
+              "survived": 11,
+              "rate": 0.7857
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "19560067c605c9e961041d84cefde3fb14e1bc2a8bc3cd1d3b531de9f8e82092"
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "contextual_revision",
+          "r928Status": "FAIL",
+          "draftPeakCount": 14,
+          "survivedCount": 5,
+          "survivalRate": 0.3571,
+          "perFamily": {
+            "length_top20": {
+              "total": 3,
+              "survived": 1,
+              "rate": 0.3333
+            },
+            "hapax_content": {
+              "total": 14,
+              "survived": 5,
+              "rate": 0.3571
+            },
+            "inversion_fragment": {
+              "total": 0,
+              "survived": 0,
+              "rate": null
+            }
+          },
+          "noHapaxSensitivity": {
+            "draftPeakCount": 0,
+            "rate": null
+          },
+          "draftTextSha256": "02d55236173d4632789c9754a0242337d4b7ff222a4202f370bbc82acd3f81bc",
+          "afterTextSha256": "d3b66d06f69e69ec4eb6955fd22473fb589d9f0655a3a5c58d135aaf9dec5e27"
+        }
+      ],
+      "failMean": 0.7024,
+      "warnMean": 0.8286,
+      "difference": -0.1262,
+      "allAtLeast": false,
+      "zeroDifference": false,
+      "falsified": false,
+      "falsifiedBy": null,
+      "densityRows": [
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "draft",
+          "totalTokens": 173,
+          "peakCount": 8,
+          "densityPer1000": 46.24,
+          "familyDensity": {
+            "length_top20": 17.34,
+            "hapax_content": 46.24,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "generic_revision",
+          "totalTokens": 154,
+          "peakCount": 9,
+          "densityPer1000": 58.44,
+          "familyDensity": {
+            "length_top20": 19.48,
+            "hapax_content": 58.44,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_WATER_01",
+          "stage": "contextual_revision",
+          "totalTokens": 170,
+          "peakCount": 8,
+          "densityPer1000": 47.06,
+          "familyDensity": {
+            "length_top20": 17.65,
+            "hapax_content": 47.06,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "draft",
+          "totalTokens": 111,
+          "peakCount": 10,
+          "densityPer1000": 90.09,
+          "familyDensity": {
+            "length_top20": 27.03,
+            "hapax_content": 90.09,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "generic_revision",
+          "totalTokens": 93,
+          "peakCount": 7,
+          "densityPer1000": 75.27,
+          "familyDensity": {
+            "length_top20": 32.26,
+            "hapax_content": 75.27,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_NOTICE_01",
+          "stage": "contextual_revision",
+          "totalTokens": 111,
+          "peakCount": 10,
+          "densityPer1000": 90.09,
+          "familyDensity": {
+            "length_top20": 27.03,
+            "hapax_content": 90.09,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "draft",
+          "totalTokens": 132,
+          "peakCount": 14,
+          "densityPer1000": 106.06,
+          "familyDensity": {
+            "length_top20": 22.73,
+            "hapax_content": 106.06,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "generic_revision",
+          "totalTokens": 104,
+          "peakCount": 10,
+          "densityPer1000": 96.15,
+          "familyDensity": {
+            "length_top20": 38.46,
+            "hapax_content": 96.15,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        },
+        {
+          "sourceWork": "DEV_SCENE_01",
+          "stage": "contextual_revision",
+          "totalTokens": 82,
+          "peakCount": 10,
+          "densityPer1000": 121.95,
+          "familyDensity": {
+            "length_top20": 48.78,
+            "hapax_content": 121.95,
+            "inversion_fragment": 0
+          },
+          "hapaxSentenceShare": 1
+        }
+      ],
+      "manualKappa": {
+        "kappa": null,
+        "degenerate": true,
+        "agreement": 1,
+        "n": 86,
+        "n11": 86,
+        "n10": 0,
+        "n01": 0,
+        "n00": 0,
+        "threshold": 0.6,
+        "rows": [
+          {
+            "key": "DEV_WATER_01::draft",
+            "n": 8,
+            "agreement": 1,
+            "manualPeaks": 8,
+            "rulePeaks": 8
+          },
+          {
+            "key": "DEV_WATER_01::generic",
+            "n": 9,
+            "agreement": 1,
+            "manualPeaks": 9,
+            "rulePeaks": 9
+          },
+          {
+            "key": "DEV_WATER_01::contextual",
+            "n": 8,
+            "agreement": 1,
+            "manualPeaks": 8,
+            "rulePeaks": 8
+          },
+          {
+            "key": "DEV_NOTICE_01::draft",
+            "n": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_NOTICE_01::generic",
+            "n": 7,
+            "agreement": 1,
+            "manualPeaks": 7,
+            "rulePeaks": 7
+          },
+          {
+            "key": "DEV_NOTICE_01::contextual",
+            "n": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_SCENE_01::draft",
+            "n": 14,
+            "agreement": 1,
+            "manualPeaks": 14,
+            "rulePeaks": 14
+          },
+          {
+            "key": "DEV_SCENE_01::generic",
+            "n": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          },
+          {
+            "key": "DEV_SCENE_01::contextual",
+            "n": 10,
+            "agreement": 1,
+            "manualPeaks": 10,
+            "rulePeaks": 10
+          }
+        ],
+        "valid": null
+      },
+      "valid": null,
+      "verdict": "NOT_REJECTED"
+    }
+  },
+  "orthogonality": {
+    "note": "R9.28 6-axis values come from the r928 aggregate fixture. Pearson r over the 6 correction pairs (n=6) or 3 L-04 pilot pairs (n=3) is descriptive only.",
+    "l01VsR928": {
+      "sentence_length_cv": -0.69,
+      "paragraph_length_cv": -0.774,
+      "short_long_contrast": -0.797,
+      "paragraph_end_function": 0.245,
+      "ending_diversity": -0.843,
+      "compression_boundary": 0.944
+    },
+    "l05VsR928": {
+      "sentence_length_cv": -0.69,
+      "paragraph_length_cv": -0.774,
+      "short_long_contrast": -0.797,
+      "paragraph_end_function": 0.245,
+      "ending_diversity": -0.843,
+      "compression_boundary": 0.944
+    },
+    "l01VsL05": 1,
+    "l04NetLossVsCompressionRatio": -0.997,
+    "l04CompressionRatios": [
+      0.7766,
+      0.5974,
+      1.1855
+    ],
+    "l04NetLossRates": [
+      0.2083,
+      0.375,
+      -0.3478
+    ],
+    "l02ConeSaturation": {
+      "changedPairs": [
+        {
+          "pair": "DEV_WATER_01::generic_revision",
+          "coneSize": 9,
+          "changedCount": 5,
+          "changedShare": 0.5556
+        },
+        {
+          "pair": "DEV_NOTICE_01::generic_revision",
+          "coneSize": 7,
+          "changedCount": 4,
+          "changedShare": 0.5714
+        },
+        {
+          "pair": "DEV_SCENE_01::generic_revision",
+          "coneSize": 10,
+          "changedCount": 3,
+          "changedShare": 0.3
+        },
+        {
+          "pair": "DEV_SCENE_01::contextual_revision",
+          "coneSize": 10,
+          "changedCount": 7,
+          "changedShare": 0.7
+        }
+      ],
+      "note": "coneSize equals the after-document sentence count in every changed pair"
+    },
+    "l03Note": "9 R9.23 documents repeat no connective (all minSentenceGap null); only XAI draft 2 emits a warning; no variance to correlate"
+  },
+  "verdicts": {}
+}

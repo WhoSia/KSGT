@@ -1,0 +1,925 @@
+{
+  "tool": "slop_gate.py",
+  "version": "1.1.0",
+  "generated_at": "2026-12-27T07:37:42+09:00",
+  "mode": "paper",
+  "files": [
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "ko",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 9152,
+        "words": 886,
+        "sentences": 57,
+        "paragraphs": 14,
+        "sections": 12
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 1,
+          "per_paragraph_avg": 0.071,
+          "per_1000_words": 1.13,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 57,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 14.39,
+            "sd": 5.92,
+            "cv": 0.412,
+            "n": 57,
+            "min": 2,
+            "max": 30
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 8,
+            "total": 57,
+            "share": 0.14,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 58.6,
+            "sd": 33.6,
+            "cv": 0.574,
+            "n": 14,
+            "longest_similar_run": 2,
+            "run_paragraphs": [
+              2,
+              3
+            ]
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "INTERPRETATION",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "INTERPRETATION"
+            ],
+            "longest_identified_run": 1
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 22,
+            "top": [
+              {
+                "word": "문단",
+                "count": 8,
+                "adjacent_pairs": 3,
+                "max_in_window": 2,
+                "per_1000_words": 9.0
+              },
+              {
+                "word": "조건",
+                "count": 7,
+                "adjacent_pairs": 2,
+                "max_in_window": 4,
+                "per_1000_words": 7.9
+              },
+              {
+                "word": "간격",
+                "count": 4,
+                "adjacent_pairs": 2,
+                "max_in_window": 2,
+                "per_1000_words": 4.5
+              },
+              {
+                "word": "문장",
+                "count": 8,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 9.0
+              },
+              {
+                "word": "경고",
+                "count": 7,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 7.9
+              },
+              {
+                "word": "어미",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 4.5
+              },
+              {
+                "word": "유형",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 4.5
+              },
+              {
+                "word": "차이",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 4.5
+              }
+            ]
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 14,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 3,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 0,
+          "longest_run": 0
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    },
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/R9_29_PEAK_PRESERVATION_GUARD_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "mixed",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 1890,
+        "words": 215,
+        "sentences": 14,
+        "paragraphs": 4,
+        "sections": 5
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 1,
+          "per_paragraph_avg": 0.25,
+          "per_1000_words": 4.65,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 14,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 13.5,
+            "sd": 5.08,
+            "cv": 0.376,
+            "n": 14,
+            "min": 5,
+            "max": 24
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 2,
+            "total": 14,
+            "share": 0.143,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 47.2,
+            "sd": 20.3,
+            "cv": 0.43,
+            "n": 4,
+            "longest_similar_run": 0,
+            "run_paragraphs": []
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED"
+            ],
+            "longest_identified_run": 0
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 0,
+            "top": []
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 4,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 2,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 0,
+          "longest_run": 0
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    },
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/R9_30_REVISION_CONES_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "ko",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 1446,
+        "words": 182,
+        "sentences": 13,
+        "paragraphs": 4,
+        "sections": 5
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 0,
+          "per_paragraph_avg": 0.0,
+          "per_1000_words": 0.0,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 13,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 12,
+            "sd": 4.3,
+            "cv": 0.358,
+            "n": 13,
+            "min": 4,
+            "max": 20
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 2,
+            "total": 13,
+            "share": 0.154,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 39,
+            "sd": 18.7,
+            "cv": 0.479,
+            "n": 4,
+            "longest_similar_run": 2,
+            "run_paragraphs": [
+              2,
+              3
+            ]
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED"
+            ],
+            "longest_identified_run": 0
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 1,
+            "top": [
+              {
+                "word": "지시어",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 22.0
+              }
+            ]
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 4,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 2,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 0,
+          "longest_run": 0
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    },
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/R9_31_CONNECTIVE_LONG_RANGE_GAP_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "ko",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 1426,
+        "words": 248,
+        "sentences": 16,
+        "paragraphs": 4,
+        "sections": 5
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 0,
+          "per_paragraph_avg": 0.0,
+          "per_1000_words": 0.0,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 16,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 13.75,
+            "sd": 5.64,
+            "cv": 0.41,
+            "n": 16,
+            "min": 2,
+            "max": 22
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 3,
+            "total": 16,
+            "share": 0.188,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 55,
+            "sd": 29.2,
+            "cv": 0.531,
+            "n": 4,
+            "longest_similar_run": 0,
+            "run_paragraphs": []
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED"
+            ],
+            "longest_identified_run": 0
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 4,
+            "top": [
+              {
+                "word": "문단",
+                "count": 5,
+                "adjacent_pairs": 3,
+                "max_in_window": 3,
+                "per_1000_words": 20.2
+              },
+              {
+                "word": "경고",
+                "count": 6,
+                "adjacent_pairs": 2,
+                "max_in_window": 3,
+                "per_1000_words": 24.2
+              },
+              {
+                "word": "첫머리",
+                "count": 4,
+                "adjacent_pairs": 2,
+                "max_in_window": 3,
+                "per_1000_words": 16.1
+              },
+              {
+                "word": "count",
+                "count": 4,
+                "adjacent_pairs": 2,
+                "max_in_window": 2,
+                "per_1000_words": 16.1
+              }
+            ]
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 4,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 2,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 0,
+          "longest_run": 0
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    },
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/R9_32_RESOURCE_PRESERVATION_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "ko",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 1595,
+        "words": 203,
+        "sentences": 13,
+        "paragraphs": 4,
+        "sections": 5
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 0,
+          "per_paragraph_avg": 0.0,
+          "per_1000_words": 0.0,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 13,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 13.54,
+            "sd": 5.34,
+            "cv": 0.395,
+            "n": 13,
+            "min": 6,
+            "max": 25
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 2,
+            "total": 13,
+            "share": 0.154,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 44,
+            "sd": 23.1,
+            "cv": 0.525,
+            "n": 4,
+            "longest_similar_run": 0,
+            "run_paragraphs": []
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED"
+            ],
+            "longest_identified_run": 0
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 3,
+            "top": [
+              {
+                "word": "관형어",
+                "count": 4,
+                "adjacent_pairs": 2,
+                "max_in_window": 3,
+                "per_1000_words": 19.7
+              },
+              {
+                "word": "파일럿",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 19.7
+              },
+              {
+                "word": "유형",
+                "count": 4,
+                "adjacent_pairs": 0,
+                "max_in_window": 2,
+                "per_1000_words": 19.7
+              }
+            ]
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 4,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 2,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 0,
+          "longest_run": 0
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    },
+    {
+      "tool": "slop_gate.py",
+      "version": "1.1.0",
+      "generated_at": "2026-12-27T07:37:42+09:00",
+      "source": "experiments/g10-p1/paper/R9_33_WILDNESS_PEAK_SURVIVAL_20261227.md",
+      "suffix": ".md",
+      "mode": "paper",
+      "language": "mixed",
+      "status": "PASS",
+      "error_count": 0,
+      "warn_count": 0,
+      "meta": {
+        "chars": 1525,
+        "words": 233,
+        "sentences": 15,
+        "paragraphs": 4,
+        "sections": 5
+      },
+      "metrics": {
+        "term_hits": [],
+        "contrastive": {
+          "total": 0,
+          "per_paragraph_avg": 0.0,
+          "per_1000_words": 0.0,
+          "paragraphs_over_1": []
+        },
+        "hedge": {
+          "count": 0,
+          "sentences": 15,
+          "ratio": 0.0
+        },
+        "flatness": {
+          "sentence_length": {
+            "mean": 13.87,
+            "sd": 6.66,
+            "cv": 0.48,
+            "n": 15,
+            "min": 3,
+            "max": 29
+          },
+          "short_sentences": {
+            "max_tokens": 8,
+            "count": 2,
+            "total": 15,
+            "share": 0.133,
+            "longest_run": 1
+          },
+          "paragraph_length": {
+            "mean": 52,
+            "sd": 31.1,
+            "cv": 0.598,
+            "n": 4,
+            "longest_similar_run": 0,
+            "run_paragraphs": []
+          },
+          "closing_functions": {
+            "sequence": [
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED",
+              "UNCLASSIFIED"
+            ],
+            "longest_identified_run": 0
+          },
+          "connective_gap": {},
+          "lexical_ticks": {
+            "candidates": 4,
+            "top": [
+              {
+                "word": "계열",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 3,
+                "per_1000_words": 17.2
+              },
+              {
+                "word": "peak",
+                "count": 4,
+                "adjacent_pairs": 1,
+                "max_in_window": 2,
+                "per_1000_words": 17.2
+              },
+              {
+                "word": "도치",
+                "count": 4,
+                "adjacent_pairs": 0,
+                "max_in_window": 2,
+                "per_1000_words": 17.2
+              },
+              {
+                "word": "파편",
+                "count": 4,
+                "adjacent_pairs": 0,
+                "max_in_window": 2,
+                "per_1000_words": 17.2
+              }
+            ]
+          }
+        },
+        "cut_last_sentence": {
+          "flagged": 0,
+          "paragraphs": 4,
+          "ratio": 0.0
+        },
+        "ko_jeok": {
+          "count": 0,
+          "cap": 2,
+          "ratio": 0.0,
+          "exceeded": false
+        },
+        "su_can_run": {
+          "total": 1,
+          "longest_run": 1
+        }
+      },
+      "findings": [],
+      "top_fix_targets": [],
+      "thresholds": {
+        "hedge_warn": 0.2,
+        "hedge_fail": 0.3,
+        "sentence_cv_warn": 0.35,
+        "sentence_cv_fail": 0.25,
+        "min_sentences_for_burstiness": 5,
+        "short_sentence_max_tokens": 8,
+        "short_run_warn": 2,
+        "short_run_fail": 3,
+        "short_share_fail": 0.45,
+        "min_paragraphs_for_flatness": 3,
+        "similar_paragraph_band": 0.2,
+        "similar_run_warn": 3,
+        "similar_run_fail": 4,
+        "paragraph_cv_warn": 0.2,
+        "contrastive_per_paragraph_fail": 1,
+        "contrastive_global_warn_per_para": 0.4,
+        "contrastive_global_fail_per_para": 0.75,
+        "contrastive_global_warn_per_1000w": 3.0,
+        "contrastive_global_fail_per_1000w": 5.0,
+        "cut_last_ratio_warn": 0.15,
+        "cut_last_ratio_fail": 0.35,
+        "ko_jeok_ratio_fail": 0.2,
+        "su_can_run_warn": 2,
+        "su_can_run_fail": 3,
+        "anaphora_max_tokens": 16,
+        "paragraph_end_run_warn": 3,
+        "connective_min_count_warn": 3,
+        "connective_min_gap_sentences_warn": 1,
+        "connective_opening_count_warn": 3,
+        "lexical_tick_min_count_warn": 4,
+        "lexical_tick_per_1000w_warn": 15.0,
+        "lexical_tick_adjacent_pairs_warn": 4,
+        "lexical_tick_window_size": 5,
+        "lexical_tick_window_max_warn": 4,
+        "lexical_tick_top_n": 8
+      }
+    }
+  ]
+}
