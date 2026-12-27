@@ -1,0 +1,156 @@
+{
+ "schema": "ksgt.r929.manual-peak-labels.v1",
+ "annotationNote": "One annotator (the agent) applied the R9.29 §6 peak definition sentence by sentence: a sentence is a peak if it is in its paragraph top 20% by token count, contains a document-once content word (hapax), or carries a speaker marker. In all 9 R9.23 documents every sentence contains at least one document-once content word, so every sentence is labelled peak. No independent human annotator; no model call.",
+ "documents": 9,
+ "docs": [
+  {
+   "sourceWork": "DEV_WATER_01",
+   "stage": "draft",
+   "sentenceCount": 8,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sourceWork": "DEV_WATER_01",
+   "stage": "generic",
+   "sentenceCount": 9,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "sourceWork": "DEV_WATER_01",
+   "stage": "contextual",
+   "sentenceCount": 8,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sourceWork": "DEV_NOTICE_01",
+   "stage": "draft",
+   "sentenceCount": 10,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "sourceWork": "DEV_NOTICE_01",
+   "stage": "generic",
+   "sentenceCount": 7,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "sourceWork": "DEV_NOTICE_01",
+   "stage": "contextual",
+   "sentenceCount": 10,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "sourceWork": "DEV_SCENE_01",
+   "stage": "draft",
+   "sentenceCount": 14,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "sourceWork": "DEV_SCENE_01",
+   "stage": "generic",
+   "sentenceCount": 10,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "sourceWork": "DEV_SCENE_01",
+   "stage": "contextual",
+   "sentenceCount": 10,
+   "peakIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ ]
+}
