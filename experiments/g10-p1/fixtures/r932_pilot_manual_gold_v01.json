@@ -1,0 +1,366 @@
+{
+ "schema": "ksgt.r932.pilot-manual-gold.v1",
+ "annotationNote": "Manual gold resource types read from the three before-texts (DEV_SCENE_01 draft and #261123 8-O). Adnominals include determiners, -의 forms and adnominal verb/adjective forms; endings are sentence-final ending types. Colour and mimetic categories have zero gold items in the pilot texts.",
+ "items": [
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "내리는"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "차분한"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "뒤섞인"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "한"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "다음"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "그"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "접힌"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "자신의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "두"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "다른"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "방향의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "내부의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "사람의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "각자의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "그들의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "이동하는"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "이어진"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "이"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "작은"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "그날의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "줄의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "adnominal",
+   "type": "멈춘"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "ending",
+   "type": "PAST"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_generic",
+   "category": "ending",
+   "type": "이다"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "내리는"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "차분한"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "뒤섞인"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "한"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "다음"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "그"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "접힌"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "자신의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "두"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "다른"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "방향의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "내부의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "사람의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "각자의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "그들의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "이동하는"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "이어진"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "이"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "작은"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "그날의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "줄의"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "adnominal",
+   "type": "멈춘"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "ending",
+   "type": "PAST"
+  },
+  {
+   "id": "DEV_SCENE_01::draft_to_contextual",
+   "category": "ending",
+   "type": "이다"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "시작한"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "일하던"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "큰"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "만드는"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "있는"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "했던"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "퇴근한"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "다음"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "다른"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "두"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "알아보았던"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "이번"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "자기"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "쉬는"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "옮기는"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "그"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "구한"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "만나는"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "있던"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "따뜻한"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "adnominal",
+   "type": "놓을"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "ending",
+   "type": "PAST"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "ending",
+   "type": "OTHER"
+  },
+  {
+   "id": "261123::8O_to_8X",
+   "category": "ending",
+   "type": "까"
+  }
+ ]
+}
