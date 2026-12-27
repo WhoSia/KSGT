@@ -182,7 +182,7 @@
     "deleting historical G9 evidence"
   ],
   "next_scientific_action": "With separate authorization and a provisioned GROQ_API_KEY, run the R9.24 compact source-linked issue hypothesis four-arm slate on the three exposed development works, report each withheld item with its overlap counts and the R9.25 boundary table, and count F4 only when an author adjudicates the withheld span as source-supported; before the live slate, decide whether to adopt a precheck rule (the R9.26 candidate v2 was tested offline only and its character-vs-bigram length floor is open) and whether to download the R9.27-admitted Hugging Face candidates (lr-sum kor, wikimedia/wikipedia 20231101.ko, 1930 novel text only) in an authorized round for method development; then use independent Korean readers on unseen works.",
-  "current_substage": "G10-P1 R9.28 — R9.23 NINE-OUTPUT FLATTENING GUARD PILOT (OFFLINE DIAGNOSTIC; NO NEW MODEL CALLS; NO QUALITY VERDICT)",
+  "current_substage": "G10-P1 R9.29-R9.33 — L-01 TO L-05 OFFLINE MECHANISM MEASUREMENTS (NO NEW MODEL CALLS; 1 INTEGRATE, 1 KEEP, 3 DISCARD)",
   "latest_experiment": {
     "identifier": "G10-P1 R9.23",
     "status": "REAL_GROQ_12_STAGE_OUTPUTS_COMPLETE_AFTER_ONE_TRUNCATED_RETRY_NO_HUMAN_GOLD",
@@ -206,38 +206,73 @@
     "note": "Generic edit and critic-conditioned edit use the same original draft, but 1-call vs 2-call edit comparison is not compute matched or independently quality rated."
   },
   "latest_offline_mechanism": {
-    "identifier": "G10-P1 R9.28",
-    "status": "OFFLINE_DIAGNOSTIC_RESCORE_NO_NEW_MODEL_CALLS",
-    "report": "experiments/g10-p1/paper/R9_28_FLATTENING_GUARD_R923_DIAGNOSTIC_20261227.md",
-    "guard": "experiments/g10-p1/r928_flattening_guard_v01.cjs",
-    "aggregate": "experiments/g10-p1/fixtures/r928_flattening_guard_r923_aggregate_v01.json",
-    "sourceArchiveDriveId": "1jcrvtyllt6rjxSVJ1DGq2HWWhUfOF_q6",
+    "identifier": "G10-P1 R9.29-R9.33",
+    "status": "OFFLINE_L01_L05_MECHANISM_TESTS_NO_NEW_MODEL_CALLS",
+    "integratedReport": "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md",
+    "reports": [
+      "experiments/g10-p1/paper/R9_29_PEAK_PRESERVATION_GUARD_20261227.md",
+      "experiments/g10-p1/paper/R9_30_REVISION_CONES_20261227.md",
+      "experiments/g10-p1/paper/R9_31_CONNECTIVE_LONG_RANGE_GAP_20261227.md",
+      "experiments/g10-p1/paper/R9_32_RESOURCE_PRESERVATION_20261227.md",
+      "experiments/g10-p1/paper/R9_33_WILDNESS_PEAK_SURVIVAL_20261227.md"
+    ],
+    "modules": [
+      "experiments/g10-p1/r929_peak_preservation_guard_v01.cjs",
+      "experiments/g10-p1/r930_revision_dependency_cone_v01.cjs",
+      "experiments/g10-p1/r931_connective_long_range_gap_v01.cjs",
+      "experiments/g10-p1/r932_resource_preservation_v01.cjs",
+      "experiments/g10-p1/r933_wildness_peak_survival_v01.cjs"
+    ],
+    "fixtures": [
+      "experiments/g10-p1/fixtures/r929_manual_peak_labels_v01.json",
+      "experiments/g10-p1/fixtures/r932_pilot_manual_gold_v01.json",
+      "experiments/g10-p1/fixtures/r932_resource_lexicon_v01.json"
+    ],
     "newModelCalls": 0,
     "independentNewReaderRatings": 0,
-    "nodeTestsPassed": "565_OF_565",
-    "pythonTestsPassed": "30_OF_30",
-    "note": "Deterministic flattening guard (sentence CV, paragraph CV, short/long contrast, paragraph closing-function run, ending diversity, 0.60/0.50 compression boundary) re-scored the nine exposed R9.23 outputs with no composite score and no threshold changes: 4 FAIL, 5 WARN; water sentence CV 0.236-0.247 and LIMITATION x3 closing; scene contextual 519->312 = 0.6012 raw ratio with short run 4. R9.24 four-arm outputs do not exist because the live slate is unauthorized.",
-    "r927HfCorpusAdmission": {
-      "status": "OFFLINE_GATE_AND_METADATA_ONLY_NO_NEW_MODEL_CALLS",
-      "prereg": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_PREREG_20261226.md",
-      "report": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_VERIFICATION_20261226.md",
-      "gate": "experiments/g10-p1/r927_hf_corpus_admission_v01.cjs",
-      "manifest": "experiments/g10-p1/fixtures/r927_hf_candidate_manifest_v01.json",
-      "aggregate": "experiments/g10-p1/fixtures/r927_hf_admission_aggregate_v01.json",
+    "nodeTestsPassed": "629_OF_629",
+    "note": "Five pre-registered offline L-01 to L-05 mechanism measurements on the nine exposed R9.23 outputs (no new model calls, hashes and metrics only, no raw prose). Final disposition 1 INTEGRATE, 1 KEEP, 3 DISCARD; every hypothesis was not confirmed and the refutations are recorded as such. L-01 r929 Peak Preservation Guard: FAIL mean 0.7024 vs WARN mean 0.8286 (gap -0.1262), hapax family saturates at 1.0 on all nine texts, manual agreement 1.000 is definition saturation, r=0.944 with R9.28 compression_boundary -> absorbed as an auxiliary peak-loss diagnostic, not independent. L-02 r930 Revision Dependency Cone: synthetic 3/3 caught, 0 false positives on the clean nine, cone saturates to the whole document on three-paragraph texts -> keep the broken-reference detector as the one orthogonal new piece. L-03 r931 connective long-range gap: 0 warnings on the nine, no PASS group, same 18 connectives as slop_gate flat_connective_gap -> discard. L-04 r932 resource preservation: net loss 0.0845, lexicon recall 0.9861, r=-0.997 with compression ratio, colour and mimetic zero in the pilot -> discard. L-05 r933 WILDNESS peak survival: survival_rate identical to L-01 at r=1.000, Cohen kappa undefined (all-peak labels) -> discard.",
+    "disposition": {
+      "L-01_r929_peak_preservation_guard": "INTEGRATE_AS_R928_COMPRESSION_BOUNDARY_AUXILIARY_PEAK_LOSS_DIAGNOSTIC_HAPAX_FAMILY_DISCARDED",
+      "L-02_r930_revision_dependency_cone": "KEEP_BROKEN_REFERENCE_DETECTOR_ONLY_CONE_SATURATES_ON_SHORT_TEXTS",
+      "L-03_r931_connective_long_range_gap": "DISCARD_NO_SIGNAL_ON_NINE_OUTPUTS_AND_NO_PASS_GROUP",
+      "L-04_r932_resource_preservation": "DISCARD_REDUNDANT_WITH_COMPRESSION_RATIO_R_MINUS_0_997_COLOUR_MIMETIC_UNMEASURED",
+      "L-05_r933_wildness_peak_survival": "DISCARD_DUPLICATE_OF_L01_R_1_000_KAPPA_UNDEFINED"
+    },
+    "r928FlatteningGuard": {
+      "identifier": "G10-P1 R9.28",
+      "status": "OFFLINE_DIAGNOSTIC_RESCORE_NO_NEW_MODEL_CALLS",
+      "report": "experiments/g10-p1/paper/R9_28_FLATTENING_GUARD_R923_DIAGNOSTIC_20261227.md",
+      "guard": "experiments/g10-p1/r928_flattening_guard_v01.cjs",
+      "aggregate": "experiments/g10-p1/fixtures/r928_flattening_guard_r923_aggregate_v01.json",
+      "sourceArchiveDriveId": "1jcrvtyllt6rjxSVJ1DGq2HWWhUfOF_q6",
       "newModelCalls": 0,
       "independentNewReaderRatings": 0,
-      "nodeTestsPassed": "554_OF_554",
+      "nodeTestsPassed": "565_OF_565",
       "pythonTestsPassed": "30_OF_30",
-      "note": "Metadata-only admission gate for 12 public Hugging Face Korean corpus candidates: 3 ADMIT_METHOD_DEV (bltlab/lr-sum kor, wikimedia/wikipedia 20231101.ko, werty1248 Korean-1930-Novel-Scene-Summarize text only), 7 HOLD, 2 REJECT; no text ingested, no training permission.",
-      "r926PrecheckV2": {
-        "identifier": "G10-P1 R9.26",
-        "prereg": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_PREREG_20261226.md",
-        "report": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_VERIFICATION_20261226.md",
-        "candidate": "experiments/g10-p1/r926_precheck_v2_candidate.cjs",
-        "aggregate": "experiments/g10-p1/fixtures/r926_precheck_v2_aggregate_v01.json",
-        "note": "Cited-quote, source-linked kind, length-floored candidate precheck v2: closes the label bypass for the same cited quote (P12/P13), raises the first withholdable span from 3 to 5, coefficient band [0.50,0.60] with 7 drops; E7 partly refuted (DEV_WATER_01 length-5 packet coverage 261/265 because of the distinct-bigram floor); frozen R9.24 gate unchanged."
-      },
-      "identifier": "G10-P1 R9.27"
+      "note": "Deterministic flattening guard (sentence CV, paragraph CV, short/long contrast, paragraph closing-function run, ending diversity, 0.60/0.50 compression boundary) re-scored the nine exposed R9.23 outputs with no composite score and no threshold changes: 4 FAIL, 5 WARN; water sentence CV 0.236-0.247 and LIMITATION x3 closing; scene contextual 519->312 = 0.6012 raw ratio with short run 4. R9.24 four-arm outputs do not exist because the live slate is unauthorized.",
+      "r927HfCorpusAdmission": {
+        "status": "OFFLINE_GATE_AND_METADATA_ONLY_NO_NEW_MODEL_CALLS",
+        "prereg": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_PREREG_20261226.md",
+        "report": "experiments/g10-p1/paper/R9_27_HF_KOREAN_CORPUS_ADMISSION_VERIFICATION_20261226.md",
+        "gate": "experiments/g10-p1/r927_hf_corpus_admission_v01.cjs",
+        "manifest": "experiments/g10-p1/fixtures/r927_hf_candidate_manifest_v01.json",
+        "aggregate": "experiments/g10-p1/fixtures/r927_hf_admission_aggregate_v01.json",
+        "newModelCalls": 0,
+        "independentNewReaderRatings": 0,
+        "nodeTestsPassed": "554_OF_554",
+        "pythonTestsPassed": "30_OF_30",
+        "note": "Metadata-only admission gate for 12 public Hugging Face Korean corpus candidates: 3 ADMIT_METHOD_DEV (bltlab/lr-sum kor, wikimedia/wikipedia 20231101.ko, werty1248 Korean-1930-Novel-Scene-Summarize text only), 7 HOLD, 2 REJECT; no text ingested, no training permission.",
+        "r926PrecheckV2": {
+          "identifier": "G10-P1 R9.26",
+          "prereg": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_PREREG_20261226.md",
+          "report": "experiments/g10-p1/paper/R9_26_PRECHECK_V2_CITED_QUOTE_VERIFICATION_20261226.md",
+          "candidate": "experiments/g10-p1/r926_precheck_v2_candidate.cjs",
+          "aggregate": "experiments/g10-p1/fixtures/r926_precheck_v2_aggregate_v01.json",
+          "note": "Cited-quote, source-linked kind, length-floored candidate precheck v2: closes the label bypass for the same cited quote (P12/P13), raises the first withholdable span from 3 to 5, coefficient band [0.50,0.60] with 7 drops; E7 partly refuted (DEV_WATER_01 length-5 packet coverage 261/265 because of the distinct-bigram floor); frozen R9.24 gate unchanged."
+        },
+        "identifier": "G10-P1 R9.27"
+      }
     }
   },
   "provider_connectivity": {
