@@ -108,3 +108,66 @@ test('the CLI exits with code 2 when the input argument is missing',()=>{
  a.equal(res.status,2);
  a.ok(res.stderr.includes('usage:'));
 });
+
+// R9.34: structural adjacency and actual dependency are reported apart.
+const MULTI=['도서관 게시판에는 독서 모임 안내가 붙어 있었다. 모임은 목요일 저녁에 열렸다.',
+ '은지는 안내문을 읽고 신청서를 냈다. 신청서에는 이름과 연락처를 적었다.',
+ '그 신청서는 사서에게 전달되었다. 사서는 명단을 정리했다.',
+ '바깥에는 비가 내렸다. 우산을 든 학생들이 지나갔다.',
+ '저녁이 되자 도서관 불이 꺼졌다. 거리는 조용해졌다.'].join('\n\n');
+const MULTI_EDIT=MULTI.replace('은지는 안내문을 읽고 신청서를 냈다.','은지는 안내문을 천천히 읽고 신청서를 냈다.')
+ .replace('신청서에는 이름과 연락처를 적었다.','지원서에는 이름과 연락처를 적었다.');
+const CONN_BEFORE='봄이 왔다. 꽃이 폈다.\n\n바람이 차가웠다. 그래서 사람들은 외투를 입었다.';
+const CONN_EDIT='봄이 왔다. 꽃이 폈다.\n\n바람이 매섭게 차가웠다. 그래서 사람들은 외투를 입었다.';
+
+test('R9.34 dependency cone does not saturate a three-paragraph edit with no shared term',()=>{
+ const c=G.revisionDependencyCone(THREE_PARA,THREE_PARA_EDIT);
+ a.equal(c.structuralConeSize,9);
+ a.equal(c.structuralSaturation,1);
+ a.equal(c.dependencyConeSize,1);
+ a.equal(c.dependencySaturation,0.1111);
+ a.equal(c.adjacencyOnlyCount,8);
+ a.equal(c.dependencyRecheckNotRewriteRatio,0);
+});
+
+test('R9.34 keeps the legacy cone fields unchanged',()=>{
+ const c=G.revisionDependencyCone(THREE_PARA,THREE_PARA_EDIT);
+ a.equal(c.coneSize,9);
+ a.equal(c.recheckOnly,8);
+ a.equal(c.recheckNotRewriteRatio,0.8889);
+});
+
+test('R9.34 adds a connective-led following sentence to the dependency cone',()=>{
+ const c=G.revisionDependencyCone(CONN_BEFORE,CONN_EDIT);
+ a.deepEqual(c.changedIndices,[2]);
+ a.equal(c.dependencyConeSize,2);
+ a.equal(c.dependencyReasons.CONNECTIVE,1);
+ a.equal(c.structuralConeSize,4);
+});
+
+test('R9.34 follows a demonstrative head into the next paragraph and skips unrelated far paragraphs',()=>{
+ const c=G.revisionDependencyCone(MULTI,MULTI_EDIT);
+ a.equal(c.afterSentenceCount,10);
+ a.deepEqual(c.changedIndices,[2,3]);
+ a.equal(c.dependencyReasons.LEXICAL,1);
+ a.equal(c.dependencyReasons.ANAPHOR,0,'bare 그 before a noun is not a pronoun');
+ const dep=G.dependencyMembers(G.alignAfter(G.parseDoc(MULTI),G.parseDoc(MULTI_EDIT)),G.parseDoc(MULTI_EDIT),2);
+ a.ok(dep.has(4),'그 신청서 sentence depends on the changed sentence');
+ a.equal(dep.has(6),false,'weather paragraph is outside the dependency cone');
+ a.ok(c.dependencyConeSize<c.structuralConeSize);
+});
+
+test('R9.34 evaluateR923 reports structural and dependency saturation means',()=>{
+ const r=G.evaluateR923(COMPLETE,[{id:'S1',afterText:NO_ANTECEDENT},{id:'S2',afterText:NO_ANTECEDENT},{id:'S3',afterText:NO_ANTECEDENT}]);
+ a.equal(typeof r.meanDependencyConeSize,'number');
+ a.ok(r.meanDependencySaturation<=r.meanStructuralSaturation);
+});
+
+test('R9.34 a demonstrative whose head names the changed term joins the dependency cone',()=>{
+ const before='은지는 오래된 게시판을 보았다. 바람이 불었다.\n\n학생들이 지나갔다. 그 게시판 앞에서 걸음을 멈추었다.';
+ const after='은지는 새로 칠한 게시판을 보았다. 바람이 불었다.\n\n학생들이 지나갔다. 그 게시판 앞에서 걸음을 멈추었다.';
+ const c=G.revisionDependencyCone(before,after);
+ a.deepEqual(c.changedIndices,[0]);
+ a.equal(c.dependencyConeSize,2);
+ a.equal(c.structuralConeSize,4);
+});

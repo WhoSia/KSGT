@@ -2,7 +2,12 @@
 /* R9.30 Revision Dependency Cone v0.1 — offline recheck span for Korean prose revisions.
  * Triage ticket L-02 / T-05. No model call, no network, no quality verdict.
  * A changed sentence opens a cone: its own paragraph, adjacent paragraphs, and sentences that
- * share a term with it. cone_size counts sentences to recheck; recheck_not_rewrite_ratio is the
+ * share a term with it. R9.34 splits that cone in two: the structural cone (own + adjacent
+ * paragraph, kept for comparison) and the dependency cone (the changed sentence, sentences that
+ * share a content word with it, a following sentence that opens with a connective, and later
+ * sentences in the same or next paragraph whose demonstrative head or pronoun reaches back to
+ * it). Paragraph adjacency alone no longer puts a sentence in the dependency cone.
+ * cone_size counts sentences to recheck; recheck_not_rewrite_ratio is the
  * share of the cone that was not itself rewritten; broken_reference_count counts anaphora whose
  * antecedent is absent from the preceding context. Thresholds are fixed before scoring.
  */
@@ -18,6 +23,7 @@ const STOPWORDS=new Set(['그리고','그러나','하지만','따라서','그러
 const PARTICLE_RE=/(?:에서도|에서|에게|으로|에는|에도|까지|부터|보다|처럼|하고|이나|라도|은|는|이|가|을|를|에|로|와|과|도|만|의)$/;
 const TOKEN_RE=/[A-Za-z0-9가-힣]+(?:['’\-][A-Za-z0-9가-힣]+)*/g;
 const SENTENCE_RE=/[^.!?。！？]+(?:[.!?。！？]+[”"’')\]]*|$)/g;
+const CONNECTIVES=new Set(['그러나','하지만','따라서','그러므로','그래서','그런데','반면','반면에','한편','또한','게다가','결국','즉','오히려','그럼에도','그렇지만','그러니까','그러면','다만','더구나','이에','이처럼','이렇게','그렇게','그리하여']);
 const DEMONSTRATIVES=new Set(['이','그','저','이런','그런','이러한','그러한','해당','이와']);
 const ADN_MODIFIERS=new Set(['같은','작은','모든','어떤','여러','새','다른','첫','한','두','세','네']);
 const DEICTIC_HEADS=new Set(['순간','때','날','주','해','달','경우','점','것','일','번','쪽','곳','방향','부분','정도','다음','처음','마지막','가운데','사이','동안','이후','이전','당시','지금','오늘','내일','어제','이번','그날']);
@@ -120,32 +126,82 @@ function alignAfter(before,after){
  });
 }
 
+function startsWithConnective(text){const t=tokensOf(text);return t.length>0&&CONNECTIVES.has(t[0]);}
+function anaphorReachesBack(sentenceText,triggerStems){
+ const ts=tokensOf(sentenceText);
+ for(let i=0;i<ts.length;i++){
+  const lower=ts[i].toLowerCase();
+  if(DEMONSTRATIVES.has(lower)){
+   let j=i+1;
+   while(j<ts.length&&(ADN_MODIFIERS.has(ts[j])||ts[j].length<=1))j++;
+   if(j<ts.length&&(triggerStems.has(ts[j])||triggerStems.has(stemOf(ts[j]))))return true;
+  }
+ }
+ return false;
+}
+function hasLeadingPronoun(sentenceText){
+ const t=tokensOf(sentenceText).slice(0,3).map(x=>x.toLowerCase());
+ // bare 그 is usually a determiner (그 신청서); that case belongs to anaphorReachesBack.
+ return t.some(x=>x!=='그'&&PRONOUNS.has(x));
+}
+function dependencyMembers(rows,afterDoc,ci){
+ const trigger=rows[ci];
+ const triggerText=afterDoc.flat[ci].text;
+ const triggerStems=new Set(tokensOf(triggerText).flatMap(t=>[t,stemOf(t)]));
+ const members=new Map([[ci,'TRIGGER']]);
+ rows.forEach(r=>{
+  if(r.index===ci)return;
+  if(r.contentWords.some(w=>trigger.contentWords.includes(w))){members.set(r.index,'LEXICAL');return;}
+  const text=afterDoc.flat[r.index].text;
+  if(r.index===ci+1&&r.paragraph-trigger.paragraph<=1&&startsWithConnective(text)){members.set(r.index,'CONNECTIVE');return;}
+  if(r.index>ci&&r.paragraph-trigger.paragraph<=1){
+   if(anaphorReachesBack(text,triggerStems)){members.set(r.index,'ANAPHOR');return;}
+   if(r.index===ci+1&&hasLeadingPronoun(text)){members.set(r.index,'ANAPHOR');}
+  }
+ });
+ return members;
+}
+function structuralMembers(rows,ci){
+ const trigger=rows[ci];
+ return rows.filter(r=>r.paragraph===trigger.paragraph||Math.abs(r.paragraph-trigger.paragraph)===1||
+  r.contentWords.some(w=>trigger.contentWords.includes(w))).map(r=>r.index);
+}
+
 function revisionDependencyCone(beforeText,afterText){
  if(typeof beforeText!=='string'||!beforeText.trim())throw Error('BEFORE_TEXT_REQUIRED');
  if(typeof afterText!=='string'||!afterText.trim())throw Error('AFTER_TEXT_REQUIRED');
  const before=parseDoc(beforeText),after=parseDoc(afterText);
  const rows=alignAfter(before,after);
  const changedIdx=rows.filter(r=>r.changed).map(r=>r.index);
- const cones=changedIdx.map(ci=>{
-  const trigger=rows[ci];
-  const members=rows.filter(r=>r.paragraph===trigger.paragraph||Math.abs(r.paragraph-trigger.paragraph)===1||
-   r.contentWords.some(w=>trigger.contentWords.includes(w))).map(r=>r.index);
-  return {trigger:ci,coneSize:members.length};
- });
- const union=new Set();
- cones.forEach(c=>{
-  const trigger=rows[c.trigger];
-  rows.filter(r=>r.paragraph===trigger.paragraph||Math.abs(r.paragraph-trigger.paragraph)===1||
-   r.contentWords.some(w=>trigger.contentWords.includes(w))).forEach(r=>union.add(r.index));
+ const union=new Set(),depUnion=new Map();
+ const conePerChanged=[],dependencyConePerChanged=[];
+ changedIdx.forEach(ci=>{
+  const st=structuralMembers(rows,ci);
+  st.forEach(i=>union.add(i));
+  conePerChanged.push(st.length);
+  const dep=dependencyMembers(rows,after,ci);
+  dep.forEach((why,i)=>{if(!depUnion.has(i))depUnion.set(i,rows[i].changed?'TRIGGER':why);});
+  dependencyConePerChanged.push(dep.size);
  });
  const coneSize=union.size;
  const changedInCone=[...union].filter(i=>rows[i].changed).length;
  const recheckOnly=coneSize-changedInCone;
+ const dependencyConeSize=depUnion.size;
+ const depRecheckOnly=dependencyConeSize-[...depUnion.keys()].filter(i=>rows[i].changed).length;
+ const reasons={LEXICAL:0,CONNECTIVE:0,ANAPHOR:0};
+ depUnion.forEach(why=>{if(why in reasons)reasons[why]++;});
  const broken=brokenReferences(afterText);
+ const n=rows.length;
  return {changedCount:changedIdx.length,changedIndices:changedIdx,coneSize,changedInCone,recheckOnly,
-  recheckNotRewriteRatio:coneSize?round(recheckOnly/coneSize):null,conePerChanged:cones.map(c=>c.coneSize),
+  recheckNotRewriteRatio:coneSize?round(recheckOnly/coneSize):null,conePerChanged,
+  structuralConeSize:coneSize,structuralSaturation:n?round(coneSize/n):null,
+  dependencyConeSize,dependencyRecheckOnly:depRecheckOnly,
+  dependencyRecheckNotRewriteRatio:dependencyConeSize?round(depRecheckOnly/dependencyConeSize):null,
+  dependencySaturation:n?round(dependencyConeSize/n):null,
+  dependencyConePerChanged,dependencyReasons:reasons,
+  adjacencyOnlyCount:[...union].filter(i=>!depUnion.has(i)).length,
   brokenReferenceCount:broken.length,brokenReferences:broken,
-  afterSentenceCount:rows.length,unchangedCount:rows.length-changedIdx.length,
+  afterSentenceCount:n,unchangedCount:n-changedIdx.length,
   afterTextSha256:sha256(afterText),beforeTextSha256:sha256(beforeText)};
 }
 
@@ -171,7 +227,10 @@ function evaluateR923(complete,syntheticCases){
    const c=revisionDependencyCone(draft,after);
    pairs.push({sourceWork:rec.sourceWork,stage:stage==='generic'?'generic_revision':'contextual_revision',
     changedCount:c.changedCount,coneSize:c.coneSize,recheckOnly:c.recheckOnly,recheckNotRewriteRatio:c.recheckNotRewriteRatio,
-    conePerChanged:c.conePerChanged,brokenReferenceCount:c.brokenReferenceCount,
+    conePerChanged:c.conePerChanged,dependencyConeSize:c.dependencyConeSize,
+    dependencyRecheckNotRewriteRatio:c.dependencyRecheckNotRewriteRatio,structuralSaturation:c.structuralSaturation,
+    dependencySaturation:c.dependencySaturation,adjacencyOnlyCount:c.adjacencyOnlyCount,
+    brokenReferenceCount:c.brokenReferenceCount,
     beforeTextSha256:c.beforeTextSha256,afterTextSha256:c.afterTextSha256});
    cleanDocs.push({sourceWork:rec.sourceWork,stage,brokenReferenceCount:c.brokenReferenceCount});
   });
@@ -184,7 +243,10 @@ function evaluateR923(complete,syntheticCases){
  const meanRatio=changedPairs.length?changedPairs.reduce((a,b)=>a+b.recheckNotRewriteRatio,0)/changedPairs.length:null;
  return {schema:EVAL_SCHEMA,sourceSchema:complete.schema,newModelCalls:0,rawTextIncluded:false,
   thresholds:{...THRESHOLDS},pairs,changedPairCount:changedPairs.length,
-  meanConeSize:meanCone===null?null:round(meanCone,2),meanRecheckNotRewriteRatio:meanRatio===null?null:round(meanRatio,4),
+  meanConeSize:meanCone===null?null:round(meanCone,2),
+  meanDependencyConeSize:changedPairs.length?round(changedPairs.reduce((a,b)=>a+b.dependencyConeSize,0)/changedPairs.length,2):null,
+  meanStructuralSaturation:changedPairs.length?round(changedPairs.reduce((a,b)=>a+b.structuralSaturation,0)/changedPairs.length,4):null,
+  meanDependencySaturation:changedPairs.length?round(changedPairs.reduce((a,b)=>a+b.dependencySaturation,0)/changedPairs.length,4):null,meanRecheckNotRewriteRatio:meanRatio===null?null:round(meanRatio,4),
   cleanDocs,cleanFalsePositives,synthetic:synth,falsified,
   verdict:falsified?'REJECTED':'NOT_REJECTED'};
 }
@@ -201,6 +263,7 @@ function main(){
 
 module.exports={SCHEMA,EVAL_SCHEMA,THRESHOLDS,sha256,tokensOf,splitSentences,splitParagraphs,maskNonProse,
  stemOf,contentWord,contentWords,containment,parseDoc,brokenReferences,alignAfter,revisionDependencyCone,
+ CONNECTIVES,startsWithConnective,dependencyMembers,
  evaluateSynth,evaluateR923};
 
 if(require.main===module)main();
