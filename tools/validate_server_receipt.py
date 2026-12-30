@@ -8,6 +8,7 @@ Supported receipt families (matched by file name prefix):
   KSGT_OLLAMA_SLOP_EVAL_*.json  schema ksgt.ollama-slop-eval/v1
   KSGT_INBOX_ZIP_AUDIT_*.json   schema ksgt.inbox.zip-audit/v1
   KSGT_NIKL_STATS_SCAN_*.json   schema ksgt.nikl.stats-scan.v1
+  KSGT_NIKL_SQLITE_CENSUS_*.json schema ksgt.nikl.sqlite-census.v1 (read-only SQLite census)
 
 Every receipt is read-only, must be valid UTF-8 JSON (optional BOM accepted for
 PowerShell 5.1 output) <= 1,000,000 bytes, must not contain non-finite numbers
@@ -34,6 +35,7 @@ PREFIX_KIND = {
     "KSGT_OLLAMA_SLOP_EVAL_": "ollama_slop_eval",
     "KSGT_INBOX_ZIP_AUDIT_": "inbox_zip_audit",
     "KSGT_NIKL_STATS_SCAN_": "nikl_stats_scan",
+    "KSGT_NIKL_SQLITE_CENSUS_": "nikl_sqlite_census",
 }
 
 SCHEMAS = {
@@ -41,6 +43,7 @@ SCHEMAS = {
     "ollama_slop_eval": "ksgt.ollama-slop-eval/v1",
     "inbox_zip_audit": "ksgt.inbox.zip-audit/v1",
     "nikl_stats_scan": "ksgt.nikl.stats-scan.v1",
+    "nikl_sqlite_census": "ksgt.nikl.sqlite-census.v1",
 }
 
 
@@ -78,7 +81,7 @@ def _nonempty_str(v) -> bool:
 def _doc_stamp(kind: str, doc: dict):
     if kind == "ollama_bench":
         return doc.get("ts")
-    if kind == "nikl_stats_scan":
+    if kind in ("nikl_stats_scan", "nikl_sqlite_census"):
         u = doc.get("generated_at_utc")
         if isinstance(u, str) and ISO_UTC_RE.match(u):
             return u.replace("-", "").replace(":", "")
@@ -91,7 +94,7 @@ def _check_common(kind: str, doc, filename):
     if not isinstance(doc, dict):
         return ["document root must be a JSON object"]
     stamp = _doc_stamp(kind, doc)
-    if kind == "nikl_stats_scan":
+    if kind in ("nikl_stats_scan", "nikl_sqlite_census"):
         if not isinstance(stamp, str) or not TS_RE.match(stamp):
             errs.append("generated_at_utc must be an ISO-8601 UTC timestamp")
     elif not (isinstance(stamp, str) and TS_RE.match(stamp)):
@@ -483,12 +486,63 @@ def _validate_nikl_stats_scan(doc, errs):
             errs.append("privacy.corpus_prose_included must be false")
 
 
+def _validate_nikl_sqlite_census(doc, errs):
+    if doc.get("schema") != SCHEMAS["nikl_sqlite_census"]:
+        errs.append(f"schema must be {SCHEMAS['nikl_sqlite_census']!r}")
+    if not _nonempty_str(doc.get("host")):
+        errs.append("host must be a non-empty string")
+    if not isinstance(doc.get("complete"), bool):
+        errs.append("complete must be a boolean")
+    src = doc.get("source")
+    if not isinstance(src, dict):
+        errs.append("source must be an object")
+    else:
+        if not _nonempty_str(src.get("db_path")):
+            errs.append("source.db_path must be a non-empty string")
+        if not _nonneg_int(src.get("db_bytes")):
+            errs.append("source.db_bytes must be a non-negative integer")
+        if src.get("file_unchanged") is not True:
+            errs.append("source.file_unchanged must be true (the database file must not change)")
+    ro = doc.get("read_only")
+    if not isinstance(ro, dict):
+        errs.append("read_only must be an object")
+    else:
+        uri = ro.get("uri_params")
+        if not (isinstance(uri, str) and uri.startswith("mode=ro")):
+            errs.append("read_only.uri_params must start with 'mode=ro'")
+        if ro.get("query_only") is not True:
+            errs.append("read_only.query_only must be true")
+        if ro.get("write_statements") != 0:
+            errs.append("read_only.write_statements must be 0")
+        if ro.get("attach_used") is not False:
+            errs.append("read_only.attach_used must be false")
+    totals = doc.get("totals")
+    if not isinstance(totals, dict):
+        errs.append("totals must be an object")
+    else:
+        if not _nonneg_int(totals.get("occurrences")):
+            errs.append("totals.occurrences must be a non-negative integer")
+        for k in ("canonical_documents", "duplicate_occurrences", "paragraphs", "members", "shards"):
+            v = totals.get(k)
+            if v is not None and not _is_int(v):
+                errs.append(f"totals.{k} must be an integer or null")
+    for k in ("tables", "features", "privacy", "header"):
+        if not isinstance(doc.get(k), dict):
+            errs.append(f"{k} must be an object")
+    pv = doc.get("privacy")
+    if isinstance(pv, dict):
+        for k in ("raw_text_included", "corpus_prose_included", "prose_columns_selected"):
+            if pv.get(k) is not False:
+                errs.append(f"privacy.{k} must be false")
+
+
 VALIDATORS = {
     "server_receipt": _validate_server_receipt,
     "ollama_bench": _validate_ollama_bench,
     "ollama_slop_eval": _validate_slop_eval,
     "inbox_zip_audit": _validate_inbox_zip_audit,
     "nikl_stats_scan": _validate_nikl_stats_scan,
+    "nikl_sqlite_census": _validate_nikl_sqlite_census,
 }
 
 

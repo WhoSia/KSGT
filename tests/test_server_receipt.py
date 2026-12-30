@@ -205,12 +205,48 @@ def nikl_stats_scan():
     }
 
 
+def nikl_sqlite_census():
+    return {
+        "schema": "ksgt.nikl.sqlite-census.v1",
+        "generated_at_utc": ISO,
+        "generated_at_kst": "2026-12-30T19:30:28+09:00",
+        "host": "BOOK-DCFR8U3IME",
+        "python": "3.14.5",
+        "sqlite_version": "3.46.1",
+        "script_sha256": "a" * 64,
+        "elapsed_sec": 1.0,
+        "complete": True,
+        "skipped_sections": [],
+        "source": {
+            "db_path": "C:\\KSGT_SERVER\\70_RUNS\\corpus_sprint_20261011_main\\corpus.sqlite",
+            "db_bytes": 19_316_224_000,
+            "db_mtime_ns": 1,
+            "file_unchanged": True,
+            "sidecar": {"wal_exists": False, "shm_exists": False},
+        },
+        "read_only": {"uri_params": "mode=ro", "query_only": True, "write_statements": 0, "attach_used": False},
+        "tables": {"occurrences": 3},
+        "totals": {"occurrences": 3, "canonical_documents": 2, "duplicate_occurrences": 1,
+                   "paragraphs": 10, "members": 2, "shards": 3},
+        "header": {"page_size": 4096},
+        "by_year": {"2020": 2},
+        "by_format": {"json": 2},
+        "shards_by_kind": {},
+        "members_by_format": {},
+        "features": {"status": "ok"},
+        "privacy": {"raw_text_included": False, "corpus_prose_included": False,
+                    "prose_columns_selected": False, "identity_hashes_exported": False},
+        "notes": ["x"],
+    }
+
+
 MAKERS = {
     "SERVER_RECEIPT_": ("server_receipt", server_receipt),
     "KSGT_OLLAMA_BENCH_": ("ollama_bench", ollama_bench),
     "KSGT_OLLAMA_SLOP_EVAL_": ("ollama_slop_eval", slop_eval),
     "KSGT_INBOX_ZIP_AUDIT_": ("inbox_zip_audit", inbox_zip_audit),
     "KSGT_NIKL_STATS_SCAN_": ("nikl_stats_scan", nikl_stats_scan),
+    "KSGT_NIKL_SQLITE_CENSUS_": ("nikl_sqlite_census", nikl_sqlite_census),
 }
 
 
@@ -227,7 +263,7 @@ class ValidSamplesTests(unittest.TestCase):
         p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
         return p
 
-    def test_all_five_families_validate(self):
+    def test_all_six_families_validate(self):
         for prefix, (kind, maker) in MAKERS.items():
             with self.subTest(kind=kind):
                 p = self._write(prefix, maker())
@@ -349,6 +385,16 @@ class InvalidSamplesTests(unittest.TestCase):
         doc = nikl_stats_scan()
         doc["source"]["scanned"]["shards_scanned"] = 40000
         self._check("nikl_stats_scan", doc, "shards_scanned must not exceed")
+
+    def test_nikl_sqlite_census_requires_file_unchanged(self):
+        doc = nikl_sqlite_census()
+        doc["source"]["file_unchanged"] = False
+        self._check("nikl_sqlite_census", doc, "file_unchanged must be true")
+
+    def test_nikl_sqlite_census_requires_mode_ro(self):
+        doc = nikl_sqlite_census()
+        doc["read_only"]["uri_params"] = "mode=rw"
+        self._check("nikl_sqlite_census", doc, "must start with 'mode=ro'")
 
     def test_nan_rejected_by_loader(self):
         p = self.dir / f"KSGT_OLLAMA_BENCH_{TS}.json"
