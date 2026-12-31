@@ -349,6 +349,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Korean prose discourse and sentence-order diagnostics on the NIKL baseline")
     parser.add_argument("--text", required=True, help="Korean draft file to measure")
     parser.add_argument("--baseline", default=str(npb.DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
+    parser.add_argument("--stratum", help="use one NIKL stratum as the baseline: newspaper, written, csv, json, "
+                                          "2020..2025, unknown, or group:key (e.g. by_genre:written)")
+    parser.add_argument("--strata", default=str(npb.DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
     parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
     parser.add_argument("--no-markdown-mask", action="store_true",
                         help="do not blank Markdown structure lines before measuring")
@@ -356,11 +359,20 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         text = Path(args.text).read_text(encoding="utf-8-sig")
-        baseline = npb.load_json(args.baseline)
-        if baseline.get("schema") != npb.BASELINE_SCHEMA:
-            raise ValueError("baseline schema must be " + npb.BASELINE_SCHEMA)
+        if args.stratum:
+            baseline = npb.stratum_baseline(npb.load_strata(args.strata), args.stratum)
+        else:
+            baseline = npb.load_json(args.baseline)
+            if baseline.get("schema") != npb.BASELINE_SCHEMA:
+                raise ValueError("baseline schema must be " + npb.BASELINE_SCHEMA)
         records = sentence_records(text, mask_markdown=not args.no_markdown_mask)
         doc = discourse_diagnostics(records, baseline)
+        if "stratum" in baseline:
+            doc["stratum"] = baseline["stratum"]
+            doc["notes"].append("Baseline restricted to stratum %s (%s documents, %s sentences, occurrence-level); "
+                                "every stratum pools CSV+JSON occurrences — see the strata artifact caveats."
+                                % (baseline["stratum"].get("matched"), baseline["stratum"].get("documents"),
+                                   baseline["stratum"].get("sentences")))
         if args.with_rhythm:
             draft = npb.measure_text(text, mask_markdown=not args.no_markdown_mask)
             doc["prose_rhythm_delta"] = npb.prose_rhythm_delta(draft, baseline)
