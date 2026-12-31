@@ -234,3 +234,86 @@ class BaselineBuilderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             npb.build_baseline(census, scan)
 
+class DeltaDiagnosticTests(unittest.TestCase):
+    def setUp(self):
+        self.base = _baseline()
+
+    def test_baseline_against_itself_is_pass_in_range(self):
+        result = npb.prose_rhythm_delta(_draft(), self.base)
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["flags"], [])
+        for axis in npb.AXIS_ORDER:
+            self.assertEqual(result["axes"][axis]["band"], "IN_RANGE", axis)
+            self.assertEqual(result["axes"][axis]["ratio"], 1.0, axis)
+            self.assertEqual(result["axes"][axis]["delta"], 0.0, axis)
+
+    def test_flattening_profile_flags_below_baseline(self):
+        flat = _draft(le8_count=0, le8_share=0.0, le16_share=0.30, da_share=0.95, ending_entropy_bits=0.35,
+                      sentence_length_chars={"cv": 0.19}, sentence_length_eojeol={"cv": 0.19})
+        result = npb.prose_rhythm_delta(flat, self.base)
+        codes = {f["code"] for f in result["flags"]}
+        self.assertEqual(codes, {
+            "FLATTENING_CV_CHARS_STRONG_LOW", "FLATTENING_CV_EOJEOL_STRONG_LOW", "FLATTENING_LE8_SHARE_STRONG_LOW",
+            "FLATTENING_LE16_SHARE_LOW", "FLATTENING_ENDING_ENTROPY_BITS_STRONG_LOW", "FLATTENING_DA_SHARE_STRONG_HIGH"})
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual({f["direction"] for f in result["flags"]}, {"FLATTENING"})
+        self.assertEqual(result["r928_axis_checks"]["sentence_cv_eojeol"]["status"], "FAIL")
+        self.assertEqual(result["r928_axis_checks"]["short_share_le8_eojeol"]["status"], "PASS")
+        self.assertEqual(result["r928_axis_checks"]["no_short_sentence"]["status"], "WARN")
+
+    def test_over_correction_profile_flags_above_baseline(self):
+        choppy = _draft(le8_count=22, le8_share=0.55, le16_share=0.80, da_share=0.35, ending_entropy_bits=1.9,
+                        sentence_length_chars={"cv": 1.5}, sentence_length_eojeol={"cv": 1.45})
+        result = npb.prose_rhythm_delta(choppy, self.base)
+        codes = {f["code"] for f in result["flags"]}
+        self.assertEqual(codes, {
+            "OVER_CORRECTION_CV_CHARS_STRONG_HIGH", "OVER_CORRECTION_CV_EOJEOL_STRONG_HIGH",
+            "OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", "OVER_CORRECTION_LE16_SHARE_HIGH",
+            "OVER_CORRECTION_ENDING_ENTROPY_BITS_STRONG_HIGH"})
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(result["axes"]["da_share"]["band"], "LOW")
+        self.assertEqual(result["axes"]["da_share"]["direction"], "NONE")
+        self.assertEqual(result["r928_axis_checks"]["short_share_le8_eojeol"]["status"], "WARN")
+
+    def test_uniform_short_sentences_flag_both_directions(self):
+        text = " ".join(["어제 그는 집에 갔다."] * 8)
+        result = npb.prose_rhythm_delta(npb.measure_text(text), self.base)
+        directions = {f["direction"] for f in result["flags"]}
+        self.assertEqual(directions, {"FLATTENING", "OVER_CORRECTION"})
+        self.assertIn("FLATTENING_CV_EOJEOL_STRONG_LOW", {f["code"] for f in result["flags"]})
+        self.assertIn("OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", {f["code"] for f in result["flags"]})
+
+    def test_low_da_share_dialogue_is_not_flagged(self):
+        result = npb.prose_rhythm_delta(_draft(da_share=0.55), self.base)
+        self.assertEqual(result["axes"]["da_share"]["band"], "LOW")
+        self.assertEqual(result["axes"]["da_share"]["direction"], "NONE")
+        self.assertEqual((result["flags"], result["status"]), ([], "PASS"))
+
+    def test_band_edges(self):
+        self.assertEqual(npb.ratio_band(0.4999), "STRONG_LOW")
+        self.assertEqual(npb.ratio_band(0.50), "LOW")
+        self.assertEqual(npb.ratio_band(0.80), "IN_RANGE")
+        self.assertEqual(npb.ratio_band(1.25), "IN_RANGE")
+        self.assertEqual(npb.ratio_band(1.2501), "HIGH")
+        self.assertEqual(npb.ratio_band(1.60), "HIGH")
+        self.assertEqual(npb.ratio_band(1.6001), "STRONG_HIGH")
+        self.assertEqual(npb.da_ratio_band(0.6999), "LOW")
+        self.assertEqual(npb.da_ratio_band(0.70), "IN_RANGE")
+        self.assertEqual(npb.da_ratio_band(1.0), "IN_RANGE")
+        self.assertEqual(npb.da_ratio_band(1.0001), "HIGH")
+        self.assertEqual(npb.da_ratio_band(1.10), "STRONG_HIGH")
+
+    def test_fewer_than_five_sentences_is_not_applicable(self):
+        result = npb.prose_rhythm_delta(_draft(n_sentences=4), self.base)
+        self.assertEqual(result["status"], "NOT_APPLICABLE")
+        self.assertEqual(result["flags"], [])
+        self.assertEqual({a["direction"] for a in result["axes"].values()}, {"NOT_SCORED"})
+        self.assertEqual(result["r928_axis_checks"]["sentence_cv_eojeol"]["status"], "NOT_APPLICABLE")
+
+    def test_result_has_no_composite_score_and_lists_every_axis(self):
+        result = npb.prose_rhythm_delta(_draft(), self.base)
+        self.assertEqual(list(result["axes"]), list(npb.AXIS_ORDER))
+        self.assertEqual([k for k in result if "score" in k.lower()], [])
+        self.assertEqual(result["schema"], npb.DELTA_SCHEMA)
+        self.assertEqual(result["baseline_id"], self.base["baseline_id"])
+
