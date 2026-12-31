@@ -242,3 +242,76 @@ def audit_sensitivity(text, strata_doc=None, global_path=None, mask_markdown=Tru
     }
 
 
+def _split_summary(sensitivity_docs, ids, label_a, label_b, positive_ids):
+    """Compare one pair of strata (a vs b) across a suite of sensitivity documents."""
+    idx = {row["stratum"]: i for i, row in enumerate(sensitivity_docs[ids[0]]["rows"])}
+    cls_diff, marg_diff, disc_diff, flag_diff = [], [], [], []
+    pos_a, pos_b = [], []
+    for fid in ids:
+        ra = sensitivity_docs[fid]["rows"][idx[label_a]]
+        rb = sensitivity_docs[fid]["rows"][idx[label_b]]
+        if ra["classification"] != rb["classification"]:
+            cls_diff.append(fid)
+        if ra["marginal_status"] != rb["marginal_status"]:
+            marg_diff.append(fid)
+        if ra["discourse_status"] != rb["discourse_status"]:
+            disc_diff.append(fid)
+        if set(ra["marginal_flags"]) != set(rb["marginal_flags"]):
+            flag_diff.append(fid)
+        if fid in positive_ids:
+            if ra["combined_status"] in FLAGGED_STATUSES:
+                pos_a.append(fid)
+            if rb["combined_status"] in FLAGGED_STATUSES:
+                pos_b.append(fid)
+    n_pos = len(positive_ids)
+    return {
+        "label_a": label_a, "label_b": label_b,
+        "n_drafts": len(ids), "n_positive_controls": n_pos,
+        "n_classification_differs": len(cls_diff), "classification_differs_ids": cls_diff,
+        "n_marginal_status_differs": len(marg_diff), "marginal_status_differs_ids": marg_diff,
+        "n_discourse_status_differs": len(disc_diff), "discourse_status_differs_ids": disc_diff,
+        "n_marginal_flag_set_differs": len(flag_diff), "marginal_flag_set_differs_ids": flag_diff,
+        "positive_controls_flagged_a": pos_a, "positive_controls_flagged_b": pos_b,
+        "positive_fp_rate_a": round(len(pos_a) / n_pos, 4) if n_pos else None,
+        "positive_fp_rate_b": round(len(pos_b) / n_pos, 4) if n_pos else None,
+    }
+
+
+def confound_summary(sensitivity_docs, positive_ids=()):
+    """Quantify verdict stability across strata for a suite; positive_ids are known-good controls.
+
+    A 'false positive' here is a positive-control fixture flagged (WARN or FAIL) by a
+    stratum baseline.  Fixture counts are tiny (synthetic), so rates are illustrative
+    of the mechanism, not population estimates.
+    """
+    ids = sorted(sensitivity_docs)
+    if not ids:
+        raise ValueError("confound_summary needs at least one sensitivity document")
+    labels = [row["stratum"] for row in sensitivity_docs[ids[0]]["rows"]]
+    positive_ids = list(positive_ids)
+    by_stratum = {}
+    for i, label in enumerate(labels):
+        flagged = [fid for fid in ids if sensitivity_docs[fid]["rows"][i]["combined_status"] in FLAGGED_STATUSES]
+        failed = [fid for fid in ids if sensitivity_docs[fid]["rows"][i]["combined_status"] == "FAIL"]
+        pos_flagged = [fid for fid in positive_ids if fid in flagged]
+        by_stratum[label] = {
+            "n_drafts": len(ids), "n_flagged": len(flagged), "flagged_ids": flagged,
+            "n_fail": len(failed), "fail_ids": failed,
+            "positive_controls_flagged": pos_flagged,
+            "positive_fp_rate": round(len(pos_flagged) / len(positive_ids), 4) if positive_ids else None,
+        }
+    return {
+        "schema": SUITE_SCHEMA,
+        "n_drafts": len(ids), "draft_ids": ids,
+        "n_positive_controls": len(positive_ids), "positive_control_ids": positive_ids,
+        "by_stratum": by_stratum,
+        "written_vs_newspaper": _split_summary(sensitivity_docs, ids, "by_genre:written", "by_genre:newspaper", positive_ids),
+        "csv_vs_json": _split_summary(sensitivity_docs, ids, "by_format:csv", "by_format:json", positive_ids),
+        "notes": [
+            "positive_fp_rate = share of known-good control fixtures flagged (WARN or FAIL) by that stratum baseline.",
+            "Fixture counts are synthetic and small; rates show the direction of the stratum effect, not a population estimate.",
+            "A classification difference between CSV and JSON strata means the same draft's verdict depends on which format baseline is used.",
+        ],
+    }
+
+
