@@ -325,8 +325,9 @@ def question_surface(records, baseline):
                      "measure of an information gap. Dialogue legitimately raises it, so it never flags.")}
 
 
-def discourse_diagnostics(records, baseline):
+def discourse_diagnostics(records, baseline, *, input_domain=None):
     """Assemble the order-sensitive diagnostics document (no composite score)."""
+    npb.require_prose_domain(input_domain)
     n = len(records)
     hist = histogram_delta(band_histogram(records), baseline)
     trans = band_transition(records)
@@ -383,6 +384,8 @@ def main(argv=None):
     parser.add_argument("--baseline", default=str(npb.DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
     parser.add_argument("--stratum", help="use one NIKL stratum as the baseline: newspaper, written, csv, json, "
                                           "2020..2025, unknown, or group:key (e.g. by_genre:written)")
+    parser.add_argument("--input-domain", choices=npb.INPUT_DOMAINS,
+                        help="declare input register; spoken/dialogue comparisons are blocked")
     parser.add_argument("--strata", default=str(npb.DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
     parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
     parser.add_argument("--no-markdown-mask", action="store_true",
@@ -390,6 +393,7 @@ def main(argv=None):
     parser.add_argument("--with-rhythm", action="store_true", help="also include prose_rhythm_delta")
     args = parser.parse_args(argv)
     try:
+        npb.require_prose_domain(args.input_domain, args.stratum)
         text = Path(args.text).read_text(encoding="utf-8-sig")
         if args.stratum:
             baseline = npb.stratum_baseline(npb.load_strata(args.strata), args.stratum)
