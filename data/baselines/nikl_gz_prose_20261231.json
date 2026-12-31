@@ -1,0 +1,62 @@
+{
+  "schema": "ksgt.nikl.human-prose-baseline.v1",
+  "baseline_id": "nikl_gz_prose_20261231",
+  "created_date_kst": "2026-12-31",
+  "source": {
+    "scan_receipt": {
+      "file": "KSGT_NIKL_GZ_PROSE_SCAN_20261231T030805Z.json",
+      "bytes": 9457,
+      "sha256": "9dc01753af1a8e39c2b083f6f03e20f142fe715d9e575d797bcc17bc55b1481f",
+      "schema": "ksgt.nikl.gz-prose-scan.v1",
+      "generated_at_utc": "2026-12-31T03:08:05Z",
+      "host": "BOOK-DCFR8U3IME"
+    },
+    "census_receipt": {
+      "file": "KSGT_NIKL_SQLITE_CENSUS_20261231T025322Z.json",
+      "bytes": 2841,
+      "sha256": "181e9e95574433bec8459929d3f849b8260393d7fddaba6719bda472a4623e1b",
+      "schema": "ksgt.nikl.sqlite-census.v1",
+      "generated_at_utc": "2026-12-31T02:53:22Z",
+      "host": "BOOK-DCFR8U3IME"
+    },
+    "raw_text_included": false,
+    "read_only": true,
+    "note": "Both receipts are aggregate-only server outputs (Drive INPUT/receipts, 2026-12-31); neither they nor this artifact store corpus prose."
+  },
+  "definitions": {
+    "sentence_unit": "orthographic split on [.!?。！？]+ with an optional closing quote, lookahead whitespace or end (same rule as nikl_gz_prose_scan_v2.py)",
+    "sentence_length_chars": "len(stripped sentence) including punctuation",
+    "sentence_length_eojeol": "whitespace-separated tokens: len(sentence.split())",
+    "cv": "population standard deviation divided by mean over sentence lengths",
+    "short_sentence_share_le8_eojeol": "share of sentences with <= 8 eojeol",
+    "short_sentence_share_le16_eojeol": "share of sentences with <= 16 eojeol",
+    "ending_class": "suffix of the last [가-힣A-Za-z0-9] token after trailing punctuation is stripped (13 surface classes, not a morphological analysis)",
+    "ending_entropy_bits": "Shannon entropy base 2 over the 13 ending classes (0 when every sentence shares one class)",
+    "da_share": "share of sentences whose ending class is DA (-다)"
+  },
+  "accounting": {
+    "level_of_rhythm_metrics": "occurrences",
+    "occurrences": {
+      "documents": 15889340,
+      "paragraphs": 100317246,
+      "sentences": 265083122,
+      "eojeol": 4685845266,
+      "chars": 20519681256
+    },
+    "canonical": {
+      "documents": 9018434,
+      "duplicate_occurrences": 6870906,
+      "canonical_share_of_occurrences": 0.56758,
+      "duplicate_share_of_occurrences": 0.43242
+    },
+    "reconciliation": {
+      "scan_documents_equals_sqlite_occurrences": true,
+      "paired_editions": 6,
+      "single_format_editions": 2,
+      "pair_max_unique_documents": 9031599,
+      "pair_max_minus_canonical_documents": 13165,
+      "pair_max_to_canonical_ratio": 1.00146,
+      "canonical_sentence_metrics": "NOT_MEASURED",
+      "note": "Keeping the larger side of each CSV+JSON edition pair gives 9031599 unique documents against the SQLite canonical count of 9018434 (difference 13165, 0.15%). Every rhythm figure below comes from the 14-ZIP scan of all 15889340 occurrences and therefore includes both CSV and JSON versions; do not quote it as de-duplicated. A canonical-level rhythm baseline needs a re-scan of de-duplicated text."
+    }
+  },
