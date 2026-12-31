@@ -186,3 +186,51 @@ class BaselineArtifactTests(unittest.TestCase):
         self.assertEqual(rel["short_share_warn_at_or_above_ratio_of_baseline"],
                          round(0.45 / r["short_sentence_share_le8_eojeol"], 3))
 
+class BaselineBuilderTests(unittest.TestCase):
+    def _receipts(self):
+        return npb.load_json(RECEIPTS / CENSUS_FILE), npb.load_json(RECEIPTS / SCAN_FILE)
+
+    def test_builder_reproduces_committed_baseline_byte_for_byte(self):
+        _doc, text = npb.build_baseline_from_dir(RECEIPTS)
+        self.assertEqual(text, BASELINE_PATH.read_text(encoding="utf-8"))
+
+    def test_builder_missing_or_duplicate_receipts_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                npb.build_baseline_from_dir(tmp)
+            (Path(tmp) / SCAN_FILE).write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                npb.build_baseline_from_dir(tmp)
+
+    def test_builder_rejects_incomplete_scan(self):
+        census, scan = self._receipts()
+        scan["complete"] = False
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+
+    def test_builder_rejects_wrong_schema(self):
+        census, scan = self._receipts()
+        scan["schema"] = "ksgt.nikl.other.v1"
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+        census, scan = self._receipts()
+        census["schema"] = "ksgt.nikl.other.v1"
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+
+    def test_builder_rejects_occurrence_and_ending_sum_mismatch(self):
+        census, scan = self._receipts()
+        scan["totals"]["documents"] += 1
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+        census, scan = self._receipts()
+        scan["sentence_endings"]["counts"]["DA"] += 1
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+
+    def test_builder_rejects_nonzero_error_counts(self):
+        census, scan = self._receipts()
+        scan["totals"]["json_errors"] = 1
+        with self.assertRaises(ValueError):
+            npb.build_baseline(census, scan)
+
