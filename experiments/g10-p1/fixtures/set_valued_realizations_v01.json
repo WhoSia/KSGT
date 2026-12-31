@@ -1,0 +1,29 @@
+{
+  "schema": "ksgt.set-valued.fixtures.v1",
+  "positive": [
+    {
+      "schema": "ksgt.set-valued.v1",
+      "source_id": "same-meaning-human-01",
+      "allowed_shapes": ["SHORT_BURSTY", "LONG_FLOWING", "MIXED_DIALOGUE"],
+      "realizations": [
+        {"id": "h1", "shape": "SHORT_BURSTY"},
+        {"id": "h2", "shape": "LONG_FLOWING"},
+        {"id": "h3", "shape": "MIXED_DIALOGUE"}
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "expected_error": "OUTSIDE_ALLOWED_SET:o3",
+      "input": {"schema": "ksgt.set-valued.v1", "source_id": "s2", "allowed_shapes": ["SHORT_BURSTY", "LONG_FLOWING"], "realizations": [{"id": "o1", "shape": "SHORT_BURSTY"}, {"id": "o2", "shape": "LONG_FLOWING"}, {"id": "o3", "shape": "TEMPLATE_WALL"}]}
+    },
+    {
+      "expected_error": "MODE_COLLAPSE",
+      "input": {"schema": "ksgt.set-valued.v1", "source_id": "s3", "allowed_shapes": ["SHORT_BURSTY", "LONG_FLOWING"], "realizations": [{"id": "m1", "shape": "SHORT_BURSTY"}, {"id": "m2", "shape": "SHORT_BURSTY"}]}
+    },
+    {
+      "expected_error": "EMPTY_ALLOWED_SET",
+      "input": {"schema": "ksgt.set-valued.v1", "source_id": "s4", "allowed_shapes": [], "realizations": [{"id": "e1", "shape": "SHORT_BURSTY"}]}
+    }
+  ]
+}
