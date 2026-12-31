@@ -119,3 +119,54 @@ def band_histogram(records):
     }
 
 
+def baseline_bucket_shares(baseline):
+    return {label: share for label, _count, share in baseline["rhythm"]["sentence_length_eojeol"]["buckets"]}
+
+
+def baseline_macro_shares(baseline):
+    """Macro band shares recomputed from the receipt bucket counts (S 0-8, M 9-16, L 17+)."""
+    counts = {label: count for label, count, _share in baseline["rhythm"]["sentence_length_eojeol"]["buckets"]}
+    total = sum(counts.values())
+    return {
+        "S": round((counts["0-4"] + counts["5-8"]) / total, 5),
+        "M": round(counts["9-16"] / total, 5),
+        "L": round(sum(counts[k] for k in ("17-24", "25-32", "33-48", "49+")) / total, 5),
+    }
+
+
+def histogram_delta(hist, baseline):
+    """Compare the band histogram with the NIKL bucket shares; only macro S and L flag."""
+    base_buckets = baseline_bucket_shares(baseline)
+    buckets = []
+    for row in hist["buckets"]:
+        b = base_buckets[row["label"]]
+        ratio = round(row["share"] / b, 4) if b and row["share"] else 0.0
+        buckets.append({"label": row["label"], "count": row["count"], "share": row["share"],
+                        "baseline_share": b, "ratio": ratio, "band": npb.ratio_band(ratio)})
+    base_macro = baseline_macro_shares(baseline)
+    macro, flags = [], []
+    for band in MACRO_BANDS:
+        row, b = hist["macro_bands"][band], base_macro[band]
+        ratio = round(row["share"] / b, 4) if b else 0.0
+        cls = npb.ratio_band(ratio)
+        direction = "NONE"
+        if band in ("S", "L") and row["count"]:
+            if cls in ("STRONG_LOW", "LOW"):
+                direction = "FLATTENING"
+            elif cls in ("HIGH", "STRONG_HIGH"):
+                direction = "OVER_CORRECTION"
+        elif band in ("S", "L") and cls in ("STRONG_LOW", "LOW"):
+            direction = "FLATTENING"
+        macro.append({"band": band, "label": row["label"], "count": row["count"], "share": row["share"],
+                      "baseline_share": b, "ratio": ratio, "band_class": cls, "direction": direction})
+        if direction != "NONE":
+            flags.append({"code": "%s_BAND_HISTOGRAM_%s_%s" % (direction, band, cls),
+                          "axis": "band_histogram_%s" % band.lower(), "direction": direction, "band": cls,
+                          "value": row["share"], "baseline": b, "ratio": ratio,
+                          "severity": "STRONG" if cls in ("STRONG_LOW", "STRONG_HIGH") else "WARN"})
+    return {"buckets": buckets, "macro_bands": macro, "flags": flags,
+            "note": ("The seven receipt buckets are display-only. Flags come from the three macro bands "
+                     "(S 0-8, M 9-16, L 17+ eojeol); only S and L carry direction (short-side and long-tail "
+                     "deviations). M is report-only because a mid-band shift has no single direction.")}
+
+
