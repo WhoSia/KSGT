@@ -247,3 +247,84 @@
         "sentences_per_document": 20.52
       }
     },
+    "by_archive": [
+      {
+        "name": "NIKL_NEWSPAPER_2020_CSV.zip",
+        "genre": "newspaper",
+        "format": "csv",
+        "edition": "2020",
+        "documents": 580157,
+        "sentences": 5352245,
+        "bytes": 613941144,
+        "sentences_per_document": 9.23
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2020_v1.1_JSON.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2020",
+        "documents": 580152,
+        "sentences": 9012019,
+        "bytes": 614514721,
+        "sentences_per_document": 15.53
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2021_CSV.zip",
+        "genre": "newspaper",
+        "format": "csv",
+        "edition": "2021",
+        "documents": 729285,
+        "sentences": 7655805,
+        "bytes": 913402888,
+        "sentences_per_document": 10.5
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2021_v1.0_JSON.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2021",
+        "documents": 729280,
+        "sentences": 13529227,
+        "bytes": 897518198,
+        "sentences_per_document": 18.55
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2022_CSV.zip",
+        "genre": "newspaper",
+        "format": "csv",
+        "edition": "2022",
+        "documents": 978349,
+        "sentences": 8734559,
+        "bytes": 955930766,
+        "sentences_per_document": 8.93
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2023_CSV_v1.0.zip",
+        "genre": "newspaper",
+        "format": "csv",
+        "edition": "2023",
+        "documents": 1023439,
+        "sentences": 8992011,
+        "bytes": 1031066858,
+        "sentences_per_document": 8.79
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2023_JSON_v1.0.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2023",
+        "documents": 1023431,
+        "sentences": 14866545,
+        "bytes": 1013591520,
+        "sentences_per_document": 14.53
+      },
+      {
+        "name": "NIKL_NEWSPAPER_2024_v1.0.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2024",
+        "documents": 1199753,
+        "sentences": 17743090,
+        "bytes": 1159587840,
+        "sentences_per_document": 14.79
+      },
