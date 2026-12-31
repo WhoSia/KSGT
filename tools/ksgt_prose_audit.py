@@ -315,3 +315,37 @@ def confound_summary(sensitivity_docs, positive_ids=()):
     }
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Unified stratum-aware marginal + discourse audit gate for Korean prose")
+    parser.add_argument("--text", required=True, help="Korean draft file to audit")
+    parser.add_argument("--stratum", default=DEFAULT_STRATUM,
+                        help="baseline stratum: written (default), global, newspaper, csv, json, 2020..2025, unknown, or group:key")
+    parser.add_argument("--sensitivity", action="store_true",
+                        help="run global + all 11 strata and emit the stratum/format-confound sensitivity document")
+    parser.add_argument("--strata", default=str(npb.DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
+    parser.add_argument("--baseline", default=str(npb.DEFAULT_BASELINE), help="global baseline JSON (default: committed artifact)")
+    parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
+    parser.add_argument("--no-markdown-mask", action="store_true",
+                        help="do not blank Markdown structure lines before measuring")
+    args = parser.parse_args(argv)
+    try:
+        text = Path(args.text).read_text(encoding="utf-8-sig")
+        mask = not args.no_markdown_mask
+        strata_doc = npb.load_strata(args.strata)
+        if args.sensitivity:
+            doc = audit_sensitivity(text, strata_doc, args.baseline, mask_markdown=mask)
+        else:
+            doc = audit_text(text, args.stratum, strata_doc, args.baseline, mask_markdown=mask)
+        out = npb.dump_json(doc)
+    except (OSError, ValueError, KeyError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    if args.out:
+        Path(args.out).write_text(out, encoding="utf-8")
+    else:
+        sys.stdout.write(out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
