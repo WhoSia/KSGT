@@ -68,3 +68,41 @@ class EndingRuleTests(unittest.TestCase):
         self.assertEqual(zero, 0.0)
         self.assertEqual(math.copysign(1.0, zero), 1.0)
 
+class MeasureTextTests(unittest.TestCase):
+    def test_mask_non_prose_blanks_markdown_structure(self):
+        text = "# 제목\n\n- 항목 하나\n\n그는 갔다. 비가 왔다.\n\n| a | b |\n```\n코드\n```\n인용이다.\n"
+        masked = npb.mask_non_prose(text)
+        for token in ("제목", "항목", "코드", "| a |"):
+            self.assertNotIn(token, masked)
+        self.assertIn("그는 갔다.", masked)
+        self.assertEqual(npb.measure_text(text)["n_sentences"], 3)
+        self.assertGreater(npb.measure_text(text, mask_markdown=False)["n_sentences"], 3)
+
+    def test_measure_text_counts_lengths_shares_and_entropy(self):
+        eojeol_counts = (4, 8, 9, 16, 17)
+        sentences = [" ".join(["어절"] * (k - 1) + ["갔다."]) for k in eojeol_counts]
+        metrics = npb.measure_text(" ".join(sentences))
+        eo = [len(s.split()) for s in sentences]
+        chars = [len(s) for s in sentences]
+        mean_eo, sd_eo = sum(eo) / 5, math.sqrt(sum((x - sum(eo) / 5) ** 2 for x in eo) / 5)
+        mean_ch, sd_ch = sum(chars) / 5, math.sqrt(sum((x - sum(chars) / 5) ** 2 for x in chars) / 5)
+        self.assertEqual(metrics["n_sentences"], 5)
+        self.assertEqual(metrics["n_eojeol"], sum(eo))
+        self.assertEqual(metrics["n_chars"], sum(chars))
+        self.assertEqual((metrics["le8_count"], metrics["le8_share"], metrics["le16_share"]), (2, 0.4, 0.8))
+        self.assertEqual(metrics["sentence_length_eojeol"]["cv"], round(sd_eo / mean_eo, 4))
+        self.assertEqual(metrics["sentence_length_chars"]["cv"], round(sd_ch / mean_ch, 4))
+        self.assertEqual(metrics["da_share"], 1.0)
+        self.assertEqual(metrics["ending_entropy_bits"], 0.0)
+
+    def test_measure_text_mixed_endings(self):
+        metrics = npb.measure_text("그가 갔다. 그녀가 갔다. 비가 왔다. 정말 그래요?")
+        self.assertEqual(metrics["ending_counts"], {"DA": 3, "YO": 1})
+        self.assertEqual(metrics["da_share"], 0.75)
+        self.assertEqual(metrics["ending_entropy_bits"], 0.81128)
+
+    def test_measure_text_empty_text(self):
+        metrics = npb.measure_text("   \n\n  ")
+        self.assertEqual(metrics["n_sentences"], 0)
+        self.assertEqual(metrics["le8_share"], 0.0)
+
