@@ -39,6 +39,22 @@ DEFAULT_BASELINE = Path(__file__).resolve().parents[1] / "data" / "baselines" / 
 STRATA_SCHEMA = "ksgt.nikl.human-prose-baseline-strata.v1"
 DEFAULT_STRATA = Path(__file__).resolve().parents[1] / "data" / "baselines" / "nikl_gz_prose_strata_20261231.json"
 STRATUM_GROUPS = ("by_genre", "by_format", "by_edition_year")
+INPUT_DOMAINS = ("written", "newspaper", "spoken", "dialogue")
+SPOKEN_BASELINE_MISSING = "OUT_OF_DOMAIN_SPOKEN_BASELINE_MISSING"
+
+
+def require_prose_domain(input_domain=None, stratum=None):
+    """Reject declared spoken/dialogue inputs before any written-baseline comparison.
+
+    None is legacy/undeclared, not an inference that the input is written.
+    """
+    domain = input_domain.strip().casefold() if isinstance(input_domain, str) else input_domain
+    key = (stratum or "").strip().casefold().rsplit(":", 1)[-1]
+    if domain in ("spoken", "dialogue") or key in ("spoken", "dialogue"):
+        raise ValueError(SPOKEN_BASELINE_MISSING + ": NO_STRATUM_MATCH; no admitted spoken/dialogue baseline")
+    if domain is not None and domain not in INPUT_DOMAINS:
+        raise ValueError("INVALID_INPUT_DOMAIN: expected one of " + ", ".join(INPUT_DOMAINS))
+
 
 ENDING_CLASSES = ("DA", "OTHER", "NIDA", "YO", "EO_A", "KKA", "RA", "JI", "JA", "GO", "NE_GUN", "NYA", "EUM_M")
 AXIS_ORDER = ("cv_chars", "cv_eojeol", "le8_share", "le16_share", "ending_entropy_bits", "da_share")
@@ -422,8 +438,9 @@ def _cv_status(cv):
         return "WARN"
     return "PASS"
 
-def prose_rhythm_delta(draft, baseline):
+def prose_rhythm_delta(draft, baseline, *, input_domain=None):
     """Compare draft rhythm metrics with the NIKL baseline; per-axis bands in both directions."""
+    require_prose_domain(input_domain)
     n = draft["n_sentences"]
     scored = n >= MIN_SENTENCES
     base, draft_axes, axes, flags = _baseline_axes(baseline), _draft_axes(draft), {}, []
@@ -510,6 +527,7 @@ def list_strata(strata_doc):
 
 def resolve_stratum(strata_doc, name):
     """Find one stratum by bare key (newspaper, written, csv, json, 2025, unknown) or group:key."""
+    require_prose_domain(stratum=name)
     wanted = (name or "").strip()
     groups, key = STRATUM_GROUPS, wanted
     if ":" in wanted:
@@ -714,6 +732,8 @@ def main(argv=None):
     parser.add_argument("--baseline", default=str(DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
     parser.add_argument("--stratum", help="use one NIKL stratum as the baseline: newspaper, written, csv, json, "
                                           "2020..2025, unknown, or group:key (e.g. by_genre:written)")
+    parser.add_argument("--input-domain", choices=INPUT_DOMAINS,
+                        help="declare input register; spoken/dialogue comparisons are blocked")
     parser.add_argument("--strata", default=str(DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
     parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
     parser.add_argument("--no-markdown-mask", action="store_true",
@@ -725,6 +745,7 @@ def main(argv=None):
         elif args.build_strata:
             _doc, text = build_strata_from_file(args.build_strata)
         else:
+            require_prose_domain(args.input_domain, args.stratum)
             text_in = Path(args.text).read_text(encoding="utf-8-sig")
             if args.stratum:
                 baseline = stratum_baseline(load_strata(args.strata), args.stratum)
