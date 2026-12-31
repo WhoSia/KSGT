@@ -709,7 +709,12 @@ def main(argv=None):
     group.add_argument("--text", help="Korean draft file to measure against the baseline")
     group.add_argument("--build-baseline", metavar="RECEIPTS_DIR",
                        help="rebuild the baseline JSON from the census and scan receipts in this directory")
+    group.add_argument("--build-strata", metavar="V3_SCAN_JSON",
+                       help="verify a v3 14-ZIP scan receipt and write the compact strata artifact")
     parser.add_argument("--baseline", default=str(DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
+    parser.add_argument("--stratum", help="use one NIKL stratum as the baseline: newspaper, written, csv, json, "
+                                          "2020..2025, unknown, or group:key (e.g. by_genre:written)")
+    parser.add_argument("--strata", default=str(DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
     parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
     parser.add_argument("--no-markdown-mask", action="store_true",
                         help="do not blank Markdown structure lines before measuring")
@@ -717,11 +722,16 @@ def main(argv=None):
     try:
         if args.build_baseline:
             _doc, text = build_baseline_from_dir(args.build_baseline)
+        elif args.build_strata:
+            _doc, text = build_strata_from_file(args.build_strata)
         else:
             text_in = Path(args.text).read_text(encoding="utf-8-sig")
-            baseline = load_json(args.baseline)
-            if baseline.get("schema") != BASELINE_SCHEMA:
-                raise ValueError("baseline schema must be " + BASELINE_SCHEMA)
+            if args.stratum:
+                baseline = stratum_baseline(load_strata(args.strata), args.stratum)
+            else:
+                baseline = load_json(args.baseline)
+                if baseline.get("schema") != BASELINE_SCHEMA:
+                    raise ValueError("baseline schema must be " + BASELINE_SCHEMA)
             text = dump_json(prose_rhythm_delta(measure_text(text_in, mask_markdown=not args.no_markdown_mask), baseline))
     except (OSError, ValueError, KeyError) as exc:
         print("error: %s" % exc, file=sys.stderr)
