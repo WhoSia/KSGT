@@ -208,3 +208,53 @@ def band_transition(records):
                      "no NIKL transition matrix exists. |z| >= 2 flags (>= 3 is STRONG).")}
 
 
+def ending_runs(records):
+    """Longest -다 run plus the minimum ending entropy over sliding 10-sentence windows."""
+    n = len(records)
+    longest = cur = 0
+    for record in records:
+        if record["ending"] == "DA":
+            cur += 1
+            longest = max(longest, cur)
+        else:
+            cur = 0
+    base = {"longest_da_run": longest, "longest_da_run_share": round(longest / n, 5) if n else 0.0}
+    window = ENDING_WALL_WINDOW
+    if n < window:
+        return {**base, "window": window, "n_windows": 0, "windowed_entropy_min_bits": None,
+                "windowed_entropy_mean_bits": None, "flag": None,
+                "note": "ending-wall windows need at least %d sentences; only the DA run is reported" % window}
+    entropies = []
+    for start in range(0, n - window + 1):
+        counts = {}
+        for record in records[start:start + window]:
+            counts[record["ending"]] = counts.get(record["ending"], 0) + 1
+        entropies.append(npb.ending_entropy_bits({k: v / window for k, v in counts.items()}))
+    low = round(min(entropies), 5)
+    flag = None
+    if low < ENDING_WALL_WINDOW_BITS:
+        strong = low <= ENDING_WALL_STRONG_BITS
+        flag = {"code": "FLATTENING_ENDING_WALL_WINDOW_%s" % ("STRONG_LOW" if strong else "LOW"),
+                "axis": "ending_wall_window", "direction": "FLATTENING",
+                "band": "STRONG_LOW" if strong else "LOW", "value": low,
+                "threshold": ENDING_WALL_WINDOW_BITS, "severity": "STRONG" if strong else "WARN"}
+    return {**base, "window": window, "n_windows": len(entropies),
+            "windowed_entropy_min_bits": low,
+            "windowed_entropy_mean_bits": round(sum(entropies) / len(entropies), 5),
+            "threshold_bits": ENDING_WALL_WINDOW_BITS, "flag": flag,
+            "note": ("A sliding %d-sentence window whose ending entropy falls below %.2f bits "
+                     "(~0.48x the occurrence baseline 1.03925 bits) is a review candidate; <= %.2f bits "
+                     "is STRONG. There is no NIKL windowed baseline."
+                     % (window, ENDING_WALL_WINDOW_BITS, ENDING_WALL_STRONG_BITS))}
+
+
+def _entropy_of(endings):
+    n = len(endings)
+    if not n:
+        return None
+    counts = {}
+    for ending in endings:
+        counts[ending] = counts.get(ending, 0) + 1
+    return npb.ending_entropy_bits({k: v / n for k, v in counts.items()})
+
+
