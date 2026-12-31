@@ -152,3 +152,9 @@ test('EXPLORATORY inline-code mask keeps file names from splitting sentences',()
  assert.equal(m.maskInlineCode(t),'결과는 코드 파일에 남겼다.');
  assert.equal(require('./r931_connective_long_range_gap_v01.cjs').splitSentences(m.maskInlineCode(t)).length,1);
 });
+
+test('an empty sample gets NO_ELIGIBLE_DOCS on both measures',()=>{
+ const e=m.evaluate([]);
+ assert.equal(e.connective.verdict,'NO_ELIGIBLE_DOCS');
+ assert.equal(e.fragment.verdict,'NO_ELIGIBLE_DOCS');
+});
