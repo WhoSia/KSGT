@@ -303,3 +303,7 @@ class CliTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(proc.stdout, "")
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["classification"], "PASS_BOTH")
+
+
+if __name__ == "__main__":
+    unittest.main()
