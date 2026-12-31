@@ -106,3 +106,98 @@
     "hapaxSentenceShare": 0.9583
    }
   },
+  {
+   "id": "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt",
+   "textSha256": "049d09bbcca4563294bd1c5d62084ee417ca22c4ed1dc9fff0e8ff4e3bb31a13",
+   "paragraphCount": 6,
+   "proseParagraphs": 5,
+   "sentenceCount": 14,
+   "totalTokens": 128,
+   "connective": {
+    "distinctConnectives": 1,
+    "warningCount": 1,
+    "warnings": [
+     {
+      "rule": "flat_paragraph_opening_repeat",
+      "key": "그런데"
+     }
+    ],
+    "warnedR931": true,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": 4,
+    "transitionDiversity": 0.5,
+    "warningsPer100Sentences": 7.143
+   },
+   "fragment": {
+    "count": 3,
+    "share": 0.2143,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 3,
+    "densityPer1000": 23.44,
+    "jaccardWithLengthTop20": 0.125,
+    "hapaxSentenceShare": 0.9286
+   }
+  },
+  {
+   "id": "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_02.txt",
+   "textSha256": "182ecf05dea900e7286ae32158c0aadf242c1d56df34fa6021d72e8f7d1e2392",
+   "paragraphCount": 6,
+   "proseParagraphs": 6,
+   "sentenceCount": 15,
+   "totalTokens": 115,
+   "connective": {
+    "distinctConnectives": 4,
+    "warningCount": 2,
+    "warnings": [
+     {
+      "rule": "flat_connective_long_gap",
+      "key": "또한"
+     },
+     {
+      "rule": "flat_paragraph_opening_repeat",
+      "key": "또한"
+     }
+    ],
+    "warnedR931": true,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": 2,
+    "transitionDiversity": 0.8,
+    "warningsPer100Sentences": 13.333
+   },
+   "fragment": {
+    "count": 1,
+    "share": 0.0667,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 1,
+    "densityPer1000": 8.7,
+    "jaccardWithLengthTop20": 0,
+    "hapaxSentenceShare": 1
+   }
+  }
+ ],
+ "options": {
+  "langRule": "r931",
+  "maskInlineCode": false,
+  "exploratory": false
+ },
+ "candidateFiles": 4,
+ "skipped": {
+  "NOT_KO": 0,
+  "TOO_FEW_PARAGRAPHS": 0,
+  "EMPTY": 0
+ },
+ "auditSampleKeys": [
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00018",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00010",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00003",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00013",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00013",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00000",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00021",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_02.txt#00014",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00022",
+  "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00019"
+ ]
+}
