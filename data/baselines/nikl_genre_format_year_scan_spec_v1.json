@@ -1,0 +1,45 @@
+{
+  "schema": "ksgt.nikl.genre-format-year-scan-spec.v1",
+  "status": "SPEC_ONLY_NOT_MEASURED",
+  "purpose": "Identify joint occurrence-level descriptions; not causal format, genre or time effects.",
+  "input": {
+    "expected_archives": 14,
+    "source_of_labels": "Same filename rules as nikl_gz_prose_strata_20261231.json; retain unknown year, reject unmapped genre or format.",
+    "rights": "Local authorized read-only scan; no source text, speaker identifiers or document hashes exported.",
+    "provider_calls": 0,
+    "segmentation_modes": ["receipt_parity", "common_orthographic"],
+    "segmentation_note": "Receipt parity keeps CSV sentence rows and JSON form sentence split. Common mode uses identical normalization/sentence splitting on reconstructed documents; if reconstruction is impossible, mark unavailable rather than guessing."
+  },
+  "output": {
+    "required_top_level": ["schema", "complete", "scanner_version", "source_manifest", "cells", "verification"],
+    "source_manifest": "One row per archive: archive_id/sha256, genre, format, edition_year, segmentation_mode coverage, status and error counts; no paths or raw text required.",
+    "cell_key": ["genre", "format", "edition_year", "segmentation_mode"],
+    "dimensions": {
+      "genre": ["written", "newspaper"],
+      "format": ["csv", "json"],
+      "edition_year": ["2020", "2021", "2022", "2023", "2024", "2025", "unknown"],
+      "segmentation_mode": ["receipt_parity", "common_orthographic"]
+    },
+    "cell_inventory": "Exactly 28 keys per mode; include explicit structural-zero and unavailable cells.",
+    "cell_required": ["genre", "format", "edition_year", "segmentation_mode", "status", "archive_ids", "accumulators"],
+    "status_enum": ["MEASURED", "STRUCTURAL_ZERO", "UNAVAILABLE", "INCOMPLETE"],
+    "accumulators": {
+      "type": "Exact nonnegative integers; sum-of-squares serialized as decimal strings.",
+      "fields": ["archives", "documents", "sentences", "chars", "eojeol", "sum_sentence_chars_squared", "sum_sentence_eojeol_squared", "ending_counts", "eojeol_bucket_counts", "char_bucket_counts", "le8_count", "le16_count"],
+      "ending_counts_keys": ["DA", "OTHER", "NIDA", "YO", "EO_A", "KKA", "RA", "JI", "JA", "GO", "NE_GUN", "NYA", "EUM_M"],
+      "eojeol_bucket_keys": ["0-4", "5-8", "9-16", "17-24", "25-32", "33-48", "49+"],
+      "char_bucket_keys": "Reuse receipt-parity scanner bucket definitions, recorded in metadata.",
+      "null_policy": "For UNAVAILABLE/INCOMPLETE, final accumulators null; STRUCTURAL_ZERO has all counts zero; undefined derived axes null."
+    },
+    "derived_axes": "Compute ratios from totals, entropy from summed ending counts, CV from first and second moments (population definition); do not average cell CV or entropy.",
+    "pairing": "Occurrence counts include paired CSV/JSON versions. For any matched-document contrast separately report matching method, pair count, unmatched counts and paired aggregates by genre/year; never claim pairing from filename alone."
+  },
+  "verification": [
+    "No duplicate cells; every source archive assigned once per mode and fully accounted for.",
+    "Receipt parity marginal totals and bucket counts reconcile against the three committed one-way partitions; differences reported, not forced.",
+    "Each complete cell: endings and each bucket histogram sum to sentences; le8/le16 counts match buckets; counts/squares consistent.",
+    "No cross-document run stitching; no raw text or identifier export; all failure/coverage states explicit.",
+    "Same-mode and same-genre/year format contrasts only for cells with measured common support; empty cells never extrapolated."
+  ],
+  "interpretation": "UNIDENTIFIABLE_FROM_AGGREGATES until joint scan; even joint descriptive contrasts do not identify causes. Unknown edition is not a calendar year. No spoken baseline admitted."
+}
