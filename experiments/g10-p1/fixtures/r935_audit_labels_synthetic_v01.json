@@ -1,0 +1,12 @@
+{
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00018": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00010": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00003": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00013": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00013": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt#00000": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt#00021": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_02.txt#00014": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00022": "FRAGMENT",
+ "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt#00019": "FRAGMENT"
+}
