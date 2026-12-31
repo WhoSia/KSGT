@@ -328,3 +328,70 @@
         "bytes": 1159587840,
         "sentences_per_document": 14.79
       },
+      {
+        "name": "NIKL_NEWSPAPER_2025_v1.1.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2025",
+        "documents": 974034,
+        "sentences": 13819560,
+        "bytes": 933295416,
+        "sentences_per_document": 14.19
+      },
+      {
+        "name": "NIKL_NEWSPAPER_CSV.zip",
+        "genre": "newspaper",
+        "format": "csv",
+        "edition": "legacy",
+        "documents": 3536526,
+        "sentences": 37301180,
+        "bytes": 4438365769,
+        "sentences_per_document": 10.55
+      },
+      {
+        "name": "NIKL_NEWSPAPER_v2.0_JSON.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "legacy",
+        "documents": 3536491,
+        "sentences": 74154138,
+        "bytes": 4458664875,
+        "sentences_per_document": 20.97
+      },
+      {
+        "name": "NIKL_WRITTEN_CSV.zip",
+        "genre": "written",
+        "format": "csv",
+        "edition": "legacy",
+        "documents": 10056,
+        "sentences": 11702468,
+        "bytes": 1142113256,
+        "sentences_per_document": 1163.73
+      },
+      {
+        "name": "NIKL_WRITTEN_v1.2_JSON.zip",
+        "genre": "written",
+        "format": "json",
+        "edition": "legacy",
+        "documents": 10045,
+        "sentences": 28591954,
+        "bytes": 1157162569,
+        "sentences_per_document": 2846.39
+      },
+      {
+        "name": "NIKLNEWSPAPER_2022_v1.0_JSON.zip",
+        "genre": "newspaper",
+        "format": "json",
+        "edition": "2022",
+        "documents": 978342,
+        "sentences": 13628321,
+        "bytes": 939538071,
+        "sentences_per_document": 13.93
+      }
+    ],
+    "paired_editions": 6,
+    "single_format_editions": 2,
+    "pair_max_unique_documents": 9031599,
+    "rhythm_metrics_by_stratum": "NOT_AVAILABLE_IN_SOURCE_RECEIPT",
+    "note": "The scan receipt holds per-archive document and sentence counts only; its sentence-length and ending distributions are global. Genre-specific CV or ending signatures cannot be derived from it and would need a per-archive re-scan."
+  },
