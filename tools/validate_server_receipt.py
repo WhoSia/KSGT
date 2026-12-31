@@ -642,6 +642,7 @@ VALIDATORS = {
     "inbox_zip_audit": _validate_inbox_zip_audit,
     "nikl_stats_scan": _validate_nikl_stats_scan,
     "nikl_sqlite_census": _validate_nikl_sqlite_census,
+    "nikl_gz_prose_scan": _validate_nikl_gz_prose_scan,
 }
 
 
