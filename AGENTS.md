@@ -33,7 +33,7 @@ KSGT is not a Korean grammar-correction tool. It is the research programme that 
 
 ## Knowledge inbox
 
-Shared research inbox procedure moved verbatim to [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md) — read it before substantive research.
+Shared research inbox procedure moved verbatim to [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md) — read it before substantive research. The harness guide — essence and non-goals, the flattening/over-correction boundary, confound guards, checklists, falsification matrix and the machine-readable spec — starts at [docs/harness/README.md](docs/harness/README.md) and is checked by `python3 tools/ksgt_harness_guard.py --root .`.
 
 ## Anti-Drift & Lean Context (H33)
 - Pin at start (immutable across compactions): write 3–5 lines once — `GOAL` (exact user outcome), `KEEP/BAN` (hard constraints & exact IDs/terms), `VERIFY` (done criteria) — never paraphrase from summary memory; re-read the pinned block after any compaction/long gap.
