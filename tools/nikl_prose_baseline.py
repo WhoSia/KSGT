@@ -543,6 +543,41 @@ def stratum_baseline(strata_doc, name):
     }
 
 
+def _stratum_axes(block):
+    """Normalize a stratum rhythm block to the six axis numbers (strata store flat cv, totals nest it)."""
+    fa = block["flattening_axes"]
+    cv_c, cv_e = fa["sentence_length_cv_chars"], fa["sentence_length_cv_eojeol"]
+    cv_c = cv_c["cv"] if isinstance(cv_c, dict) else cv_c
+    cv_e = cv_e["cv"] if isinstance(cv_e, dict) else cv_e
+    if abs(cv_c - block["sentence_length_chars"]["cv"]) > 1e-9 or abs(cv_e - block["sentence_length_eojeol"]["cv"]) > 1e-9:
+        raise ValueError("flattening_axes cv must equal sentence_length cv")
+    return {"cv_chars": block["sentence_length_chars"]["cv"], "cv_eojeol": block["sentence_length_eojeol"]["cv"],
+            "le8_share": fa["short_sentence_share_le8_eojeol"], "le16_share": fa["short_sentence_share_le16_eojeol"],
+            "ending_entropy_bits": block["sentence_endings"]["entropy_bits"], "da_share": block["sentence_endings"]["da_share"]}
+
+
+def _check_stratum_block(label, block):
+    """Guard one stratum block: counts sum to sentences and entropy/da/le8/le16 recompute from the counts."""
+    n, se = block["sentences"], block["sentence_endings"]
+    if sum(se["counts"].values()) != n:
+        raise ValueError("%s: sentence_endings.counts must sum to sentences" % label)
+    share = {k: se["counts"].get(k, 0) / n for k in ENDING_CLASSES}
+    delta = abs(ending_entropy_bits(share) - se.get("entropy_bits", 0.0))
+    if delta > 1e-4 or abs(round(share["DA"], 5) - se.get("da_share", 0.0)) > 1e-5:
+        raise ValueError("%s: ending entropy or da_share does not match counts" % label)
+    cl, el, fa = block["sentence_length_chars"], block["sentence_length_eojeol"], block["flattening_axes"]
+    if cl.get("n") != n or el.get("n") != n:
+        raise ValueError("%s: sentence length n must equal sentences" % label)
+    if sum(b["count"] for b in cl["buckets"]) != n or sum(b["count"] for b in el["buckets"]) != n:
+        raise ValueError("%s: bucket counts must sum to sentences" % label)
+    bm = {b["label"]: b["count"] for b in el["buckets"]}
+    le8, le16 = (bm["0-4"] + bm["5-8"]) / n, (bm["0-4"] + bm["5-8"] + bm["9-16"]) / n
+    if abs(le8 - fa["short_sentence_share_le8_eojeol"]) > 1e-4 or abs(le16 - fa["short_sentence_share_le16_eojeol"]) > 1e-4:
+        raise ValueError("%s: le8/le16 shares must match bucket counts" % label)
+    _stratum_axes(block)
+    return delta
+
+
 def dump_json(doc):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
