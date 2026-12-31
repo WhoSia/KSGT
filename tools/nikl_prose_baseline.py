@@ -375,3 +375,46 @@ def build_baseline(census, scan, census_meta=None, scan_meta=None):
             "Bands in prose_rhythm_delta are review candidates, not verdicts; no reader-preference evidence exists for them.",
         ],
     }
+
+
+def _baseline_axes(baseline):
+    r = baseline["rhythm"]
+    return {"cv_chars": r["sentence_length_chars"]["cv"], "cv_eojeol": r["sentence_length_eojeol"]["cv"],
+            "le8_share": r["short_sentence_share_le8_eojeol"], "le16_share": r["short_sentence_share_le16_eojeol"],
+            "ending_entropy_bits": r["ending_entropy_bits"], "da_share": r["da_share"]}
+
+
+def _draft_axes(draft):
+    return {"cv_chars": draft["sentence_length_chars"]["cv"], "cv_eojeol": draft["sentence_length_eojeol"]["cv"],
+            "le8_share": draft["le8_share"], "le16_share": draft["le16_share"],
+            "ending_entropy_bits": draft["ending_entropy_bits"], "da_share": draft["da_share"]}
+
+
+def ratio_band(ratio):
+    if ratio < 0.50:
+        return "STRONG_LOW"
+    if ratio < 0.80:
+        return "LOW"
+    if ratio <= 1.25:
+        return "IN_RANGE"
+    if ratio <= 1.60:
+        return "HIGH"
+    return "STRONG_HIGH"
+
+
+def da_ratio_band(ratio):
+    if ratio >= 1.10:
+        return "STRONG_HIGH"
+    if ratio > 1.00:
+        return "HIGH"
+    if ratio >= 0.70:
+        return "IN_RANGE"
+    return "LOW"
+
+
+def _cv_status(cv):
+    if cv < R928_CV_FAIL_BELOW:
+        return "FAIL"
+    if cv < R928_CV_WARN_BELOW:
+        return "WARN"
+    return "PASS"
