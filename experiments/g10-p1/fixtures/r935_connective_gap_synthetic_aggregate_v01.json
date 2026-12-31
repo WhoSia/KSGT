@@ -1,0 +1,51 @@
+{
+ "schema": "ksgt.r935.connective-gap-longform-eval.v1",
+ "newModelCalls": 0,
+ "rawTextIncluded": false,
+ "thresholds": {
+  "minProseParagraphs": 5,
+  "minHangulPerParagraph": 40,
+  "silentWarnedShare": 0,
+  "saturatedWarnedShare": 0.9,
+  "lengthProxyAbsR": 0.9,
+  "fragmentSaturatedMedianShare": 0.5,
+  "fragmentDuplicateMedianJaccard": 0.9,
+  "auditSampleSize": 30,
+  "auditSeed": 935,
+  "auditMinPrecision": 0.6
+ },
+ "docCount": 4,
+ "totalSentences": 75,
+ "connective": {
+  "warnedDocCount": 2,
+  "warnedShare": 0.5,
+  "shortRuleWarnedDocCount": 0,
+  "addedByR931Count": 2,
+  "pearsonWarningsVsSentences": -0.8544,
+  "meanWarningsPer100Sentences": 5.119,
+  "F1_silent": false,
+  "F2_saturated": false,
+  "F3_lengthProxy": false,
+  "F4_shortRuleDuplicate": false,
+  "verdict": "NOT_REJECTED"
+ },
+ "fragment": {
+  "totalFragments": 10,
+  "docsWithFragment": 4,
+  "medianShare": 0.1307,
+  "medianJaccardWithLengthTop20": 0,
+  "inQuoteTotal": 0,
+  "inversionTotal": 0,
+  "G1_silent": false,
+  "G2_saturated": false,
+  "G3_duplicate": false,
+  "V1_audit": {
+   "labeled": 10,
+   "fragment": 10,
+   "artifact": 0,
+   "precision": 1,
+   "invalid": false,
+   "rater": "AUTHOR_SINGLE_UNBLINDED"
+  },
+  "verdict": "NOT_REJECTED"
+ },
