@@ -1,0 +1,27 @@
+{
+  "schema": "ksgt.harness.anti-patterns.v1",
+  "ids": "AP",
+  "module": "docs/harness/05_ANTI_PATTERNS.md",
+  "items": [
+    {"id": "AP-01", "title": "Single composite score", "symptom": "weighted sum hides the failed axis", "instead": "report axes separately", "refs": ["DP-01"]},
+    {"id": "AP-02", "title": "Global baseline for written prose", "symptom": "over-corrects written register", "instead": "stratum written", "refs": []},
+    {"id": "AP-03", "title": "Optimising a band", "symptom": "fragment lines to lift CV", "instead": "fix by hand, re-run to confirm", "refs": []},
+    {"id": "AP-04", "title": "Synthetic PASS as quality evidence", "symptom": "gate PASS read as prose quality", "instead": "state the ceiling", "refs": []},
+    {"id": "AP-05", "title": "Fresh comparator or planted number", "symptom": "fabricated standard", "instead": "existing corpora first", "refs": []},
+    {"id": "AP-06", "title": "Tuning a threshold after results", "symptom": "unfalsifiable falsifier", "instead": "freeze before the run", "refs": []},
+    {"id": "AP-07", "title": "Occurrence count as de-duplicated", "symptom": "volume inflated about 1.76x", "instead": "give both levels", "refs": []},
+    {"id": "AP-08", "title": "Format stratum as gate baseline", "symptom": "no FP recovery, verdict flips", "instead": "diagnosis only", "refs": []},
+    {"id": "AP-09", "title": "Silent fallback to global", "symptom": "hidden missing baseline", "instead": "NO_STRATUM_MATCH exit 2", "refs": []},
+    {"id": "AP-10", "title": "Token match as defect claim", "symptom": "string blacklist logic", "instead": "context and meaning evidence first", "refs": []},
+    {"id": "AP-11", "title": "Editing another ticket's file", "symptom": "breaks pending review", "instead": "read only, note the owner", "refs": []},
+    {"id": "AP-12", "title": "Dated status stacked in README", "symptom": "current state becomes a log", "instead": "replace the status text", "refs": []},
+    {"id": "AP-13", "title": "Deleting without verified copy", "symptom": "permanent evidence loss", "instead": "verify, delete, leave pointer", "refs": []},
+    {"id": "AP-14", "title": "Stricter instruction as progress", "symptom": "raised cost, dropped facts", "instead": "DP-14 test", "refs": []},
+    {"id": "AP-15", "title": "One editor's taste as natural Korean", "symptom": "preference becomes law", "instead": "DP-12", "refs": []},
+    {"id": "AP-16", "title": "Reading prose not handed over", "symptom": "privacy and rights breach", "instead": "never read or quote", "refs": []},
+    {"id": "AP-17", "title": "Lump commit or line-split commits", "symptom": "hidden review unit", "instead": "one file, 100 lines or fewer", "refs": []},
+    {"id": "AP-18", "title": "New document instead of extending", "symptom": "document sprawl", "instead": "extend the existing module", "refs": []},
+    {"id": "AP-19", "title": "Filling a missing number by plausibility", "symptom": "invented fact", "instead": "leave UNVERIFIED", "refs": []},
+    {"id": "AP-20", "title": "Self-donation as independent evidence", "symptom": "circular evidence", "instead": "positive-control donor only", "refs": []}
+  ]
+}
