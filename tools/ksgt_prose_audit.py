@@ -157,3 +157,88 @@ def audit_text(text, stratum=DEFAULT_STRATUM, strata_doc=None, global_path=None,
     return doc
 
 
+def _sensitivity_row(label, doc):
+    return {"stratum": label, "group": doc["baseline"]["group"], "key": doc["baseline"]["key"],
+            "matched": doc["baseline"]["matched"], "marginal_status": doc["marginal_status"],
+            "discourse_status": doc["discourse_status"], "combined_status": doc["combined_status"],
+            "classification": doc["classification"], "marginal_flags": doc["marginal_flag_codes"],
+            "discourse_flags": doc["discourse_flag_codes"]}
+
+
+def _split_block(rows_by_label, label_a, label_b):
+    a, b = rows_by_label[label_a], rows_by_label[label_b]
+    ma, mb = set(a["marginal_flags"]), set(b["marginal_flags"])
+    da, db = set(a["discourse_flags"]), set(b["discourse_flags"])
+    return {
+        "a": {"stratum": label_a, "classification": a["classification"], "marginal_status": a["marginal_status"],
+              "discourse_status": a["discourse_status"], "combined_status": a["combined_status"]},
+        "b": {"stratum": label_b, "classification": b["classification"], "marginal_status": b["marginal_status"],
+              "discourse_status": b["discourse_status"], "combined_status": b["combined_status"]},
+        "classification_differs": a["classification"] != b["classification"],
+        "marginal_status_differs": a["marginal_status"] != b["marginal_status"],
+        "discourse_status_differs": a["discourse_status"] != b["discourse_status"],
+        "marginal_flags_only_a": sorted(ma - mb),
+        "marginal_flags_only_b": sorted(mb - ma),
+        "discourse_flags_only_a": sorted(da - db),
+        "discourse_flags_only_b": sorted(db - da),
+    }
+
+
+def _baseline_axis_ratio(strata_doc, group, key_a, key_b):
+    """Per-axis baseline ratio key_b / key_a inside one stratum group (e.g. json / csv)."""
+    rows = strata_doc["strata"][group]
+    a, b = rows[key_a]["axes"], rows[key_b]["axes"]
+    return {axis: round(b[axis] / a[axis], 4) if a[axis] else None for axis in npb.AXIS_ORDER}
+
+
+def audit_sensitivity(text, strata_doc=None, global_path=None, mask_markdown=True):
+    """Run the unified gate under the global baseline and all 11 strata; add confound blocks."""
+    strata_doc = strata_doc if strata_doc is not None else npb.load_strata()
+    measure = npb.measure_text(text, mask_markdown=mask_markdown)
+    records = pdd.sentence_records(text, mask_markdown=mask_markdown)
+    labels = [GLOBAL_LABEL] + npb.list_strata(strata_doc)
+    rows, bases = [], {}
+    for label in labels:
+        base, info = resolve_baseline(label, strata_doc, global_path)
+        rows.append(_sensitivity_row(label, _audit_measured(measure, records, base, info)))
+        bases[label] = base
+    by_label = {row["stratum"]: row for row in rows}
+    groups = {}
+    for group in GROUPS:
+        keys = list(strata_doc["strata"].get(group, {}))
+        grows = [by_label["%s:%s" % (group, key)] for key in keys]
+        groups[group] = {
+            "strata": ["%s:%s" % (group, key) for key in keys],
+            "classifications": {key: by_label["%s:%s" % (group, key)]["classification"] for key in keys},
+            "distinct_classifications": sorted({row["classification"] for row in grows}),
+            "all_agree": len({row["classification"] for row in grows}) == 1,
+        }
+    format_block = _split_block(by_label, "by_format:csv", "by_format:json")
+    format_block["baseline_axis_ratio_json_over_csv"] = _baseline_axis_ratio(strata_doc, "by_format", "csv", "json")
+    format_block["note"] = (
+        "CSV and JSON strata differ by segmentation unit, not register (strata caveat 2): the baseline "
+        "json/csv axis ratios below move every threshold. Use the split blocks to see whether a verdict "
+        "would flip if the other format had been used.")
+    genre_block = _split_block(by_label, "by_genre:written", "by_genre:newspaper")
+    genre_block["baseline_axis_ratio_newspaper_over_written"] = _baseline_axis_ratio(
+        strata_doc, "by_genre", "written", "newspaper")
+    genre_block["note"] = (
+        "written vs newspaper is the largest genuine register gap in the scan (written CV 1.31 vs "
+        "newspaper 0.74; endings 1.89 vs 0.84 bits); a draft valid for one genre is flagged by the other.")
+    return {
+        "schema": SENSITIVITY_SCHEMA,
+        "n_sentences": measure["n_sentences"],
+        "n_eojeol": measure["n_eojeol"],
+        "n_chars": measure["n_chars"],
+        "rows": rows,
+        "groups": groups,
+        "format_confound": format_block,
+        "genre_split": genre_block,
+        "notes": [
+            "Sensitivity runs the same draft through the global baseline and all 11 strata (2 genre, 2 format, 7 edition-year).",
+            "A verdict that changes across strata is stratum-dependent; it is not evidence of a textual defect by itself.",
+            "Strata pool CSV+JSON occurrences; format/year strata are confounded with sentence segmentation (see strata caveats).",
+        ],
+    }
+
+
