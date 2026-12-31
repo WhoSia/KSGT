@@ -95,3 +95,47 @@ class RecordAndBucketTests(unittest.TestCase):
         self.assertEqual(macro["S"], round(shares["0-4"] + shares["5-8"], 5))
 
 
+class HistogramDeltaTests(unittest.TestCase):
+    def test_band_histogram_counts_sum_to_sentence_total(self):
+        records = pdd.sentence_records(_text("natural_mixed"))
+        hist = pdd.band_histogram(records)
+        self.assertEqual(sum(b["count"] for b in hist["buckets"]), 20)
+        self.assertEqual(sum(m["count"] for m in hist["macro_bands"].values()), 20)
+        self.assertEqual([hist["macro_bands"][b]["share"] for b in ("S", "M", "L")], [0.25, 0.35, 0.4])
+
+    def test_natural_fixture_macro_bands_are_in_range_with_no_direction(self):
+        hist = pdd.histogram_delta(pdd.band_histogram(pdd.sentence_records(_text("natural_mixed"))), _baseline())
+        for row in hist["macro_bands"]:
+            self.assertEqual(row["band_class"], "IN_RANGE", row["band"])
+            self.assertEqual(row["direction"], "NONE", row["band"])
+        self.assertEqual(hist["flags"], [])
+
+    def test_flat_fixture_flags_short_band_strong_low(self):
+        hist = pdd.histogram_delta(pdd.band_histogram(pdd.sentence_records(_text("flat_ai_like"))), _baseline())
+        by_band = {row["band"]: row for row in hist["macro_bands"]}
+        self.assertEqual((by_band["S"]["share"], by_band["S"]["band_class"]), (0.0, "STRONG_LOW"))
+        self.assertEqual(by_band["S"]["direction"], "FLATTENING")
+        self.assertEqual(by_band["L"]["band_class"], "IN_RANGE")
+        codes = [f["code"] for f in hist["flags"]]
+        self.assertIn("FLATTENING_BAND_HISTOGRAM_S_STRONG_LOW", codes)
+
+    def test_staccato_fixture_flags_short_band_strong_high(self):
+        hist = pdd.histogram_delta(pdd.band_histogram(pdd.sentence_records(_text("overcorrected_staccato"))), _baseline())
+        by_band = {row["band"]: row for row in hist["macro_bands"]}
+        self.assertEqual(by_band["S"]["band_class"], "STRONG_HIGH")
+        self.assertEqual(by_band["S"]["direction"], "OVER_CORRECTION")
+        flag = [f for f in hist["flags"] if f["code"] == "OVER_CORRECTION_BAND_HISTOGRAM_S_STRONG_HIGH"][0]
+        self.assertEqual(flag["severity"], "STRONG")
+        self.assertEqual(flag["axis"], "band_histogram_s")
+
+    def test_mid_band_and_seven_buckets_never_carry_direction_or_flags(self):
+        for fixture_id in ("flat_ai_like", "overcorrected_staccato", "natural_mixed"):
+            hist = pdd.histogram_delta(pdd.band_histogram(pdd.sentence_records(_text(fixture_id))), _baseline())
+            mid = [row for row in hist["macro_bands"] if row["band"] == "M"][0]
+            self.assertEqual(mid["direction"], "NONE", fixture_id)
+            for bucket in hist["buckets"]:
+                self.assertNotIn("direction", bucket)
+            self.assertTrue(all(not f["code"].startswith(("FLATTENING_BAND_HISTOGRAM_M", "OVER_CORRECTION_BAND_HISTOGRAM_M"))
+                                for f in hist["flags"]))
+
+
