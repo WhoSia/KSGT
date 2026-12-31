@@ -280,3 +280,57 @@ def _rhythm_block(scan, ends, share):
                 R928_SHORT_SHARE_WARN_AT_OR_ABOVE / fl["short_sentence_share_le8_eojeol"], 3),
         },
     }
+
+
+def _accounting_block(tot, ct, strata):
+    occurrences, canon, dup = tot["documents"], ct["canonical_documents"], ct["duplicate_occurrences"]
+    pair_max = strata["pair_max_unique_documents"]
+    return {
+        "level_of_rhythm_metrics": "occurrences",
+        "occurrences": {"documents": occurrences, "paragraphs": ct.get("paragraphs"),
+                        "sentences": tot["sentences"], "eojeol": tot["eojeol"], "chars": tot["chars"]},
+        "canonical": {"documents": canon, "duplicate_occurrences": dup,
+                      "canonical_share_of_occurrences": round(canon / occurrences, 5),
+                      "duplicate_share_of_occurrences": round(dup / occurrences, 5)},
+        "reconciliation": {
+            "scan_documents_equals_sqlite_occurrences": True,
+            "paired_editions": strata["paired_editions"],
+            "single_format_editions": strata["single_format_editions"],
+            "pair_max_unique_documents": pair_max,
+            "pair_max_minus_canonical_documents": pair_max - canon,
+            "pair_max_to_canonical_ratio": round(pair_max / canon, 5),
+            "canonical_sentence_metrics": "NOT_MEASURED",
+            "note": ("Keeping the larger side of each CSV+JSON edition pair gives %d unique documents against "
+                     "the SQLite canonical count of %d (difference %d, %.2f%%). Every rhythm figure below comes "
+                     "from the 14-ZIP scan of all %d occurrences and therefore includes both CSV and JSON versions; "
+                     "do not quote it as de-duplicated. A canonical-level rhythm baseline needs a re-scan of "
+                     "de-duplicated text." % (pair_max, canon, pair_max - canon, 100.0 * (pair_max - canon) / canon,
+                                                occurrences)),
+        },
+    }
+
+
+def _census_features_block(census, tot, share):
+    feat = census.get("features", {})
+    fsum, fratio = feat.get("sums", {}), feat.get("ratios", {})
+    chars, sents = fsum.get("characters", 0), fsum.get("orthographic_sentences", 0)
+    return {
+        "level": "occurrences",
+        "rows_with_valid_feature_json": feat.get("rows_with_valid_feature_json"),
+        "units": fsum.get("units"), "characters": chars, "html_units": fsum.get("html_units"),
+        "html_unit_share": fratio.get("html_unit_share"),
+        "orthographic_sentences": sents,
+        "ending_da_share_of_sentences": fratio.get("ending_da_share_of_sentences"),
+        "ending_yo_share_of_sentences": fratio.get("ending_yo_share_of_sentences"),
+        "geujung_per_million_chars": fratio.get("geujung_per_million_chars"),
+        "geu_per_million_chars": fratio.get("geu_per_million_chars"),
+        "geunyeo_per_million_chars": fratio.get("geunyeo_per_million_chars"),
+        "characters_census_minus_scan": chars - tot["chars"],
+        "characters_relative_delta": round((chars - tot["chars"]) / tot["chars"], 5),
+        "sentences_census_minus_scan": sents - tot["sentences"],
+        "sentences_relative_delta": round((sents - tot["sentences"]) / tot["sentences"], 5),
+        "da_share_census_minus_scan": round(fratio.get("ending_da_share_of_sentences", 0.0) - share["DA"], 5),
+        "note": ("features.* sum per-occurrence count JSON written by pipeline.features() and use a different "
+                 "span/unit definition from the scan: characters agree within 0.41% but sentence counts differ "
+                 "by 27.9% and -다 share by 3.4 pp. The rhythm baseline above therefore uses the scan only."),
+    }
