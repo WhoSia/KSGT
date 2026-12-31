@@ -317,3 +317,43 @@ class DeltaDiagnosticTests(unittest.TestCase):
         self.assertEqual(result["schema"], npb.DELTA_SCHEMA)
         self.assertEqual(result["baseline_id"], self.base["baseline_id"])
 
+class CliTests(unittest.TestCase):
+    def test_cli_text_returns_delta_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / "draft.txt"
+            draft.write_text("그는 잠시 멈춰 섰다. 비가 내리고 있었다. 오래된 놀이터는 조용했다. "
+                             "그녀가 문득 물었다. 그는 대답하지 않았다. 바람만 불었다.\n", encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(draft)],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["schema"], npb.DELTA_SCHEMA)
+        self.assertEqual(result["n_sentences"], 6)
+
+    def test_cli_build_baseline_matches_committed_artifact(self):
+        proc = subprocess.run([sys.executable, str(TOOL), "--build-baseline", str(RECEIPTS)],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, BASELINE_PATH.read_text(encoding="utf-8"))
+
+    def test_cli_missing_text_file_returns_two(self):
+        proc = subprocess.run([sys.executable, str(TOOL), "--text", str(ROOT / "no_such_draft.txt")],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("error:", proc.stderr)
+
+    def test_cli_rejects_bad_baseline_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.json"
+            bad.write_text('{"schema": "other"}', encoding="utf-8")
+            draft = Path(tmp) / "draft.txt"
+            draft.write_text("그는 갔다. 비가 왔다. 바람이 불었다. 그녀가 웃었다. 다시 걸었다. 집에 닿았다.\n",
+                             encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(draft), "--baseline", str(bad)],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("baseline schema", proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
