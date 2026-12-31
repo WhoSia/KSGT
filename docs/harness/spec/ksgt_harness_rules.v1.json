@@ -1,0 +1,23 @@
+{
+  "schema": "ksgt.harness.rules.v1",
+  "ids": "DP",
+  "module": "docs/harness/02_DESIGN_PRINCIPLES.md",
+  "items": [
+    {"id": "DP-01", "title": "No composite score", "rule": "Report every axis on its own; a weighted sum hides which axis failed.", "evidence": "FACT", "source": "R9.28"},
+    {"id": "DP-02", "title": "Evidence labels", "rule": "Label every claim FACT, INFERENCE or UNVERIFIED; leave a missing number missing.", "evidence": "FACT", "source": "AGENTS.md"},
+    {"id": "DP-03", "title": "Stratum first", "rule": "Default baseline is written, never global; the scan is 84.8% newspaper.", "evidence": "FACT", "source": "Q245 dogfood; baseline note"},
+    {"id": "DP-04", "title": "Both directions at once", "rule": "Measure flattening and over-correction together.", "evidence": "FACT", "source": "03_DOUBLE_BOUNDARY.md"},
+    {"id": "DP-05", "title": "Freeze before measuring", "rule": "Thresholds and sample rules fixed before the run; never tuned after seeing results.", "evidence": "FACT", "source": "R9.35 prereg section 1"},
+    {"id": "DP-06", "title": "Small verified commits", "rule": "One file per commit, at most 100 changed lines, WhoSia identity, zero AI trailers.", "evidence": "FACT", "source": "AGENTS.md; Harness Pack git policy"},
+    {"id": "DP-07", "title": "Report negatives", "rule": "A negative or invalid run is reported next to a positive one with its verdict label.", "evidence": "FACT", "source": "AGENTS.md"},
+    {"id": "DP-08", "title": "Reuse before writing", "rule": "Existing repo code, stdlib, installed dependency first; delete unused helpers.", "evidence": "FACT", "source": "AGENTS.md code defaults"},
+    {"id": "DP-09", "title": "Current lineage only", "rule": "Superseded evidence goes to Drive and Notion with a pointer left behind.", "evidence": "FACT", "source": "AGENTS.md; owner 2026-09-14"},
+    {"id": "DP-10", "title": "No deletion without a verified copy", "rule": "Byte-verify before deleting or replacing anything.", "evidence": "FACT", "source": "AGENTS.md; RITHM_2.9 recovery incident"},
+    {"id": "DP-11", "title": "No self-donation", "rule": "A KSGT positive control never becomes independent evidence.", "evidence": "FACT", "source": "archive PEA-Scope 6 L5060"},
+    {"id": "DP-12", "title": "Taste is the object", "rule": "Owner taste is the object of study, not the universal standard.", "evidence": "FACT", "source": "AGENTS.md writing hygiene"},
+    {"id": "DP-13", "title": "Leave the place clean", "rule": "Remove raw downloads, venvs and scratch as soon as the receipt is saved.", "evidence": "FACT", "source": "AGENTS.md cleanup"},
+    {"id": "DP-14", "title": "A rule names its decision", "rule": "A rule that cannot name the decision it changes is removed; stricter is not better by default.", "evidence": "FACT", "source": "archive GitHub path file L1784"},
+    {"id": "DP-15", "title": "Commit count is not progress", "rule": "No empty or line-split commits.", "evidence": "FACT", "source": "AGENTS.md; HOT constitution"},
+    {"id": "DP-16", "title": "Offline means zero calls", "rule": "An offline round makes 0 model calls and says so.", "evidence": "FACT", "source": "R9.24 to R9.35 headers"}
+  ]
+}
