@@ -1,0 +1,98 @@
+{
+ "schema": "ksgt.r935.connective-gap-longform-eval.v1",
+ "newModelCalls": 0,
+ "rawTextIncluded": false,
+ "thresholds": {
+  "minProseParagraphs": 5,
+  "minHangulPerParagraph": 40,
+  "silentWarnedShare": 0,
+  "saturatedWarnedShare": 0.9,
+  "lengthProxyAbsR": 0.9,
+  "fragmentSaturatedMedianShare": 0.5,
+  "fragmentDuplicateMedianJaccard": 0.9,
+  "auditSampleSize": 30,
+  "auditSeed": 935,
+  "auditMinPrecision": 0.6
+ },
+ "docCount": 1,
+ "totalSentences": 64,
+ "connective": {
+  "warnedDocCount": 0,
+  "warnedShare": 0,
+  "shortRuleWarnedDocCount": 0,
+  "addedByR931Count": 0,
+  "pearsonWarningsVsSentences": null,
+  "meanWarningsPer100Sentences": 0,
+  "F1_silent": true,
+  "F2_saturated": false,
+  "F3_lengthProxy": false,
+  "F4_shortRuleDuplicate": false,
+  "verdict": "REJECTED_SILENT"
+ },
+ "fragment": {
+  "totalFragments": 8,
+  "docsWithFragment": 1,
+  "medianShare": 0.125,
+  "medianJaccardWithLengthTop20": 0.1154,
+  "inQuoteTotal": 0,
+  "inversionTotal": 0,
+  "G1_silent": false,
+  "G2_saturated": false,
+  "G3_duplicate": false,
+  "V1_audit": {
+   "labeled": 8,
+   "fragment": 0,
+   "artifact": 8,
+   "precision": 0,
+   "invalid": true,
+   "rater": "AUTHOR_SINGLE_UNBLINDED"
+  },
+  "verdict": "INVALID"
+ },
+ "docs": [
+  {
+   "id": "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md",
+   "textSha256": "f4ad09cbf4abbc4bb1cc47443ab8feac2c42cef5b53a0f27e936317241b1ee11",
+   "paragraphCount": 14,
+   "proseParagraphs": 13,
+   "sentenceCount": 64,
+   "totalTokens": 941,
+   "connective": {
+    "distinctConnectives": 0,
+    "warningCount": 0,
+    "warnings": [],
+    "warnedR931": false,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": null,
+    "transitionDiversity": null,
+    "warningsPer100Sentences": 0
+   },
+   "fragment": {
+    "count": 8,
+    "share": 0.125,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 8,
+    "densityPer1000": 8.5,
+    "jaccardWithLengthTop20": 0.1154,
+    "hapaxSentenceShare": 0.9219
+   }
+  }
+ ],
+ "candidateFiles": 103,
+ "skipped": {
+  "NOT_KO": 97,
+  "TOO_FEW_PARAGRAPHS": 5,
+  "EMPTY": 0
+ },
+ "auditSampleKeys": [
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00001",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00056",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00003",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00055",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00000",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00002",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00053",
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00058"
+ ]
+}
