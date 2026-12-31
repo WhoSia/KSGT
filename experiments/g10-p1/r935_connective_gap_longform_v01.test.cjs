@@ -82,3 +82,59 @@ test('audit sample is deterministic, sized min(k, n) and seed-sensitive',()=>{
  assert.notDeepEqual(m.auditSample(keys,30,1),a);
  assert.equal(m.auditSample(keys.slice(0,4)).length,4);
 });
+
+const row=(id,o={})=>({id,sentenceCount:o.s??20,connective:{warnedR931:!!o.w,warnedShortRule:!!o.sr,warningCount:o.wc??(o.w?1:0),
+ warningsPer100Sentences:0},fragment:{count:o.f??0,share:o.fs??0,jaccardWithLengthTop20:o.j??0,inQuote:0,inversionCount:0,indices:[]}});
+
+test('F1 silent and G1 silent fire on an all-quiet sample',()=>{
+ const e=m.evaluate([row('a'),row('b'),row('c')]);
+ assert.equal(e.connective.verdict,'REJECTED_SILENT');
+ assert.equal(e.fragment.verdict,'REJECTED_SILENT');
+});
+
+test('F2 saturated, F3 length proxy and F4 short-rule duplicate',()=>{
+ const sat=m.evaluate(Array.from({length:10},(_,i)=>row(`d${i}`,{w:true,sr:false,wc:1,s:20+(i%3)})));
+ assert.equal(sat.connective.F2_saturated,true);
+ const len=m.evaluate([row('a',{w:true,wc:1,s:10}),row('b',{w:true,wc:2,s:20}),row('c',{w:true,wc:3,s:30}),row('d',{s:4}),row('e',{s:2})]);
+ assert.equal(len.connective.F3_lengthProxy,true);
+ const dup=m.evaluate([row('a',{w:true,sr:true,wc:2,s:30}),row('b',{s:31}),row('c',{s:12}),row('d',{s:50})]);
+ assert.equal(dup.connective.F4_shortRuleDuplicate,true);
+ assert.equal(dup.connective.addedByR931Count,0);
+});
+
+test('G2 saturated, G3 duplicate, pending audit and V1 invalid',()=>{
+ assert.equal(m.evaluate([row('a',{f:5,fs:0.6}),row('b',{f:5,fs:0.7})]).fragment.G2_saturated,true);
+ assert.equal(m.evaluate([row('a',{f:2,fs:0.1,j:0.95}),row('b',{f:2,fs:0.1,j:0.92})]).fragment.G3_duplicate,true);
+ const live=[row('a',{f:2,fs:0.1,j:0.2}),row('b',{f:1,fs:0.05,j:0.1})];
+ assert.equal(m.evaluate(live).fragment.verdict,'PENDING_AUDIT');
+ const bad={k1:'ARTIFACT',k2:'ARTIFACT',k3:'FRAGMENT'};
+ assert.equal(m.evaluate(live,bad).fragment.verdict,'INVALID');
+ const good={k1:'FRAGMENT',k2:'FRAGMENT',k3:'ARTIFACT'};
+ assert.equal(m.evaluate(live,good).fragment.verdict,'NOT_REJECTED');
+ assert.throws(()=>m.evaluate(live,{k1:'MAYBE'}),/AUDIT_LABEL_VALUES/);
+});
+
+test('evaluate output carries no prose and no sentence indices',()=>{
+ const e=m.evaluate([m.measureDoc('synthetic-shorts',SHORTS),m.measureDoc('plain',plainParas(6))]);
+ assert.equal(e.rawTextIncluded,false);
+ assert.equal(e.newModelCalls,0);
+ const s=JSON.stringify(e);
+ assert.ok(!s.includes('편의점'));
+ assert.ok(e.docs.every(d=>d.fragment.indices===undefined));
+});
+
+test('runCorpus skips ineligible files and the R9.35 report itself',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'r935-'));
+ try{
+  fs.mkdirSync(path.join(root,'experiments','x'),{recursive:true});
+  fs.writeFileSync(path.join(root,'experiments','x','long.md'),SHORTS);
+  fs.writeFileSync(path.join(root,'experiments','x','short.md'),plainParas(2));
+  fs.writeFileSync(path.join(root,'experiments','x','R9_35_CONNECTIVE_GAP_LONGFORM_20261231.md'),plainParas(8));
+  const files=m.listMarkdown(root);
+  assert.deepEqual(files,[path.join('experiments','x','long.md'),path.join('experiments','x','short.md')]);
+  const {rows,skipped,fragmentKeys}=m.runCorpus(root,files);
+  assert.equal(rows.length,1);
+  assert.equal(skipped.TOO_FEW_PARAGRAPHS,1);
+  assert.equal(fragmentKeys.length,rows[0].fragment.count);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
