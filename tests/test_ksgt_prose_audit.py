@@ -254,6 +254,65 @@ class SensitivityTests(unittest.TestCase):
             audit.confound_summary({})
 
 
+class SpokenDomainGuardTests(unittest.TestCase):
+    CODE = "OUT_OF_DOMAIN_SPOKEN_BASELINE_MISSING"
+
+    def test_declared_spoken_input_cannot_select_any_written_baseline(self):
+        text = _text("spoken_dialogue_gap_control")
+        for domain in ("spoken", "dialogue"):
+            for stratum in ["written", "newspaper", "global"] + npb.list_strata(_strata()):
+                with self.subTest(domain=domain, stratum=stratum):
+                    with self.assertRaisesRegex(ValueError, self.CODE):
+                        audit.audit_text(text, stratum, _strata(), input_domain=domain)
+            with self.assertRaisesRegex(ValueError, self.CODE):
+                audit.audit_sensitivity(text, _strata(), input_domain=domain)
+
+    def test_direct_resolver_and_low_level_comparisons_fail_closed(self):
+        base, _ = audit.resolve_baseline("written", _strata())
+        text = _text("spoken_dialogue_gap_control")
+        for label in ("spoken", "dialogue", "by_genre:spoken", "by_genre:dialogue"):
+            with self.subTest(label=label):
+                with self.assertRaisesRegex(ValueError, self.CODE):
+                    audit.resolve_baseline(label, _strata())
+        with self.assertRaisesRegex(ValueError, self.CODE):
+            npb.prose_rhythm_delta(npb.measure_text(text), base, input_domain="spoken")
+        with self.assertRaisesRegex(ValueError, self.CODE):
+            audit.pdd.discourse_diagnostics(audit.pdd.sentence_records(text), base, input_domain="dialogue")
+
+    def test_explicit_written_and_legacy_undeclared_keep_two_layers(self):
+        text = _text("written_diverse_human_control")
+        for domain in ("written", None):
+            doc = audit.audit_text(text, input_domain=domain)
+            self.assertEqual(doc["classification"], "PASS_BOTH")
+            self.assertEqual(doc["input_domain_status"], "DECLARED" if domain else "UNDECLARED_NOT_INFERRED")
+            self.assertIs(doc["no_composite_score"], True)
+            self.assertFalse(_has_score_key(doc))
+        with self.assertRaisesRegex(ValueError, "INVALID_INPUT_DOMAIN"):
+            audit.audit_text(text, input_domain="unknown")
+
+    def test_all_three_clis_block_domain_before_writing_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "dialogue.txt"
+            path.write_text(_text("spoken_dialogue_gap_control"), encoding="utf-8")
+            out = Path(tmp) / "audit.json"
+            for name in ("nikl_prose_baseline.py", "prose_discourse_diagnostics.py", "ksgt_prose_audit.py"):
+                for selection in (["--stratum", "written", "--input-domain", "spoken"],
+                                  ["--stratum", "by_genre:dialogue"]):
+                    cmd = [sys.executable, str(ROOT / "tools" / name), "--text", str(path), "--out", str(out)]
+                    proc = subprocess.run(cmd + selection, capture_output=True, text=True)
+                    self.assertEqual(proc.returncode, 2, proc.stderr)
+                    self.assertIn(self.CODE, proc.stderr)
+                    self.assertFalse(out.exists())
+            for selection in (["--stratum", "global", "--input-domain", "dialogue"],
+                              ["--stratum", "spoken"]):
+                proc = subprocess.run([sys.executable, str(TOOL), "--text", str(path),
+                                       "--sensitivity", "--out", str(out)] + selection,
+                                      capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertIn(self.CODE, proc.stderr)
+                self.assertFalse(out.exists())
+
+
 class CliTests(unittest.TestCase):
     def _write(self, tmp, fid="written_diverse_human_control"):
         path = Path(tmp) / "draft.txt"
