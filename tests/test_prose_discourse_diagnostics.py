@@ -352,3 +352,50 @@ class FixtureCounterexampleTests(unittest.TestCase):
         self.assertEqual(doc["evidence_labels"]["baseline_shares"].split()[0], "FACT")
 
 
+class CliTests(unittest.TestCase):
+    def test_cli_text_returns_diagnostics_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / "draft.txt"
+            draft.write_text(_text("natural_mixed"), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(draft)],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["schema"], pdd.DIAGNOSTICS_SCHEMA)
+        self.assertEqual((result["n_sentences"], result["status"]), (20, "PASS"))
+        self.assertNotIn("prose_rhythm_delta", result)
+
+    def test_cli_with_rhythm_includes_the_six_axis_delta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / "draft.txt"
+            out = Path(tmp) / "out.json"
+            draft.write_text(_text("marginal_matched_metronome"), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(draft), "--with-rhythm", "--out", str(out)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.stdout, "")
+            result = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(result["prose_rhythm_delta"]["schema"], npb.DELTA_SCHEMA)
+        self.assertEqual(result["prose_rhythm_delta"]["status"], "PASS")
+        self.assertEqual(result["status"], "FAIL")
+
+    def test_cli_missing_text_file_returns_two(self):
+        proc = subprocess.run([sys.executable, str(TOOL), "--text", str(ROOT / "no_such_draft.txt")],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("error:", proc.stderr)
+
+    def test_cli_rejects_bad_baseline_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.json"
+            bad.write_text('{"schema": "other"}', encoding="utf-8")
+            draft = Path(tmp) / "draft.txt"
+            draft.write_text(_text("natural_mixed"), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(draft), "--baseline", str(bad)],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("baseline schema", proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
