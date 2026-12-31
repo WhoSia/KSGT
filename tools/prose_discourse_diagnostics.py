@@ -345,3 +345,35 @@ def discourse_diagnostics(records, baseline):
     }
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Korean prose discourse and sentence-order diagnostics on the NIKL baseline")
+    parser.add_argument("--text", required=True, help="Korean draft file to measure")
+    parser.add_argument("--baseline", default=str(npb.DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
+    parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
+    parser.add_argument("--no-markdown-mask", action="store_true",
+                        help="do not blank Markdown structure lines before measuring")
+    parser.add_argument("--with-rhythm", action="store_true", help="also include prose_rhythm_delta")
+    args = parser.parse_args(argv)
+    try:
+        text = Path(args.text).read_text(encoding="utf-8-sig")
+        baseline = npb.load_json(args.baseline)
+        if baseline.get("schema") != npb.BASELINE_SCHEMA:
+            raise ValueError("baseline schema must be " + npb.BASELINE_SCHEMA)
+        records = sentence_records(text, mask_markdown=not args.no_markdown_mask)
+        doc = discourse_diagnostics(records, baseline)
+        if args.with_rhythm:
+            draft = npb.measure_text(text, mask_markdown=not args.no_markdown_mask)
+            doc["prose_rhythm_delta"] = npb.prose_rhythm_delta(draft, baseline)
+        out = npb.dump_json(doc)
+    except (OSError, ValueError, KeyError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    if args.out:
+        Path(args.out).write_text(out, encoding="utf-8")
+    else:
+        sys.stdout.write(out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
