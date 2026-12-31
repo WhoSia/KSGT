@@ -463,7 +463,15 @@ def prose_rhythm_delta(draft, baseline):
         status = "WARN"
     else:
         status = "PASS"
-    return {
+    notes = [
+        "Per-axis deltas only; there is deliberately no single composite score (R9.28 design rule).",
+        "Bands: ratio < 0.50 STRONG_LOW, < 0.80 LOW, <= 1.25 IN_RANGE, <= 1.60 HIGH, above STRONG_HIGH; da_share uses 1.10/1.00/0.70 cut points and is never flagged below baseline (dialogue lowers it).",
+        "The baseline is occurrence-level NIKL prose (newspaper + written, 2026-12-31) with CSV+JSON duplicates; see baseline['accounting'].",
+        "A flag is a candidate for human review, never a quality verdict or a reader-preference claim.",
+        "R9.28 CV thresholds were fixed on word-token counts; this tool counts whitespace eojeol, so r928 checks are suggestive.",
+        "Scored only when n_sentences >= %d (R9.28 minSentencesForCv); below that, bands are shown for reference only." % MIN_SENTENCES,
+    ]
+    result = {
         "schema": DELTA_SCHEMA,
         "baseline_id": baseline.get("baseline_id"),
         "baseline_schema": baseline.get("schema"),
@@ -474,15 +482,15 @@ def prose_rhythm_delta(draft, baseline):
         "r928_axis_checks": r928,
         "flags": flags,
         "status": status,
-        "notes": [
-            "Per-axis deltas only; there is deliberately no single composite score (R9.28 design rule).",
-            "Bands: ratio < 0.50 STRONG_LOW, < 0.80 LOW, <= 1.25 IN_RANGE, <= 1.60 HIGH, above STRONG_HIGH; da_share uses 1.10/1.00/0.70 cut points and is never flagged below baseline (dialogue lowers it).",
-            "The baseline is occurrence-level NIKL prose (newspaper + written, 2026-12-31) with CSV+JSON duplicates; see baseline['accounting'].",
-            "A flag is a candidate for human review, never a quality verdict or a reader-preference claim.",
-            "R9.28 CV thresholds were fixed on word-token counts; this tool counts whitespace eojeol, so r928 checks are suggestive.",
-            "Scored only when n_sentences >= %d (R9.28 minSentencesForCv); below that, bands are shown for reference only." % MIN_SENTENCES,
-        ],
+        "notes": notes,
     }
+    if "stratum" in baseline:
+        s = baseline["stratum"]
+        result["stratum"] = s
+        notes[2] = ("The baseline is occurrence-level NIKL prose restricted to stratum %s (%s documents, %s sentences); "
+                    "every stratum pools CSV+JSON occurrences — see the strata artifact caveats."
+                    % (s.get("matched"), s.get("documents"), s.get("sentences")))
+    return result
 
 
 def load_strata(path=None):
@@ -651,6 +659,31 @@ def build_strata_artifact(scan, scan_meta=None):
             "Canonical de-duplicated rhythm is NOT_MEASURED; only the 9,018,434 canonical document count comes from the SQLite census."],
         "notes": ["Strata are lookup keys for prose_rhythm_delta/prose_discourse_diagnostics --stratum; the global baseline data/baselines/nikl_gz_prose_20261231.json is unchanged (backward compatible)."],
     }
+
+
+def dump_strata_json(doc):
+    """Pretty JSON with one line per stratum row (keeps the artifact compact)."""
+    blocks = []
+    for key, value in doc.items():
+        if key == "strata":
+            groups = []
+            for group, rows in value.items():
+                lines = ["      %s: %s" % (json.dumps(name, ensure_ascii=False),
+                                           json.dumps(row, ensure_ascii=False, separators=(", ", ": ")))
+                         for name, row in rows.items()]
+                groups.append("    %s: {\n%s\n    }" % (json.dumps(group, ensure_ascii=False), ",\n".join(lines)))
+            blocks.append('  "strata": {\n' + ",\n".join(groups) + "\n  }")
+        else:
+            text = json.dumps({key: value}, ensure_ascii=False, indent=2)
+            blocks.append("\n".join(text.split("\n")[1:-1]))
+    return "{\n" + ",\n".join(blocks) + "\n}\n"
+
+
+def build_strata_from_file(receipt_path):
+    """Load one v3 scan receipt file and return (strata_doc, json_text)."""
+    doc = load_json(receipt_path)
+    out = build_strata_artifact(doc, receipt_meta(receipt_path, doc))
+    return out, dump_strata_json(out)
 
 
 def dump_json(doc):
