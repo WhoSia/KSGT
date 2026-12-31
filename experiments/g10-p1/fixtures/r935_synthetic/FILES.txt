@@ -1,0 +1,4 @@
+experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt
+experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt
+experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_01.txt
+experiments/g10-p1/fixtures/r935_synthetic/SYN_SHORTS_02.txt
