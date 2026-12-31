@@ -170,3 +170,41 @@ def histogram_delta(hist, baseline):
                      "deviations). M is report-only because a mid-band shift has no single direction.")}
 
 
+def band_transition(records):
+    """S/M/L sequence, transition counts and an i.i.d.-null z for same-band repeats (order only)."""
+    bands = [macro_band(r["eojeol"]) for r in records]
+    n = len(bands)
+    counts = {b: bands.count(b) for b in MACRO_BANDS}
+    matrix = {a: {b: 0 for b in MACRO_BANDS} for a in MACRO_BANDS}
+    for a, b in zip(bands, bands[1:]):
+        matrix[a][b] += 1
+    n_pairs = max(n - 1, 0)
+    repeat = sum(matrix[b][b] for b in MACRO_BANDS)
+    observed = round(repeat / n_pairs, 5) if n_pairs else 0.0
+    p = {b: counts[b] / n for b in MACRO_BANDS} if n else {b: 0.0 for b in MACRO_BANDS}
+    q = sum(v * v for v in p.values())
+    r = sum(v ** 3 for v in p.values())
+    expected = round(q, 5)
+    z = None
+    if n >= BAND_TRANSITION_MIN_SENTENCES and n_pairs and 0.0 < q < 1.0:
+        var = n_pairs * q * (1.0 - q) + 2.0 * (n - 2) * (r - q * q)
+        if var > 0:
+            z = round((repeat - n_pairs * q) / math.sqrt(var), 4)
+    direction, flag = "NONE", None
+    if z is not None and abs(z) >= TRANSITION_Z:
+        if z >= TRANSITION_Z:
+            direction, band_name = "FLATTENING", "CLUSTERED"
+        else:
+            direction, band_name = "OVER_CORRECTION", "ALTERNATING"
+        flag = {"code": "%s_BAND_TRANSITION_%s" % (direction, band_name), "axis": "band_transition",
+                "direction": direction, "band": band_name, "value": z, "threshold": TRANSITION_Z,
+                "severity": "STRONG" if abs(z) >= TRANSITION_Z_STRONG else "WARN"}
+    return {"macro_sequence": "".join(bands), "n_pairs": n_pairs, "transition_counts": matrix,
+            "same_band_observed_share": observed, "same_band_expected_share": expected,
+            "repeat_ratio": round(observed / expected, 4) if expected else None,
+            "z": z, "direction": direction, "flag": flag,
+            "note": ("z compares the observed same-band repeat count with an i.i.d. null built from the "
+                     "draft's own macro-band shares (normal approximation). It tests sentence ORDER only; "
+                     "no NIKL transition matrix exists. |z| >= 2 flags (>= 3 is STRONG).")}
+
+
