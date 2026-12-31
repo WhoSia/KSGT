@@ -480,3 +480,54 @@ def prose_rhythm_delta(draft, baseline):
             "Scored only when n_sentences >= %d (R9.28 minSentencesForCv); below that, bands are shown for reference only." % MIN_SENTENCES,
         ],
     }
+
+
+def dump_json(doc):
+    return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_baseline_from_dir(receipts_dir):
+    """Load the census and scan receipts from one directory and return (baseline_doc, json_text)."""
+    d = Path(receipts_dir)
+    census_files = sorted(d.glob("KSGT_NIKL_SQLITE_CENSUS_*.json"))
+    scan_files = sorted(d.glob("KSGT_NIKL_GZ_PROSE_SCAN_*.json"))
+    if len(census_files) != 1 or len(scan_files) != 1:
+        raise ValueError("expected exactly one KSGT_NIKL_SQLITE_CENSUS_*.json and one "
+                         "KSGT_NIKL_GZ_PROSE_SCAN_*.json in %s" % d)
+    census, scan = load_json(census_files[0]), load_json(scan_files[0])
+    doc = build_baseline(census, scan, receipt_meta(census_files[0], census), receipt_meta(scan_files[0], scan))
+    return doc, dump_json(doc)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="NIKL human-prose baseline: rebuild from receipts or compare a Korean draft")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--text", help="Korean draft file to measure against the baseline")
+    group.add_argument("--build-baseline", metavar="RECEIPTS_DIR",
+                       help="rebuild the baseline JSON from the census and scan receipts in this directory")
+    parser.add_argument("--baseline", default=str(DEFAULT_BASELINE), help="baseline JSON (default: committed artifact)")
+    parser.add_argument("--out", help="write the JSON result to this path instead of stdout")
+    parser.add_argument("--no-markdown-mask", action="store_true",
+                        help="do not blank Markdown structure lines before measuring")
+    args = parser.parse_args(argv)
+    try:
+        if args.build_baseline:
+            _doc, text = build_baseline_from_dir(args.build_baseline)
+        else:
+            text_in = Path(args.text).read_text(encoding="utf-8-sig")
+            baseline = load_json(args.baseline)
+            if baseline.get("schema") != BASELINE_SCHEMA:
+                raise ValueError("baseline schema must be " + BASELINE_SCHEMA)
+            text = dump_json(prose_rhythm_delta(measure_text(text_in, mask_markdown=not args.no_markdown_mask), baseline))
+    except (OSError, ValueError, KeyError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
