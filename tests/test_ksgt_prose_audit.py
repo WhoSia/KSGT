@@ -173,3 +173,83 @@ class WrittenStratumTests(unittest.TestCase):
         self.assertEqual(audit.audit_text(old["natural_mixed"]["text"], "global", _strata())["classification"],
                          "PASS_BOTH")
 
+
+class SensitivityTests(unittest.TestCase):
+    def _all_drafts(self):
+        old = {f["id"]: f["text"] for f in npb.load_json(OLD_FIXTURE)["fixtures"]}
+        new = {f["id"]: f["text"] for f in npb.load_json(NEW_FIXTURE)["fixtures"]}
+        old.update(new)
+        return old
+
+    def _suite(self):
+        return {fid: audit.audit_sensitivity(text, _strata()) for fid, text in self._all_drafts().items()}
+
+    def test_sensitivity_covers_global_plus_eleven_strata(self):
+        doc = audit.audit_sensitivity(_text("written_diverse_human_control"), _strata())
+        self.assertEqual(doc["schema"], audit.SENSITIVITY_SCHEMA)
+        self.assertEqual(len(doc["rows"]), 12)
+        self.assertEqual(doc["rows"][0]["stratum"], "global")
+        self.assertEqual(len(doc["groups"]["by_genre"]["strata"]), 2)
+        self.assertEqual(len(doc["groups"]["by_format"]["strata"]), 2)
+        self.assertEqual(len(doc["groups"]["by_edition_year"]["strata"]), 7)
+        self.assertEqual(doc["format_confound"]["baseline_axis_ratio_json_over_csv"]["le16_share"], 1.942)
+
+    def test_sensitivity_written_control_flips_between_the_two_genre_strata(self):
+        doc = audit.audit_sensitivity(_text("written_diverse_human_control"), _strata())
+        genre = doc["groups"]["by_genre"]
+        self.assertEqual(genre["classifications"], {"newspaper": "BOTH_FLAGGED", "written": "PASS_BOTH"})
+        self.assertIs(genre["all_agree"], False)
+        by_label = {row["stratum"]: row for row in doc["rows"]}
+        self.assertEqual(by_label["global"]["classification"], "BOTH_FLAGGED")
+        self.assertIn("OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", by_label["global"]["marginal_flags"])
+        self.assertEqual(by_label["by_genre:written"]["classification"], "PASS_BOTH")
+        self.assertEqual(doc["genre_split"]["baseline_axis_ratio_newspaper_over_written"]["ending_entropy_bits"], 0.4425)
+
+    def test_format_confound_block_reports_csv_json_split(self):
+        block = audit.audit_sensitivity(_old_text("natural_mixed"), _strata())["format_confound"]
+        self.assertEqual(block["a"]["classification"], "BOTH_FLAGGED")
+        self.assertEqual(block["b"]["classification"], "DISCOURSE_ONLY")
+        self.assertIs(block["classification_differs"], True)
+        self.assertIs(block["marginal_status_differs"], True)
+        self.assertIs(block["discourse_status_differs"], False)
+        ratios = block["baseline_axis_ratio_json_over_csv"]
+        self.assertEqual((ratios["cv_chars"], ratios["le16_share"], ratios["ending_entropy_bits"], ratios["da_share"]),
+                         (0.7763, 1.942, 0.8635, 1.0793))
+
+    def test_format_split_changes_flag_sets_for_every_draft_and_verdicts_for_four(self):
+        suite = self._suite()
+        positives = ["written_diverse_human_control", "newspaper_style_control"]
+        summary = audit.confound_summary(suite, positives)
+        self.assertEqual(summary["n_drafts"], 12)
+        pair = summary["csv_vs_json"]
+        self.assertEqual(pair["n_classification_differs"], 4)
+        self.assertEqual(pair["classification_differs_ids"],
+                         ["block_sorted_clone", "da_wall_block", "marginal_matched_metronome", "natural_mixed"])
+        self.assertEqual(pair["n_marginal_status_differs"], 4)
+        self.assertEqual(pair["n_discourse_status_differs"], 1)
+        self.assertEqual(pair["n_marginal_flag_set_differs"], 12)
+        self.assertEqual((pair["positive_fp_rate_a"], pair["positive_fp_rate_b"]), (1.0, 1.0))
+        self.assertEqual(sorted(pair["positive_controls_flagged_a"]), sorted(positives))
+        self.assertEqual(sorted(pair["positive_controls_flagged_b"]), sorted(positives))
+
+    def test_genre_split_and_per_stratum_false_positive_rates(self):
+        suite = self._suite()
+        positives = ["written_diverse_human_control", "newspaper_style_control"]
+        summary = audit.confound_summary(suite, positives)
+        genre = summary["written_vs_newspaper"]
+        self.assertEqual((genre["n_classification_differs"], genre["n_marginal_status_differs"],
+                          genre["n_marginal_flag_set_differs"]), (6, 10, 12))
+        self.assertEqual(genre["positive_controls_flagged_a"], ["newspaper_style_control"])
+        self.assertEqual(genre["positive_controls_flagged_b"], ["written_diverse_human_control"])
+        self.assertEqual(genre["positive_fp_rate_a"], 0.5)
+        by = summary["by_stratum"]
+        self.assertEqual(by["global"]["n_flagged"], 11)
+        self.assertEqual(by["global"]["positive_fp_rate"], 1.0)
+        self.assertEqual(by["by_genre:written"]["positive_controls_flagged"], ["newspaper_style_control"])
+        self.assertEqual(by["by_genre:newspaper"]["positive_controls_flagged"], ["written_diverse_human_control"])
+        self.assertEqual(by["by_format:csv"]["positive_fp_rate"], 1.0)
+
+    def test_confound_summary_requires_a_document(self):
+        with self.assertRaises(ValueError):
+            audit.confound_summary({})
+
