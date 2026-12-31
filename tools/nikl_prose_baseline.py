@@ -232,3 +232,51 @@ def build_strata(scan):
                  "ending distributions are global. Genre-specific CV or ending signatures cannot be derived from "
                  "it and would need a per-archive re-scan."),
     }
+
+
+def _check_receipts(census, scan):
+    """Validate the two receipts and return the shared totals plus the ending-share map."""
+    if census.get("schema") != CENSUS_SCHEMA:
+        raise ValueError("census schema must be " + CENSUS_SCHEMA)
+    if scan.get("schema") != SCAN_SCHEMA:
+        raise ValueError("scan schema must be " + SCAN_SCHEMA)
+    if scan.get("complete") is not True:
+        raise ValueError("scan receipt must have complete == true")
+    tot, ct = scan["totals"], census["totals"]
+    for key in ("encoding_errors", "json_errors", "csv_errors", "schema_errors"):
+        if tot.get(key, 0) != 0:
+            raise ValueError("scan totals.%s must be 0" % key)
+    if ct["occurrences"] != tot["documents"]:
+        raise ValueError("census occurrences %d != scan documents %d" % (ct["occurrences"], tot["documents"]))
+    ends = scan["sentence_endings"]["counts"]
+    if sum(ends.values()) != tot["sentences"]:
+        raise ValueError("sentence_endings.counts must sum to totals.sentences")
+    share = {k: ends.get(k, 0) / tot["sentences"] for k in ENDING_CLASSES}
+    return tot, ct, ends, share
+
+
+def _rhythm_block(scan, ends, share):
+    cl, el, fl = scan["sentence_length_chars"], scan["sentence_length_eojeol"], scan["flattening_axes"]
+    spd = scan["sentences_per_document"]
+    return {
+        "level": "occurrences",
+        "sentence_length_chars": {"n": cl["n"], "mean": cl["mean"], "sd": cl["sd"], "cv": cl["cv"],
+                                  "min": cl["min"], "max": cl["max"],
+                                  "buckets": [[b["label"], b["count"], b["share"]] for b in cl["buckets"]]},
+        "sentence_length_eojeol": {"n": el["n"], "mean": el["mean"], "sd": el["sd"], "cv": el["cv"],
+                                   "min": el["min"], "max": el["max"],
+                                   "buckets": [[b["label"], b["count"], b["share"]] for b in el["buckets"]]},
+        "short_sentence_share_le8_eojeol": fl["short_sentence_share_le8_eojeol"],
+        "short_sentence_share_le16_eojeol": fl["short_sentence_share_le16_eojeol"],
+        "ending_counts": {k: ends.get(k, 0) for k in ENDING_CLASSES},
+        "ending_share": {k: round(share[k], 5) for k in ENDING_CLASSES},
+        "ending_entropy_bits": ending_entropy_bits(share),
+        "da_share": round(share["DA"], 5),
+        "sentences_per_document": {k: spd[k] for k in ("n", "mean", "sd", "cv", "min", "max")},
+        "r928_relative_thresholds": {
+            "cv_warn_below_ratio_of_baseline": round(R928_CV_WARN_BELOW / el["cv"], 3),
+            "cv_fail_below_ratio_of_baseline": round(R928_CV_FAIL_BELOW / el["cv"], 3),
+            "short_share_warn_at_or_above_ratio_of_baseline": round(
+                R928_SHORT_SHARE_WARN_AT_OR_ABOVE / fl["short_sentence_share_le8_eojeol"], 3),
+        },
+    }
