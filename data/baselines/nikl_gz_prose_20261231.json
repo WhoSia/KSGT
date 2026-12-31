@@ -194,3 +194,56 @@
       "NYA": 0.00091,
       "EUM_M": 0.00049
     },
+    "ending_entropy_bits": 1.03925,
+    "da_share": 0.81016,
+    "sentences_per_document": {
+      "n": 15889340,
+      "mean": 16.683,
+      "sd": 103.633,
+      "cv": 6.2119,
+      "min": 1,
+      "max": 34562
+    },
+    "r928_relative_thresholds": {
+      "cv_warn_below_ratio_of_baseline": 0.428,
+      "cv_fail_below_ratio_of_baseline": 0.305,
+      "short_share_warn_at_or_above_ratio_of_baseline": 1.744
+    }
+  },
+  "strata": {
+    "by_genre": {
+      "newspaper": {
+        "archives": 12,
+        "documents": 15869239,
+        "sentences": 224788700,
+        "document_share": 0.99873,
+        "sentence_share": 0.84799,
+        "sentences_per_document": 14.17
+      },
+      "written": {
+        "archives": 2,
+        "documents": 20101,
+        "sentences": 40294422,
+        "document_share": 0.00127,
+        "sentence_share": 0.15201,
+        "sentences_per_document": 2004.6
+      }
+    },
+    "by_format": {
+      "csv": {
+        "archives": 6,
+        "documents": 6857812,
+        "sentences": 79738268,
+        "document_share": 0.4316,
+        "sentence_share": 0.3008,
+        "sentences_per_document": 11.63
+      },
+      "json": {
+        "archives": 8,
+        "documents": 9031528,
+        "sentences": 185344854,
+        "document_share": 0.5684,
+        "sentence_share": 0.6992,
+        "sentences_per_document": 20.52
+      }
+    },
