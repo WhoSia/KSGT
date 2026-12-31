@@ -1,0 +1,21 @@
+{
+  "schema": "ksgt.harness.falsifiers.v1",
+  "ids": "F",
+  "module": "docs/harness/08_FALSIFICATION_MATRIX.md",
+  "items": [
+    {"id": "F-01", "failure": "detector silent at this sample", "falsifier": "flagged share = 0", "instrument": "per-document warnings", "verdict": "REJECTED_SILENT"},
+    {"id": "F-02", "failure": "detector saturates", "falsifier": "flagged share >= 0.90", "instrument": "per-document warnings", "verdict": "REJECTED_SATURATED"},
+    {"id": "F-03", "failure": "length is the driver", "falsifier": "abs(r) warnings vs sentences > 0.90", "instrument": "per-document counts", "verdict": "rejected"},
+    {"id": "F-04", "failure": "duplicate of the short rule", "falsifier": "every flagged doc also caught by the short rule", "instrument": "side-by-side count", "verdict": "rejected"},
+    {"id": "F-05", "failure": "invalid labels", "falsifier": "manual precision < 0.60", "instrument": "audit sample fixed seed", "verdict": "INVALID"},
+    {"id": "F-06", "failure": "no eligible text", "falsifier": "eligible documents = 0", "instrument": "sample rule", "verdict": "NO_ELIGIBLE_DOCS"},
+    {"id": "F-07", "failure": "order blindness", "falsifier": "marginal axes identical across re-orderings", "instrument": "written-stratum panel four orders", "verdict": "discourse layer decides"},
+    {"id": "F-08", "failure": "over-correction", "falsifier": "genre-matched human control flagged on its own stratum", "instrument": "control fixture", "verdict": "band error"},
+    {"id": "F-09", "failure": "stratum mismatch", "falsifier": "control from another genre flagged", "instrument": "cross-genre control", "verdict": "not a refutation"},
+    {"id": "F-10", "failure": "domain leak", "falsifier": "spoken text scored against written baseline", "instrument": "domain guard", "verdict": "blocked"},
+    {"id": "F-11", "failure": "format artefact", "falsifier": "verdict flips between csv and json", "instrument": "sensitivity sweep", "verdict": "artefact"},
+    {"id": "F-12", "failure": "language detection", "falsifier": "mixed for a mostly-Hangul text", "instrument": "detectLanguage", "verdict": "language claim void"},
+    {"id": "F-13", "failure": "synthetic rows steer verdict", "falsifier": "any synthetic row counted as evidence", "instrument": "provenance flag", "verdict": "excluded"},
+    {"id": "F-14", "failure": "composite score appears", "falsifier": "any output object has a score key", "instrument": "output audit", "verdict": "reject the object"}
+  ]
+}
