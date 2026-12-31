@@ -1,0 +1,21 @@
+{
+  "schema": "ksgt.harness.gates.v1",
+  "source": "data/baselines/nikl_gz_prose_20261231.json; docs/nikl-human-prose-baseline-20261231.md; docs/prose-audit-gate-20261231.md",
+  "axes": {"cv_chars": 0.8189, "cv_eojeol": 0.8187, "le8_share": 0.25799, "le16_share": 0.58649, "ending_entropy_bits": 1.03925, "da_share": 0.81016},
+  "bands": [
+    {"label": "STRONG_LOW", "upper_lt": 0.5},
+    {"label": "LOW", "upper_lt": 0.8},
+    {"label": "IN_RANGE", "upper_le": 1.25},
+    {"label": "HIGH", "upper_le": 1.6},
+    {"label": "STRONG_HIGH", "upper_gt": 1.6}
+  ],
+  "da_cuts": {"strong_high": 1.1, "high": 1.0, "low": 0.7},
+  "min_sentences": 5,
+  "default_stratum": "written",
+  "strata": ["global", "written", "newspaper", "csv", "json", "2020", "2021", "2022", "2023", "2024", "2025", "unknown"],
+  "unavailable_strata": ["spoken"],
+  "format_ratios_json_over_csv": {"cv_chars": 0.7763, "cv_eojeol": 0.7542, "le8_share": 1.4177, "le16_share": 1.942, "ending_entropy_bits": 0.8635, "da_share": 1.0793},
+  "genre_ratios_newspaper_over_written": {"cv_chars": 0.562, "cv_eojeol": 0.571, "le8_share": 0.503, "le16_share": 0.761, "ending_entropy_bits": 0.4425, "da_share": 1.473},
+  "review_cells": ["PASS_BOTH", "MARGINAL_ONLY", "DISCOURSE_ONLY", "BOTH_FLAGGED", "NOT_APPLICABLE"],
+  "no_composite_score": true
+}
