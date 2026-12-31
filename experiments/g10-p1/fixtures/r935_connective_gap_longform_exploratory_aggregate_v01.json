@@ -1,0 +1,96 @@
+{
+ "schema": "ksgt.r935.connective-gap-longform-eval.v1",
+ "newModelCalls": 0,
+ "rawTextIncluded": false,
+ "thresholds": {
+  "minProseParagraphs": 5,
+  "minHangulPerParagraph": 40,
+  "silentWarnedShare": 0,
+  "saturatedWarnedShare": 0.9,
+  "lengthProxyAbsR": 0.9,
+  "fragmentSaturatedMedianShare": 0.5,
+  "fragmentDuplicateMedianJaccard": 0.9,
+  "auditSampleSize": 30,
+  "auditSeed": 935,
+  "auditMinPrecision": 0.6
+ },
+ "docCount": 1,
+ "totalSentences": 57,
+ "connective": {
+  "warnedDocCount": 0,
+  "warnedShare": 0,
+  "shortRuleWarnedDocCount": 0,
+  "addedByR931Count": 0,
+  "pearsonWarningsVsSentences": null,
+  "meanWarningsPer100Sentences": 0,
+  "F1_silent": true,
+  "F2_saturated": false,
+  "F3_lengthProxy": false,
+  "F4_shortRuleDuplicate": false,
+  "verdict": "REJECTED_SILENT"
+ },
+ "fragment": {
+  "totalFragments": 1,
+  "docsWithFragment": 1,
+  "medianShare": 0.0175,
+  "medianJaccardWithLengthTop20": 0.0476,
+  "inQuoteTotal": 0,
+  "inversionTotal": 0,
+  "G1_silent": false,
+  "G2_saturated": false,
+  "G3_duplicate": false,
+  "V1_audit": {
+   "labeled": 1,
+   "fragment": 0,
+   "artifact": 1,
+   "precision": 0,
+   "invalid": true,
+   "rater": "AUTHOR_SINGLE_UNBLINDED"
+  },
+  "verdict": "INVALID"
+ },
+ "docs": [
+  {
+   "id": "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md",
+   "textSha256": "bb59ab75753ae207323b611c752f4ae01a99bf5dca597752fc7569cd9a91ecb1",
+   "paragraphCount": 14,
+   "proseParagraphs": 13,
+   "sentenceCount": 57,
+   "totalTokens": 863,
+   "connective": {
+    "distinctConnectives": 0,
+    "warningCount": 0,
+    "warnings": [],
+    "warnedR931": false,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": null,
+    "transitionDiversity": null,
+    "warningsPer100Sentences": 0
+   },
+   "fragment": {
+    "count": 1,
+    "share": 0.0175,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 1,
+    "densityPer1000": 1.16,
+    "jaccardWithLengthTop20": 0.0476,
+    "hapaxSentenceShare": 0.9649
+   }
+  }
+ ],
+ "options": {
+  "langRule": "hangul-majority",
+  "maskInlineCode": true,
+  "exploratory": true
+ },
+ "candidateFiles": 103,
+ "skipped": {
+  "NOT_KO": 97,
+  "TOO_FEW_PARAGRAPHS": 5,
+  "EMPTY": 0
+ },
+ "auditSampleKeys": [
+  "experiments/g10-p1/paper/KSGT_L01_L05_EXPERIMENTS_20261227.md#00000"
+ ]
+}
