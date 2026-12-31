@@ -401,6 +401,14 @@ class InvalidSamplesTests(unittest.TestCase):
         doc["privacy"]["central_directory_only"] = False
         self._check("inbox_zip_audit", doc, "central_directory_only must be true")
 
+    def test_real_nikl_gz_prose_scan_receipt_validates(self):
+        receipts = Path(__file__).resolve().parents[1] / "data" / "baselines" / "receipts"
+        for name in ("KSGT_NIKL_GZ_PROSE_SCAN_20261231T030805Z.json",
+                     "KSGT_NIKL_SQLITE_CENSUS_20261231T025322Z.json"):
+            with self.subTest(name=name):
+                res = vsr.validate_file(receipts / name)
+                self.assertTrue(res["ok"], res["errors"])
+
     def test_nikl_stats_scan_requires_privacy_false(self):
         doc = nikl_stats_scan()
         doc["privacy"]["raw_text_included"] = True
@@ -420,6 +428,44 @@ class InvalidSamplesTests(unittest.TestCase):
         doc = nikl_sqlite_census()
         doc["read_only"]["uri_params"] = "mode=rw"
         self._check("nikl_sqlite_census", doc, "must start with 'mode=ro'")
+
+    def test_nikl_gz_prose_scan_complete_requires_documents(self):
+        doc = nikl_gz_prose_scan()
+        doc["totals"]["documents"] = 0
+        self._check("nikl_gz_prose_scan", doc, "complete=true requires totals.documents > 0")
+
+    def test_nikl_gz_prose_scan_ending_counts_must_sum(self):
+        doc = nikl_gz_prose_scan()
+        doc["sentence_endings"]["counts"]["DA"] = 9
+        self._check("nikl_gz_prose_scan", doc, "counts must sum to totals.sentences")
+
+    def test_nikl_gz_prose_scan_length_n_matches_sentences(self):
+        doc = nikl_gz_prose_scan()
+        doc["sentence_length_eojeol"]["n"] = 11
+        self._check("nikl_gz_prose_scan", doc, ".n must equal totals.sentences")
+
+    def test_nikl_gz_prose_scan_requires_read_only_zero_writes(self):
+        doc = nikl_gz_prose_scan()
+        doc["read_only"]["writes_to_inbox"] = 1
+        self._check("nikl_gz_prose_scan", doc, "writes_to_inbox must be 0")
+        doc = nikl_gz_prose_scan()
+        doc["read_only"]["inputs_unchanged"] = False
+        self._check("nikl_gz_prose_scan", doc, "inputs_unchanged must be true")
+
+    def test_nikl_gz_prose_scan_requires_privacy_false(self):
+        doc = nikl_gz_prose_scan()
+        doc["privacy"]["corpus_prose_included"] = True
+        self._check("nikl_gz_prose_scan", doc, "corpus_prose_included must be false")
+
+    def test_nikl_gz_prose_scan_files_scanned_le_selected(self):
+        doc = nikl_gz_prose_scan()
+        doc["inputs"]["files_scanned"] = 2
+        self._check("nikl_gz_prose_scan", doc, "files_scanned must not exceed")
+
+    def test_nikl_gz_prose_scan_requires_archives(self):
+        doc = nikl_gz_prose_scan()
+        doc["archives"] = []
+        self._check("nikl_gz_prose_scan", doc, "archives must be a non-empty list")
 
     def test_nan_rejected_by_loader(self):
         p = self.dir / f"KSGT_OLLAMA_BENCH_{TS}.json"
