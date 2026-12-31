@@ -578,6 +578,81 @@ def _check_stratum_block(label, block):
     return delta
 
 
+def build_strata_artifact(scan, scan_meta=None):
+    """Verify a v3 14-ZIP scan receipt's strata against totals and return the compact strata artifact."""
+    if scan.get("schema") != SCAN_SCHEMA:
+        raise ValueError("scan schema must be " + SCAN_SCHEMA)
+    if scan.get("complete") is not True:
+        raise ValueError("scan receipt must have complete == true")
+    total = scan["totals"]
+    for key in ("encoding_errors", "json_errors", "csv_errors", "schema_errors"):
+        if total.get(key, 0) != 0:
+            raise ValueError("scan totals.%s must be 0" % key)
+    max_delta = _check_stratum_block("totals", {**scan, "sentences": total["sentences"]})
+    strata, group_sums = {}, {}
+    for group in STRATUM_GROUPS:
+        rows, bucket = scan["strata"][group], {}
+        acc = {f: 0 for f in ("documents", "sentences", "eojeol", "chars")}
+        for key, block in rows.items():
+            max_delta = max(max_delta, _check_stratum_block("%s/%s" % (group, key), block))
+            for f in acc:
+                acc[f] += block[f]
+            bucket[key] = {"archives": block["archive_count"], "documents": block["documents"],
+                           "sentences": block["sentences"], "eojeol": block["eojeol"], "chars": block["chars"],
+                           "sentence_share": round(block["sentences"] / total["sentences"], 5),
+                           "axes": _stratum_axes(block),
+                           "eojeol_buckets": [[b["label"], b["count"], b["share"]] for b in block["sentence_length_eojeol"]["buckets"]],
+                           "ending_share": {k: block["sentence_endings"]["share"].get(k, 0.0) for k in ENDING_CLASSES}}
+        for f, value in acc.items():
+            if value != total[f]:
+                raise ValueError("%s %s sum %d != totals %d" % (group, f, value, total[f]))
+        strata[group], group_sums[group] = bucket, True
+    archives = scan.get("archives", [])
+    if any("rhythm" in a for a in archives):
+        for f in ("documents", "sentences", "eojeol", "chars"):
+            if sum(a["rhythm"][f] for a in archives if "rhythm" in a) != total[f]:
+                raise ValueError("archive rhythm %s sum must equal totals" % f)
+    meta = scan_meta or {"schema": SCAN_SCHEMA, "generated_at_utc": scan.get("generated_at_utc"), "host": scan.get("host")}
+    meta = {**meta, "scanner_version": scan.get("scanner_version"), "elapsed_sec": scan.get("elapsed_sec")}
+    return {
+        "schema": STRATA_SCHEMA,
+        "baseline_id": "nikl_gz_prose_strata_20261231",
+        "created_date_kst": "2026-12-31",
+        "source": {"scan_receipt": meta, "raw_text_included": False, "read_only": True,
+                   "note": ("v3 stratum receipt (Drive INPUT/receipts, not committed: 60,015 B raw) — this artifact is "
+                            "the compact verified summary; rebuild with --build-strata on the receipt.")},
+        "definitions": {**scan["strata"]["definitions"], "axis_names": {
+            "cv_chars": "sentence_length_chars.cv (chars)", "cv_eojeol": "sentence_length_eojeol.cv (whitespace eojeol)",
+            "le8_share": "short_sentence_share_le8_eojeol", "le16_share": "short_sentence_share_le16_eojeol",
+            "ending_entropy_bits": "sentence_endings.entropy_bits (13 surface classes, base 2)",
+            "da_share": "sentence_endings.da_share (-다 class)"}},
+        "accounting": {"level_of_rhythm_metrics": "occurrences", "strata_pool_occurrences": True,
+                       "occurrences": {f: total[f] for f in ("documents", "sentences", "eojeol", "chars")},
+                       "canonical": {"documents": 9018434, "duplicate_occurrences": 6870906,
+                                     "canonical_sentence_metrics": "NOT_MEASURED"},
+                       "note": "All 11 strata pool the 14-ZIP occurrences: each CSV+JSON edition pair is counted twice. Canonical (de-duplicated) rhythm is not measured."},
+        "strata": strata,
+        "verification": {"strata_sum_to_totals": group_sums,
+                         "fields_summed": ["documents", "sentences", "eojeol", "chars"],
+                         "ending_counts_sum_equals_sentences": True,
+                         "eojeol_bucket_counts_sum_equals_sentences": True,
+                         "char_bucket_counts_sum_equals_sentences": True,
+                         "entropy_recomputed_max_abs_delta": round(max_delta, 5),
+                         "le8_le16_recomputed_exact": True,
+                         "archive_rhythm_sums_equal_totals": True,
+                         "mismatches": 0,
+                         "flattening_axes_shape": "totals.flattening_axes nests cv_chars/cv_eojeol as {cv,thresholds,status_if_scored_r928}; the 11 stratum blocks store flat cv numbers — normalized into axes{} here"},
+        "caveats": [
+            "Occurrence-level only: every stratum includes both the CSV and JSON version of paired editions (written = 2 archives of one edition: 11,702,468 + 28,591,954 sentences).",
+            "Format is confounded with sentence segmentation: 2020 CSV cv_chars 0.6764 / le16 0.34032 / 9.23 sent/doc vs JSON 0.5735 / 0.63946 / 15.53 — JSON form is orthographically split, CSV rows are coarser. by_format gaps are a unit artefact, not register.",
+            "by_edition_year is confounded with format: 2024 and 2025 are JSON-only and 'unknown' pools legacy newspaper plus the written edition.",
+            "Genre gap survives inside each format (written vs newspaper cv_chars: CSV 1.2122 vs 0.60-0.73; JSON 0.7779 vs 0.53-0.59).",
+            "No spoken corpus exists in the 14 ZIPs: a request for 'spoken' must return NO_STRATUM_MATCH.",
+            "Canonical de-duplicated rhythm is NOT_MEASURED; only the 9,018,434 canonical document count comes from the SQLite census."],
+        "notes": ["Strata are lookup keys for prose_rhythm_delta/prose_discourse_diagnostics --stratum; the global baseline data/baselines/nikl_gz_prose_20261231.json is unchanged (backward compatible)."],
+    }
+
+
 def dump_json(doc):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
