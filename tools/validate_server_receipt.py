@@ -9,6 +9,7 @@ Supported receipt families (matched by file name prefix):
   KSGT_INBOX_ZIP_AUDIT_*.json   schema ksgt.inbox.zip-audit/v1
   KSGT_NIKL_STATS_SCAN_*.json   schema ksgt.nikl.stats-scan.v1
   KSGT_NIKL_SQLITE_CENSUS_*.json schema ksgt.nikl.sqlite-census.v1 (read-only SQLite census)
+  KSGT_NIKL_GZ_PROSE_SCAN_*.json schema ksgt.nikl.gz-prose-scan.v1 (read-only 14-ZIP prose scan)
 
 Every receipt is read-only, must be valid UTF-8 JSON (optional BOM accepted for
 PowerShell 5.1 output) <= 1,000,000 bytes, must not contain non-finite numbers
@@ -36,6 +37,7 @@ PREFIX_KIND = {
     "KSGT_INBOX_ZIP_AUDIT_": "inbox_zip_audit",
     "KSGT_NIKL_STATS_SCAN_": "nikl_stats_scan",
     "KSGT_NIKL_SQLITE_CENSUS_": "nikl_sqlite_census",
+    "KSGT_NIKL_GZ_PROSE_SCAN_": "nikl_gz_prose_scan",
 }
 
 SCHEMAS = {
@@ -44,6 +46,7 @@ SCHEMAS = {
     "inbox_zip_audit": "ksgt.inbox.zip-audit/v1",
     "nikl_stats_scan": "ksgt.nikl.stats-scan.v1",
     "nikl_sqlite_census": "ksgt.nikl.sqlite-census.v1",
+    "nikl_gz_prose_scan": "ksgt.nikl.gz-prose-scan.v1",
 }
 
 
@@ -81,7 +84,7 @@ def _nonempty_str(v) -> bool:
 def _doc_stamp(kind: str, doc: dict):
     if kind == "ollama_bench":
         return doc.get("ts")
-    if kind in ("nikl_stats_scan", "nikl_sqlite_census"):
+    if kind in ("nikl_stats_scan", "nikl_sqlite_census", "nikl_gz_prose_scan"):
         u = doc.get("generated_at_utc")
         if isinstance(u, str) and ISO_UTC_RE.match(u):
             return u.replace("-", "").replace(":", "")
@@ -94,7 +97,7 @@ def _check_common(kind: str, doc, filename):
     if not isinstance(doc, dict):
         return ["document root must be a JSON object"]
     stamp = _doc_stamp(kind, doc)
-    if kind in ("nikl_stats_scan", "nikl_sqlite_census"):
+    if kind in ("nikl_stats_scan", "nikl_sqlite_census", "nikl_gz_prose_scan"):
         if not isinstance(stamp, str) or not TS_RE.match(stamp):
             errs.append("generated_at_utc must be an ISO-8601 UTC timestamp")
     elif not (isinstance(stamp, str) and TS_RE.match(stamp)):
