@@ -418,3 +418,65 @@ def _cv_status(cv):
     if cv < R928_CV_WARN_BELOW:
         return "WARN"
     return "PASS"
+
+def prose_rhythm_delta(draft, baseline):
+    """Compare draft rhythm metrics with the NIKL baseline; per-axis bands in both directions."""
+    n = draft["n_sentences"]
+    scored = n >= MIN_SENTENCES
+    base, draft_axes, axes, flags = _baseline_axes(baseline), _draft_axes(draft), {}, []
+    for axis in AXIS_ORDER:
+        value, b = draft_axes[axis], base[axis]
+        ratio = round(value / b, 4) if b else 0.0
+        band = da_ratio_band(ratio) if axis == "da_share" else ratio_band(ratio)
+        direction = "NONE"
+        if axis == "da_share":
+            direction = "FLATTENING" if band in ("HIGH", "STRONG_HIGH") else "NONE"
+        elif band in ("STRONG_LOW", "LOW"):
+            direction = "FLATTENING"
+        elif band in ("HIGH", "STRONG_HIGH"):
+            direction = "OVER_CORRECTION"
+        if not scored:
+            direction = "NOT_SCORED"
+        axes[axis] = {"draft": value, "baseline": b, "delta": round(value - b, 5), "ratio": ratio,
+                      "band": band, "direction": direction}
+        if direction in ("FLATTENING", "OVER_CORRECTION"):
+            flags.append({"code": "%s_%s_%s" % (direction, axis.upper(), band), "axis": axis,
+                          "direction": direction, "band": band, "value": value, "baseline": b, "ratio": ratio})
+    r928 = {
+        "sentence_cv_eojeol": {"value": draft["sentence_length_eojeol"]["cv"], "warn_below": R928_CV_WARN_BELOW,
+                               "fail_below": R928_CV_FAIL_BELOW,
+                               "status": _cv_status(draft["sentence_length_eojeol"]["cv"]) if scored else "NOT_APPLICABLE"},
+        "short_share_le8_eojeol": {"value": draft["le8_share"], "warn_at_or_above": R928_SHORT_SHARE_WARN_AT_OR_ABOVE,
+                                   "status": ("WARN" if draft["le8_share"] >= R928_SHORT_SHARE_WARN_AT_OR_ABOVE else "PASS")
+                                   if scored else "NOT_APPLICABLE"},
+        "no_short_sentence": {"le8_count": draft["le8_count"],
+                              "status": ("WARN" if draft["le8_count"] == 0 else "PASS") if scored else "NOT_APPLICABLE"},
+    }
+    if not scored:
+        status = "NOT_APPLICABLE"
+    elif any(f["band"] in ("STRONG_LOW", "STRONG_HIGH") for f in flags):
+        status = "FAIL"
+    elif flags:
+        status = "WARN"
+    else:
+        status = "PASS"
+    return {
+        "schema": DELTA_SCHEMA,
+        "baseline_id": baseline.get("baseline_id"),
+        "baseline_schema": baseline.get("schema"),
+        "n_sentences": n,
+        "n_eojeol": draft["n_eojeol"],
+        "n_chars": draft["n_chars"],
+        "axes": axes,
+        "r928_axis_checks": r928,
+        "flags": flags,
+        "status": status,
+        "notes": [
+            "Per-axis deltas only; there is deliberately no single composite score (R9.28 design rule).",
+            "Bands: ratio < 0.50 STRONG_LOW, < 0.80 LOW, <= 1.25 IN_RANGE, <= 1.60 HIGH, above STRONG_HIGH; da_share uses 1.10/1.00/0.70 cut points and is never flagged below baseline (dialogue lowers it).",
+            "The baseline is occurrence-level NIKL prose (newspaper + written, 2026-12-31) with CSV+JSON duplicates; see baseline['accounting'].",
+            "A flag is a candidate for human review, never a quality verdict or a reader-preference claim.",
+            "R9.28 CV thresholds were fixed on word-token counts; this tool counts whitespace eojeol, so r928 checks are suggestive.",
+            "Scored only when n_sentences >= %d (R9.28 minSentencesForCv); below that, bands are shown for reference only." % MIN_SENTENCES,
+        ],
+    }
