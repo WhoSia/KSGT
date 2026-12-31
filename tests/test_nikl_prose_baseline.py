@@ -106,3 +106,83 @@ class MeasureTextTests(unittest.TestCase):
         self.assertEqual(metrics["n_sentences"], 0)
         self.assertEqual(metrics["le8_share"], 0.0)
 
+class BaselineArtifactTests(unittest.TestCase):
+    """The committed artifact must stay tied to the committed receipts and scan numbers."""
+
+    def test_committed_receipts_match_recorded_sha256_and_bytes(self):
+        base = _baseline()
+        for key, name in (("scan_receipt", SCAN_FILE), ("census_receipt", CENSUS_FILE)):
+            raw = (RECEIPTS / name).read_bytes()
+            self.assertEqual(base["source"][key]["sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(base["source"][key]["bytes"], len(raw))
+            self.assertEqual(base["source"][key]["file"], name)
+
+    def test_occurrence_and_canonical_accounting_stay_separate(self):
+        base = _baseline()
+        acc = base["accounting"]
+        self.assertEqual(acc["level_of_rhythm_metrics"], "occurrences")
+        self.assertEqual(acc["occurrences"]["documents"], 15_889_340)
+        self.assertEqual(acc["occurrences"]["sentences"], 265_083_122)
+        self.assertEqual(acc["canonical"]["documents"], 9_018_434)
+        self.assertEqual(acc["canonical"]["duplicate_occurrences"], 6_870_906)
+        self.assertEqual(acc["canonical"]["duplicate_share_of_occurrences"], 0.43242)
+        self.assertEqual(acc["canonical"]["canonical_share_of_occurrences"], 0.56758)
+        self.assertEqual(acc["reconciliation"]["canonical_sentence_metrics"], "NOT_MEASURED")
+        self.assertTrue(acc["reconciliation"]["scan_documents_equals_sqlite_occurrences"])
+        self.assertEqual(base["rhythm"]["level"], "occurrences")
+
+    def test_rhythm_numbers_match_source_scan_receipt(self):
+        base, scan = _baseline(), npb.load_json(RECEIPTS / SCAN_FILE)
+        r = base["rhythm"]
+        self.assertEqual(r["sentence_length_chars"]["cv"], scan["sentence_length_chars"]["cv"])
+        self.assertEqual(r["sentence_length_eojeol"]["cv"], scan["sentence_length_eojeol"]["cv"])
+        self.assertEqual(r["short_sentence_share_le8_eojeol"], 0.25799)
+        self.assertEqual(r["short_sentence_share_le16_eojeol"], 0.58649)
+        counts = r["ending_counts"]
+        self.assertEqual(sum(counts.values()), scan["totals"]["sentences"])
+        self.assertEqual(r["da_share"], round(counts["DA"] / scan["totals"]["sentences"], 5))
+        total = sum(counts.values())
+        expected = -sum(c / total * math.log2(c / total) for c in counts.values() if c)
+        self.assertAlmostEqual(r["ending_entropy_bits"], expected, places=5)
+        self.assertEqual(list(r["ending_share"]), list(npb.ENDING_CLASSES))
+
+    def test_genre_and_format_volume_strata(self):
+        base, scan = _baseline(), npb.load_json(RECEIPTS / SCAN_FILE)
+        strata, totals = base["strata"], scan["totals"]
+        self.assertEqual(len(strata["by_archive"]), 14)
+        for bucket in ("by_genre", "by_format"):
+            self.assertEqual(sum(g["documents"] for g in strata[bucket].values()), totals["documents"])
+            self.assertEqual(sum(g["sentences"] for g in strata[bucket].values()), totals["sentences"])
+        self.assertEqual(strata["by_genre"]["written"]["sentence_share"], 0.15201)
+        self.assertEqual(strata["by_genre"]["newspaper"]["archives"], 12)
+        self.assertEqual(strata["by_format"]["csv"]["archives"], 6)
+        self.assertEqual((strata["paired_editions"], strata["single_format_editions"]), (6, 2))
+        self.assertEqual(strata["pair_max_unique_documents"], 9_031_599)
+        self.assertEqual(strata["rhythm_metrics_by_stratum"], "NOT_AVAILABLE_IN_SOURCE_RECEIPT")
+        for row in strata["by_archive"]:
+            self.assertGreater(row["documents"], 0)
+            self.assertGreater(row["sentences"], 0)
+
+    def test_census_features_crosscheck_and_anomalies(self):
+        base = _baseline()
+        cc = base["census_features_crosscheck"]
+        self.assertEqual(cc["characters_census_minus_scan"], 84_952_877)
+        self.assertEqual(cc["characters_relative_delta"], 0.00414)
+        self.assertEqual(cc["sentences_census_minus_scan"], 74_043_936)
+        self.assertEqual(cc["sentences_relative_delta"], 0.27932)
+        self.assertEqual(cc["da_share_census_minus_scan"], 0.03399)
+        self.assertEqual(cc["html_unit_share"], 0.115219)
+        an = base["data_anomalies"]
+        self.assertEqual((an["main_year_span"], an["pre_2008_occurrences"]), ("2008-2025", 20_904))
+        self.assertEqual(an["pre_2008_by_year"]["1902"], 2)
+        self.assertIs(base["source"]["raw_text_included"], False)
+        self.assertEqual(base["schema"], npb.BASELINE_SCHEMA)
+
+    def test_r928_thresholds_expressed_as_baseline_ratios(self):
+        r = _baseline()["rhythm"]
+        rel = r["r928_relative_thresholds"]
+        self.assertEqual(rel["cv_warn_below_ratio_of_baseline"], round(0.35 / r["sentence_length_eojeol"]["cv"], 3))
+        self.assertEqual(rel["cv_fail_below_ratio_of_baseline"], round(0.25 / r["sentence_length_eojeol"]["cv"], 3))
+        self.assertEqual(rel["short_share_warn_at_or_above_ratio_of_baseline"],
+                         round(0.45 / r["short_sentence_share_le8_eojeol"], 3))
+
