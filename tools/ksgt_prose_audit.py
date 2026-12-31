@@ -63,6 +63,7 @@ def load_global(path=None):
 
 def resolve_baseline(stratum, strata_doc=None, global_path=None):
     """Return (baseline view, baseline info) for 'global' or one stratum name."""
+    npb.require_prose_domain(stratum=stratum)
     wanted = stratum or DEFAULT_STRATUM
     if wanted == GLOBAL_LABEL:
         base = load_global(global_path)
@@ -143,12 +144,15 @@ def _audit_measured(measure, records, base, info, stratum_caveats=None):
     }
 
 
-def audit_text(text, stratum=DEFAULT_STRATUM, strata_doc=None, global_path=None, mask_markdown=True):
+def audit_text(text, stratum=DEFAULT_STRATUM, strata_doc=None, global_path=None, mask_markdown=True, *, input_domain=None):
     """Run the unified gate on one text under one stratum (default: written)."""
+    npb.require_prose_domain(input_domain, stratum)
     base, info = resolve_baseline(stratum, strata_doc, global_path)
     measure = npb.measure_text(text, mask_markdown=mask_markdown)
     records = pdd.sentence_records(text, mask_markdown=mask_markdown)
     doc = _audit_measured(measure, records, base, info)
+    doc["input_domain"] = input_domain
+    doc["input_domain_status"] = "DECLARED" if input_domain else "UNDECLARED_NOT_INFERRED"
     if info["group"] == GLOBAL_LABEL:
         doc["notes"].append("Baseline is the global occurrence-level NIKL baseline (newspaper + written pooled).")
     else:
@@ -191,8 +195,9 @@ def _baseline_axis_ratio(strata_doc, group, key_a, key_b):
     return {axis: round(b[axis] / a[axis], 4) if a[axis] else None for axis in npb.AXIS_ORDER}
 
 
-def audit_sensitivity(text, strata_doc=None, global_path=None, mask_markdown=True):
+def audit_sensitivity(text, strata_doc=None, global_path=None, mask_markdown=True, *, input_domain=None):
     """Run the unified gate under the global baseline and all 11 strata; add confound blocks."""
+    npb.require_prose_domain(input_domain)
     strata_doc = strata_doc if strata_doc is not None else npb.load_strata()
     measure = npb.measure_text(text, mask_markdown=mask_markdown)
     records = pdd.sentence_records(text, mask_markdown=mask_markdown)
@@ -227,6 +232,8 @@ def audit_sensitivity(text, strata_doc=None, global_path=None, mask_markdown=Tru
         "newspaper 0.74; endings 1.89 vs 0.84 bits); a draft valid for one genre is flagged by the other.")
     return {
         "schema": SENSITIVITY_SCHEMA,
+        "input_domain": input_domain,
+        "input_domain_status": "DECLARED" if input_domain else "UNDECLARED_NOT_INFERRED",
         "n_sentences": measure["n_sentences"],
         "n_eojeol": measure["n_eojeol"],
         "n_chars": measure["n_chars"],
@@ -320,6 +327,8 @@ def main(argv=None):
     parser.add_argument("--text", required=True, help="Korean draft file to audit")
     parser.add_argument("--stratum", default=DEFAULT_STRATUM,
                         help="baseline stratum: written (default), global, newspaper, csv, json, 2020..2025, unknown, or group:key")
+    parser.add_argument("--input-domain", choices=npb.INPUT_DOMAINS,
+                        help="declare input register; spoken/dialogue comparisons are blocked")
     parser.add_argument("--sensitivity", action="store_true",
                         help="run global + all 11 strata and emit the stratum/format-confound sensitivity document")
     parser.add_argument("--strata", default=str(npb.DEFAULT_STRATA), help="strata artifact JSON (default: committed artifact)")
@@ -329,13 +338,14 @@ def main(argv=None):
                         help="do not blank Markdown structure lines before measuring")
     args = parser.parse_args(argv)
     try:
+        npb.require_prose_domain(args.input_domain, args.stratum)
         text = Path(args.text).read_text(encoding="utf-8-sig")
         mask = not args.no_markdown_mask
         strata_doc = npb.load_strata(args.strata)
         if args.sensitivity:
-            doc = audit_sensitivity(text, strata_doc, args.baseline, mask_markdown=mask)
+            doc = audit_sensitivity(text, strata_doc, args.baseline, mask_markdown=mask, input_domain=args.input_domain)
         else:
-            doc = audit_text(text, args.stratum, strata_doc, args.baseline, mask_markdown=mask)
+            doc = audit_text(text, args.stratum, strata_doc, args.baseline, mask_markdown=mask, input_domain=args.input_domain)
         out = npb.dump_json(doc)
     except (OSError, ValueError, KeyError) as exc:
         print("error: %s" % exc, file=sys.stderr)
