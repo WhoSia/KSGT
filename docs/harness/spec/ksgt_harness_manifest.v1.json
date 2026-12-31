@@ -1,0 +1,26 @@
+{
+  "schema": "ksgt.harness.manifest.v1",
+  "version": "1.0.0",
+  "date": "2027-01-01",
+  "base_commit": "682962f5935d813676079a2889180d03c4a84f93",
+  "authority": "AGENTS.md binds; docs/harness explains; spec/*.json is the machine canon for ids",
+  "id_pattern": "^(DP|NG|AP|P|I|Q|F|L-ARC)-[0-9]{2}$",
+  "evidence_labels": ["FACT", "INFERENCE", "UNVERIFIED"],
+  "modules": [
+    "docs/harness/README.md",
+    "docs/harness/00_AUTHORITY_AND_READING_ORDER.md",
+    "docs/harness/01_ESSENCE.md",
+    "docs/harness/02_DESIGN_PRINCIPLES.md",
+    "docs/harness/03_DOUBLE_BOUNDARY.md",
+    "docs/harness/04_CONFOUND_GUARDS.md",
+    "docs/harness/05_ANTI_PATTERNS.md",
+    "docs/harness/06_CHECKLISTS.md",
+    "docs/harness/07_EXPERIMENT_PROTOCOL.md",
+    "docs/harness/08_FALSIFICATION_MATRIX.md",
+    "docs/harness/09_ARCHIVE_LESSONS.md",
+    "docs/harness/10_MAINTENANCE.md"
+  ],
+  "spec_files": ["docs/harness/spec/ksgt_harness_rules.v1.json", "docs/harness/spec/ksgt_harness_anti_patterns.v1.json", "docs/harness/spec/ksgt_harness_checklists.v1.json", "docs/harness/spec/ksgt_harness_falsifiers.v1.json", "docs/harness/spec/ksgt_harness_gates.v1.json"],
+  "guards": {"python": "tools/ksgt_harness_guard.py", "node": "experiments/g10-p1/ksgt_harness_guard_v01.cjs"},
+  "invariants": ["ids are unique across all spec files", "every id appears on its module page", "every manifest path exists and every docs/harness markdown is listed", "no spec or guard output carries a composite score key", "gate bands stay ordered and the default stratum stays written"]
+}
