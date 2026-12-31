@@ -1,0 +1,12 @@
+{
+ "lab": "KSGT",
+ "venue_fit": "none",
+ "novelty_vs_prior": "none",
+ "falsifiable_claim": "On a real >=5-paragraph or shorts-script Korean sample, r931 warns on some but under 90% of documents, its warning count is not a length proxy (|r| <= 0.90 with sentence count), and it flags at least one document the short slop_gate rule misses; the r933 fragment family fires with audited precision >= 0.60 and median Jaccard < 0.90 with the length top-20% family.",
+ "negative_result_value": "none (untested on real data: the only eligible in-repo Korean long-form document was 1; r931 was silent there and all 8 fragment hits were sentence-split artifacts from inline file names)",
+ "repro_bundle_ready": false,
+ "repro_missing": ["sample_corpus", "env_lock"],
+ "escalate_to_paper": false,
+ "next_gate": "none",
+ "stop_triggers": ["repro_missing_core"]
+}
