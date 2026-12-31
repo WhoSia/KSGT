@@ -1,0 +1,49 @@
+{
+  "schema": "ksgt.nikl.human-prose-baseline-strata.v1",
+  "baseline_id": "nikl_gz_prose_strata_20261231",
+  "created_date_kst": "2026-12-31",
+  "source": {
+    "scan_receipt": {
+      "file": "KSGT_NIKL_GZ_PROSE_SCAN_20261231T063203Z.json",
+      "bytes": 60015,
+      "sha256": "b37473d0055f50eb4849400c3918325edfe740c9f1ea77a4c9d94df0f577e851",
+      "schema": "ksgt.nikl.gz-prose-scan.v1",
+      "generated_at_utc": "2026-12-31T06:32:03Z",
+      "host": "BOOK-DCFR8U3IME",
+      "scanner_version": "v3",
+      "elapsed_sec": 3781.2
+    },
+    "raw_text_included": false,
+    "read_only": true,
+    "note": "v3 stratum receipt (Drive INPUT/receipts, not committed: 60,015 B raw) — this artifact is the compact verified summary; rebuild with --build-strata on the receipt."
+  },
+  "definitions": {
+    "genre": "archive file name contains NEWSPAPER -> newspaper; contains WRITTEN -> written; else other",
+    "format": "archive file name contains CSV -> csv; else json (NIKL_NEWSPAPER_2025_v1.1.zip has no format token and is counted json, matching the Q210 baseline split 6 csv / 8 json)",
+    "edition_year": "first 20xx year token in the archive file name; 'unknown' when absent",
+    "pooling": "each stratum pools the per-archive accumulators of its completed archives; same definitions as the total block",
+    "axis_names": {
+      "cv_chars": "sentence_length_chars.cv (chars)",
+      "cv_eojeol": "sentence_length_eojeol.cv (whitespace eojeol)",
+      "le8_share": "short_sentence_share_le8_eojeol",
+      "le16_share": "short_sentence_share_le16_eojeol",
+      "ending_entropy_bits": "sentence_endings.entropy_bits (13 surface classes, base 2)",
+      "da_share": "sentence_endings.da_share (-다 class)"
+    }
+  },
+  "accounting": {
+    "level_of_rhythm_metrics": "occurrences",
+    "strata_pool_occurrences": true,
+    "occurrences": {
+      "documents": 15889340,
+      "sentences": 265083122,
+      "eojeol": 4685845266,
+      "chars": 20519681256
+    },
+    "canonical": {
+      "documents": 9018434,
+      "duplicate_occurrences": 6870906,
+      "canonical_sentence_metrics": "NOT_MEASURED"
+    },
+    "note": "All 11 strata pool the 14-ZIP occurrences: each CSV+JSON edition pair is counted twice. Canonical (de-duplicated) rhythm is not measured."
+  },
