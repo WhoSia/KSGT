@@ -258,3 +258,38 @@ def _entropy_of(endings):
     return npb.ending_entropy_bits({k: v / n for k, v in counts.items()})
 
 
+def dialogue_split(records):
+    """Quoted vs narration ending entropy (quote-mark surface proxy, no baseline, no flags)."""
+    quoted = [r["ending"] for r in records if r["quoted"]]
+    narration = [r["ending"] for r in records if not r["quoted"]]
+    n = len(records)
+    return {
+        "quoted_sentence_share": round(len(quoted) / n, 5) if n else 0.0,
+        "n_quoted": len(quoted), "n_narration": len(narration),
+        "dialogue_ending_entropy_bits": _entropy_of(quoted),
+        "narration_ending_entropy_bits": _entropy_of(narration),
+        "dialogue_da_share": round(quoted.count("DA") / len(quoted), 5) if quoted else None,
+        "narration_da_share": round(narration.count("DA") / len(narration), 5) if narration else None,
+        "baseline_status": "NOT_AVAILABLE_IN_SOURCE_RECEIPT",
+        "note": ("Quoted sentences are a surface proxy for direct speech (quote marks only; free indirect "
+                 "discourse is not detected). The NIKL receipt has no quote stratification, so this block "
+                 "is descriptive and raises no flags."),
+    }
+
+
+def question_surface(records, baseline):
+    """Question-mark / KKA+NYA share against the measured NIKL share; never flagged."""
+    n = len(records)
+    share = round(sum(1 for r in records if r["question"]) / n, 5) if n else 0.0
+    ending_share = baseline["rhythm"]["ending_share"]
+    base = round(ending_share.get("KKA", 0.0) + ending_share.get("NYA", 0.0), 5)
+    return {"question_sentence_share": share,
+            "question_ending_share_kka_nya": round(
+                sum(1 for r in records if r["ending"] in QUESTION_ENDING_CLASSES) / n, 5) if n else 0.0,
+            "baseline_kka_nya_share": base,
+            "ratio_to_baseline": round(share / base, 4) if base else None,
+            "direction": "NONE",
+            "note": ("Surface question proxy only (KKA/NYA ending or a final question mark); it is not a "
+                     "measure of an information gap. Dialogue legitimately raises it, so it never flags.")}
+
+
