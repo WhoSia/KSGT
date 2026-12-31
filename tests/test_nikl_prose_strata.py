@@ -144,3 +144,75 @@ class ArtifactIntegrityTests(unittest.TestCase):
         self.assertIn("NOT_MEASURED", caveats)
 
 
+class StratumResolutionTests(unittest.TestCase):
+    def test_resolve_bare_prefixed_and_no_stratum_match(self):
+        doc = _artifact()
+        for name, matched in (("written", "by_genre:written"), ("newspaper", "by_genre:newspaper"),
+                              ("csv", "by_format:csv"), ("json", "by_format:json"),
+                              ("2025", "by_edition_year:2025"), ("unknown", "by_edition_year:unknown"),
+                              ("by_genre:written", "by_genre:written")):
+            with self.subTest(name=name):
+                self.assertEqual(npb.resolve_stratum(doc, name)["matched"], matched)
+        for bad in ("spoken", "", "by_genre:spoken", "by_format:written", "2019"):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError) as ctx:
+                    npb.resolve_stratum(doc, bad)
+                self.assertIn("NO_STRATUM_MATCH", str(ctx.exception))
+
+    def test_stratum_baseline_view_is_shaped_like_the_global_baseline(self):
+        view = npb.stratum_baseline(_artifact(), "written")
+        self.assertEqual(view["schema"], npb.BASELINE_SCHEMA)
+        self.assertEqual(view["baseline_id"], "nikl_gz_prose_strata_20261231:by_genre:written")
+        self.assertEqual(view["stratum"]["matched"], "by_genre:written")
+        self.assertEqual((view["stratum"]["documents"], view["stratum"]["sentences"]), (20101, 40294422))
+        self.assertEqual(view["stratum"]["source_receipt_sha256"], SOURCE_SHA256)
+        r = view["rhythm"]
+        self.assertEqual(r["sentence_length_eojeol"]["cv"], 1.2874)
+        self.assertEqual([b[0] for b in r["sentence_length_eojeol"]["buckets"]],
+                         ["0-4", "5-8", "9-16", "17-24", "25-32", "33-48", "49+"])
+
+    def test_written_like_draft_passes_written_baseline_but_global_flags_overcorrection(self):
+        written = npb.stratum_baseline(_artifact(), "written")
+        draft_axes = {"cv_chars": written["rhythm"]["sentence_length_chars"]["cv"],
+                      "cv_eojeol": written["rhythm"]["sentence_length_eojeol"]["cv"],
+                      "le8_share": written["rhythm"]["short_sentence_share_le8_eojeol"],
+                      "le16_share": written["rhythm"]["short_sentence_share_le16_eojeol"],
+                      "ending_entropy_bits": written["rhythm"]["ending_entropy_bits"],
+                      "da_share": written["rhythm"]["da_share"]}
+        draft = _draft_from_axes(draft_axes)
+        global_delta = npb.prose_rhythm_delta(draft, npb.load_json(GLOBAL))
+        written_delta = npb.prose_rhythm_delta(draft, written)
+        self.assertEqual(global_delta["status"], "FAIL")
+        self.assertIn("OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", [f["code"] for f in global_delta["flags"]])
+        self.assertEqual((written_delta["status"], written_delta["flags"]), ("PASS", []))
+        self.assertEqual(written_delta["stratum"]["matched"], "by_genre:written")
+        self.assertNotIn("stratum", global_delta)
+
+    def test_global_like_draft_is_flagged_against_the_written_baseline(self):
+        written = npb.stratum_baseline(_artifact(), "written")
+        rhythm = npb.load_json(GLOBAL)["rhythm"]
+        draft = _draft_from_axes({"cv_chars": rhythm["sentence_length_chars"]["cv"],
+                                  "cv_eojeol": rhythm["sentence_length_eojeol"]["cv"],
+                                  "le8_share": rhythm["short_sentence_share_le8_eojeol"],
+                                  "le16_share": rhythm["short_sentence_share_le16_eojeol"],
+                                  "ending_entropy_bits": rhythm["ending_entropy_bits"], "da_share": rhythm["da_share"]})
+        delta = npb.prose_rhythm_delta(draft, written)
+        codes = {f["code"] for f in delta["flags"]}
+        self.assertEqual(delta["status"], "FAIL")
+        self.assertIn("FLATTENING_CV_EOJEOL_LOW", codes)
+        self.assertIn("FLATTENING_ENDING_ENTROPY_BITS_LOW", codes)
+        self.assertIn("FLATTENING_DA_SHARE_STRONG_HIGH", codes)
+
+    def test_histogram_uses_the_stratum_macro_shares_not_the_global_average(self):
+        written = npb.stratum_baseline(_artifact(), "written")
+        eojeol = [4, 5, 6, 7, 8, 4, 5, 6, 7, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21, 22]
+        records = [{"chars": e * 4, "eojeol": e, "ending": ("DA", "YO", "NIDA")[i % 3], "quoted": False,
+                    "question": False} for i, e in enumerate(eojeol)]
+        hist = pdd.band_histogram(records)
+        self.assertEqual(pdd.baseline_macro_shares(written)["S"], 0.44596)
+        global_flags = [f["code"] for f in pdd.histogram_delta(hist, npb.load_json(GLOBAL))["flags"]]
+        written_flags = [f["code"] for f in pdd.histogram_delta(hist, written)["flags"]]
+        self.assertIn("OVER_CORRECTION_BAND_HISTOGRAM_S_STRONG_HIGH", global_flags)
+        self.assertEqual(written_flags, [])
+
+
