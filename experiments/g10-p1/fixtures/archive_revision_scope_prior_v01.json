@@ -1,0 +1,15 @@
+{
+  "schema": "ksgt.archive.revision-scope-prior.v1",
+  "date_in_archive": "2026-09-19",
+  "source_file": "CHAT ARCHIVE (짬처리)/2026-09-19__PEA-Scope 6.md",
+  "source_lines": [4938, 5335, 5350, 5351],
+  "programme": "RIGC-1 revision-intent compiler, positive-control donor",
+  "request_count": 54,
+  "scope_counts": {"local_cone_only": 46, "one_step_expansion": 6, "document_wide": 2},
+  "global_rewrite_not_justified": 52,
+  "row_level_certification": "HOLD",
+  "provenance": "aggregate recorded in the chat archive only; P23/P24 row packets were retired from the live repo and read from Git history",
+  "repo_counterpart_report": "experiments/g10-p1/paper/R9_30_REVISION_CONES_20261227.md",
+  "synthetic_only": false,
+  "new_model_calls": 0
+}
