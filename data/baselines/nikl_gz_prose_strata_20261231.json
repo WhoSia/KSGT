@@ -66,3 +66,36 @@
       "unknown": {"archives": 4, "documents": 7093118, "sentences": 151749740, "eojeol": 2619698122, "chars": 11381660918, "sentence_share": 0.57246, "axes": {"cv_chars": 0.9335, "cv_eojeol": 0.9291, "le8_share": 0.31027, "le16_share": 0.62164, "ending_entropy_bits": 1.30315, "da_share": 0.74647}, "eojeol_buckets": [["0-4", 17433871, 0.11489], ["5-8", 29649073, 0.19538], ["9-16", 47251478, 0.31138], ["17-24", 26385734, 0.17388], ["25-32", 13128657, 0.08652], ["33-48", 11045844, 0.07279], ["49+", 6855083, 0.04517]], "ending_share": {"DA": 0.74647, "OTHER": 0.16263, "NIDA": 0.03216, "YO": 0.02178, "EO_A": 0.0075, "KKA": 0.00845, "RA": 0.0054, "JI": 0.00419, "JA": 0.00405, "GO": 0.00328, "NE_GUN": 0.00229, "NYA": 0.0011, "EUM_M": 0.0007}}
     }
   },
+  "verification": {
+    "strata_sum_to_totals": {
+      "by_genre": true,
+      "by_format": true,
+      "by_edition_year": true
+    },
+    "fields_summed": [
+      "documents",
+      "sentences",
+      "eojeol",
+      "chars"
+    ],
+    "ending_counts_sum_equals_sentences": true,
+    "eojeol_bucket_counts_sum_equals_sentences": true,
+    "char_bucket_counts_sum_equals_sentences": true,
+    "entropy_recomputed_max_abs_delta": 0.0,
+    "le8_le16_recomputed_exact": true,
+    "archive_rhythm_sums_equal_totals": true,
+    "mismatches": 0,
+    "flattening_axes_shape": "totals.flattening_axes nests cv_chars/cv_eojeol as {cv,thresholds,status_if_scored_r928}; the 11 stratum blocks store flat cv numbers — normalized into axes{} here"
+  },
+  "caveats": [
+    "Occurrence-level only: every stratum includes both the CSV and JSON version of paired editions (written = 2 archives of one edition: 11,702,468 + 28,591,954 sentences).",
+    "Format is confounded with sentence segmentation: 2020 CSV cv_chars 0.6764 / le16 0.34032 / 9.23 sent/doc vs JSON 0.5735 / 0.63946 / 15.53 — JSON form is orthographically split, CSV rows are coarser. by_format gaps are a unit artefact, not register.",
+    "by_edition_year is confounded with format: 2024 and 2025 are JSON-only and 'unknown' pools legacy newspaper plus the written edition.",
+    "Genre gap survives inside each format (written vs newspaper cv_chars: CSV 1.2122 vs 0.60-0.73; JSON 0.7779 vs 0.53-0.59).",
+    "No spoken corpus exists in the 14 ZIPs: a request for 'spoken' must return NO_STRATUM_MATCH.",
+    "Canonical de-duplicated rhythm is NOT_MEASURED; only the 9,018,434 canonical document count comes from the SQLite census."
+  ],
+  "notes": [
+    "Strata are lookup keys for prose_rhythm_delta/prose_discourse_diagnostics --stratum; the global baseline data/baselines/nikl_gz_prose_20261231.json is unchanged (backward compatible)."
+  ]
+}
