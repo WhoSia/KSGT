@@ -15,8 +15,9 @@ rules, ratio bands and baseline artifact:
 * ``band_transition``  the S/M/L sequence, its 3x3 transition counts, and a z-score of the
                        same-band repeat count against an i.i.d. null built from the draft's
                        own macro-band shares (no NIKL transition matrix exists; order test).
-* ``ending_runs``      longest -다 run and the minimum ending entropy over sliding
-                       10-sentence windows (a local -다 wall; no NIKL windowed baseline).
+* ``ending_runs``      global maximal -다 runs (max, p95, consecutive-pair share,
+                       cross-paragraph pairs) and the minimum ending entropy over sliding
+                       10-sentence windows (no NIKL run or windowed baseline).
 * ``dialogue_split``   quoted vs narration ending entropy (surface quote-mark proxy; the
                        receipt has no quote stratification, so descriptive only).
 * ``question_surface`` question-mark / KKA+NYA share against the measured NIKL share;
@@ -85,7 +86,7 @@ def sentence_records(text, mask_markdown=True):
     """Per-sentence records with the same split and ending rules as measure_text (no text kept)."""
     src = npb.mask_non_prose(text) if mask_markdown else text.replace("\r\n", "\n").replace("\r", "\n")
     records = []
-    for paragraph in npb.PARAGRAPH_SPLIT_RE.split(src.strip()):
+    for paragraph_index, paragraph in enumerate(npb.PARAGRAPH_SPLIT_RE.split(src.strip())):
         for sentence in npb.split_sentences(" ".join(paragraph.split())):
             stripped = sentence.strip()
             if not stripped:
@@ -95,6 +96,7 @@ def sentence_records(text, mask_markdown=True):
                 "chars": len(stripped),
                 "eojeol": len(stripped.split()),
                 "ending": ending,
+                "paragraph_index": paragraph_index,
                 "quoted": bool(QUOTED_RE.search(stripped)),
                 "question": ending in QUESTION_ENDING_CLASSES or bool(QUESTION_END_RE.search(stripped)),
             })
@@ -209,16 +211,46 @@ def band_transition(records):
 
 
 def ending_runs(records):
-    """Longest -다 run plus the minimum ending entropy over sliding 10-sentence windows."""
+    """Maximal DA runs across the document; blank lines never reset a run."""
     n = len(records)
-    longest = cur = 0
+    lengths = []
+    cur = 0
     for record in records:
         if record["ending"] == "DA":
             cur += 1
-            longest = max(longest, cur)
-        else:
+        elif cur:
+            lengths.append(cur)
             cur = 0
-    base = {"longest_da_run": longest, "longest_da_run_share": round(longest / n, 5) if n else 0.0}
+    if cur:
+        lengths.append(cur)
+    longest = max(lengths, default=0)
+    # Nearest-rank p95 over positive maximal runs, including singletons.
+    p95 = sorted(lengths)[(95 * len(lengths) + 99) // 100 - 1] if lengths else None
+    pairs = max(n - 1, 0)
+    da_pairs = sum(length - 1 for length in lengths)
+    has_boundaries = all("paragraph_index" in r for r in records)
+    boundaries = cross_da = None
+    if has_boundaries:
+        cross = [(a, b) for a, b in zip(records, records[1:])
+                 if a["paragraph_index"] != b["paragraph_index"]]
+        boundaries = len(cross)
+        cross_da = sum(a["ending"] == b["ending"] == "DA" for a, b in cross)
+    base = {
+        "longest_da_run": longest,
+        "longest_da_run_share": round(longest / n, 5) if n else 0.0,
+        "n_da_runs": len(lengths),
+        "p95_da_run": p95,
+        "n_adjacent_pairs": pairs,
+        "n_da_consecutive_pairs": da_pairs,
+        "da_consecutive_pair_share": round(da_pairs / pairs, 5) if pairs else None,
+        "n_paragraph_boundary_pairs": boundaries,
+        "n_cross_paragraph_da_pairs": cross_da,
+        "run_baseline_status": "NOT_AVAILABLE_IN_SOURCE_RECEIPT",
+        "run_note": ("Document-global, not per paragraph; p95 nearest rank over maximal positive "
+                     "DA runs, including singletons. Consecutive share = DA→DA / all adjacent pairs. "
+                     "No run-only flags or calibrated threshold; null when denominator/run is absent "
+                     "or paragraph metadata is missing."),
+    }
     window = ENDING_WALL_WINDOW
     if n < window:
         return {**base, "window": window, "n_windows": 0, "windowed_entropy_min_bits": None,
