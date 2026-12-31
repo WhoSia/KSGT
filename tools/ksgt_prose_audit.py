@@ -78,3 +78,82 @@ def resolve_baseline(stratum, strata_doc=None, global_path=None):
     return view, info
 
 
+def classify(marginal_status, discourse_status):
+    """2x2 review cell for one marginal status and one discourse status."""
+    if "NOT_APPLICABLE" in (marginal_status, discourse_status):
+        return "NOT_APPLICABLE"
+    m, d = marginal_status in FLAGGED_STATUSES, discourse_status in FLAGGED_STATUSES
+    if m and d:
+        return "BOTH_FLAGGED"
+    if m:
+        return "MARGINAL_ONLY"
+    if d:
+        return "DISCOURSE_ONLY"
+    return "PASS_BOTH"
+
+
+def combined_status(marginal_status, discourse_status):
+    """Categorical gate status across both layers: any FAIL -> FAIL, any WARN -> WARN."""
+    if "NOT_APPLICABLE" in (marginal_status, discourse_status):
+        return "NOT_APPLICABLE"
+    if "FAIL" in (marginal_status, discourse_status):
+        return "FAIL"
+    if "WARN" in (marginal_status, discourse_status):
+        return "WARN"
+    return "PASS"
+
+
+def flag_codes(doc):
+    return [f["code"] for f in doc.get("flags", [])]
+
+
+def _audit_measured(measure, records, base, info, stratum_caveats=None):
+    """Assemble one audit document from already-measured draft numbers and a baseline."""
+    marginal = npb.prose_rhythm_delta(measure, base)
+    discourse = pdd.discourse_diagnostics(records, base)
+    ms, ds = marginal["status"], discourse["status"]
+    return {
+        "schema": AUDIT_SCHEMA,
+        "baseline": info,
+        "n_sentences": discourse["n_sentences"],
+        "n_eojeol": discourse["n_eojeol"],
+        "n_chars": discourse["n_chars"],
+        "marginal_status": ms,
+        "discourse_status": ds,
+        "combined_status": combined_status(ms, ds),
+        "classification": classify(ms, ds),
+        "marginal_flag_codes": flag_codes(marginal),
+        "discourse_flag_codes": flag_codes(discourse),
+        "marginal": marginal,
+        "discourse": discourse,
+        "stratum_caveats": list(stratum_caveats if stratum_caveats is not None else base.get("caveats", [])),
+        "evidence_labels": {
+            "baseline_numbers": "FACT (NIKL 14-ZIP occurrence-level scan, 2026-12-31 receipt)",
+            "draft_measures": "MEASURED (this draft, scanner-parity sentence and ending rules)",
+            "bands_and_windows": "REVIEW_CANDIDATE (fixed before results; no reader calibration)",
+            "order_and_window_checks": "UNVERIFIED_AGAINST_HUMAN (no NIKL transition or windowed baseline)",
+        },
+        "no_composite_score": True,
+        "notes": [
+            "Per-layer verdicts only; there is deliberately no single composite score (R9.28 design rule).",
+            "classification cells: PASS_BOTH / MARGINAL_ONLY / DISCOURSE_ONLY / BOTH_FLAGGED / NOT_APPLICABLE.",
+            "DISCOURSE_ONLY means the six marginal axes sit inside the bands while sentence ORDER still flags; MARGINAL_ONLY means a band deviation without an order flag.",
+            "Default stratum is written (the scan is 84.8% newspaper sentences); use --sensitivity to see how the same draft scores under other strata.",
+        ],
+    }
+
+
+def audit_text(text, stratum=DEFAULT_STRATUM, strata_doc=None, global_path=None, mask_markdown=True):
+    """Run the unified gate on one text under one stratum (default: written)."""
+    base, info = resolve_baseline(stratum, strata_doc, global_path)
+    measure = npb.measure_text(text, mask_markdown=mask_markdown)
+    records = pdd.sentence_records(text, mask_markdown=mask_markdown)
+    doc = _audit_measured(measure, records, base, info)
+    if info["group"] == GLOBAL_LABEL:
+        doc["notes"].append("Baseline is the global occurrence-level NIKL baseline (newspaper + written pooled).")
+    else:
+        doc["notes"].append("Baseline is the %s stratum (%s documents, %s sentences, occurrence-level)."
+                            % (info["matched"], info["documents"], info["sentences"]))
+    return doc
+
+
