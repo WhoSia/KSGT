@@ -240,6 +240,30 @@ def nikl_sqlite_census():
     }
 
 
+def nikl_gz_prose_scan():
+    return {
+        "schema": "ksgt.nikl.gz-prose-scan.v1",
+        "generated_at_utc": ISO,
+        "host": "BOOK-DCFR8U3IME",
+        "complete": True,
+        "inputs": {"files_found": 1, "files_selected": 1, "files_scanned": 1, "files_not_scanned": []},
+        "totals": {"documents": 4, "sentences": 10, "eojeol": 50, "chars": 300, "json_paragraphs": 8,
+                   "csv_sentence_rows": 0, "empty_forms": 0, "encoding_errors": 0, "json_errors": 0,
+                   "csv_errors": 0, "schema_errors": 0},
+        "sentence_length_chars": {"n": 10, "mean": 30.0, "sd": 10.0, "cv": 0.3333, "buckets": []},
+        "sentence_length_eojeol": {"n": 10, "mean": 5.0, "sd": 2.0, "cv": 0.4, "buckets": []},
+        "sentence_endings": {"definitions": {"DA": "-다"}, "counts": {"DA": 10}, "share": {"DA": 1.0}},
+        "flattening_axes": {"sentence_length_cv_chars": {"cv": 0.3333},
+                            "sentence_length_cv_eojeol": {"cv": 0.4},
+                            "short_sentence_share_le8_eojeol": 0.6,
+                            "short_sentence_share_le16_eojeol": 1.0},
+        "archives": [{"name": "NIKL_WRITTEN_v1.2_JSON.zip", "documents": 4, "sentences": 10}],
+        "read_only": {"mode": "rb", "writes_to_inbox": 0, "extracted_files": 0, "renames": 0, "deletes": 0,
+                      "inputs_unchanged": True},
+        "privacy": {"raw_text_included": False, "corpus_prose_included": False, "samples_included": False},
+    }
+
+
 MAKERS = {
     "SERVER_RECEIPT_": ("server_receipt", server_receipt),
     "KSGT_OLLAMA_BENCH_": ("ollama_bench", ollama_bench),
@@ -247,6 +271,7 @@ MAKERS = {
     "KSGT_INBOX_ZIP_AUDIT_": ("inbox_zip_audit", inbox_zip_audit),
     "KSGT_NIKL_STATS_SCAN_": ("nikl_stats_scan", nikl_stats_scan),
     "KSGT_NIKL_SQLITE_CENSUS_": ("nikl_sqlite_census", nikl_sqlite_census),
+    "KSGT_NIKL_GZ_PROSE_SCAN_": ("nikl_gz_prose_scan", nikl_gz_prose_scan),
 }
 
 
@@ -263,7 +288,7 @@ class ValidSamplesTests(unittest.TestCase):
         p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
         return p
 
-    def test_all_six_families_validate(self):
+    def test_all_families_validate(self):
         for prefix, (kind, maker) in MAKERS.items():
             with self.subTest(kind=kind):
                 p = self._write(prefix, maker())
