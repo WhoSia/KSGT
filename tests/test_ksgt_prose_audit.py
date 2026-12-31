@@ -95,3 +95,81 @@ class GateLogicTests(unittest.TestCase):
         self.assertEqual((doc["marginal_status"], doc["discourse_status"]), ("NOT_APPLICABLE", "NOT_APPLICABLE"))
         self.assertEqual(doc["classification"], "NOT_APPLICABLE")
 
+
+class WrittenStratumTests(unittest.TestCase):
+    def test_written_positive_control_passes_both_layers_without_over_correction(self):
+        doc = _audit("written_diverse_human_control")
+        self.assertEqual(doc["n_sentences"], 26)
+        self.assertEqual((doc["marginal_status"], doc["discourse_status"]), ("PASS", "PASS"))
+        self.assertEqual((doc["combined_status"], doc["classification"]), ("PASS", "PASS_BOTH"))
+        self.assertEqual((doc["marginal_flag_codes"], doc["discourse_flag_codes"]), ([], []))
+
+    def test_ending_wall_counterexample_is_discourse_only(self):
+        doc = _audit("written_polished_ending_wall")
+        self.assertEqual(doc["marginal_status"], "PASS")
+        self.assertEqual(doc["discourse_status"], "FAIL")
+        self.assertEqual(doc["classification"], "DISCOURSE_ONLY")
+        self.assertEqual(doc["discourse_flag_codes"], ["FLATTENING_ENDING_WALL_WINDOW_STRONG_LOW"])
+        runs = doc["discourse"]["ending_runs"]
+        self.assertEqual(runs["windowed_entropy_min_bits"], 0.0)
+        self.assertGreaterEqual(runs["longest_da_run"], 10)
+        self.assertLess(abs(doc["discourse"]["band_transition"]["z"]), audit.pdd.TRANSITION_Z)
+
+    def test_block_sorted_counterexample_is_discourse_only_transition(self):
+        doc = _audit("written_polished_block_sorted")
+        self.assertEqual((doc["marginal_status"], doc["classification"]), ("PASS", "DISCOURSE_ONLY"))
+        self.assertEqual(doc["discourse_flag_codes"], ["FLATTENING_BAND_TRANSITION_CLUSTERED"])
+        self.assertGreaterEqual(doc["discourse"]["band_transition"]["z"], audit.pdd.TRANSITION_Z_STRONG)
+        self.assertEqual(doc["discourse"]["ending_runs"]["flag"], None)
+
+    def test_alternating_counterexample_is_discourse_only_overcorrection(self):
+        doc = _audit("written_polished_alternating")
+        self.assertEqual((doc["marginal_status"], doc["classification"]), ("PASS", "DISCOURSE_ONLY"))
+        self.assertEqual(doc["discourse_flag_codes"], ["OVER_CORRECTION_BAND_TRANSITION_ALTERNATING"])
+        self.assertLessEqual(doc["discourse"]["band_transition"]["z"], -audit.pdd.TRANSITION_Z_STRONG)
+
+    def test_order_only_inventory_shares_identical_marginal_axes(self):
+        docs = [_audit(fid) for fid in INVENTORY]
+        axes = [{k: v["draft"] for k, v in doc["marginal"]["axes"].items()} for doc in docs]
+        for other in axes[1:]:
+            self.assertEqual(other, axes[0])
+        self.assertEqual([doc["marginal_status"] for doc in docs], ["PASS"] * 4)
+        self.assertEqual([doc["classification"] for doc in docs],
+                         ["PASS_BOTH", "DISCOURSE_ONLY", "DISCOURSE_ONLY", "DISCOURSE_ONLY"])
+        self.assertEqual(len({doc["discourse"]["band_transition"]["macro_sequence"] for doc in docs}), 4)
+
+    def test_newspaper_control_passes_newspaper_and_fails_written(self):
+        self.assertEqual(_audit("newspaper_style_control", "newspaper")["classification"], "PASS_BOTH")
+        doc = _audit("newspaper_style_control", "written")
+        self.assertEqual(doc["classification"], "BOTH_FLAGGED")
+        self.assertEqual(doc["combined_status"], "FAIL")
+        self.assertEqual(doc["n_sentences"], 25)
+
+    def test_spoken_dialogue_gap_control_documents_the_missing_stratum(self):
+        doc = _audit("spoken_dialogue_gap_control", "written")
+        self.assertEqual(doc["classification"], "BOTH_FLAGGED")
+        self.assertIn("OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", doc["marginal_flag_codes"])
+        with self.assertRaises(ValueError):
+            audit.resolve_baseline("spoken", _strata())
+
+    def test_recorded_fixture_statuses_recompute_under_written(self):
+        _doc, fixtures = _fixtures()
+        for fid, fixture in fixtures.items():
+            with self.subTest(fixture=fid):
+                self.assertIs(fixture["synthetic_only"], True)
+                doc = _audit(fid)
+                self.assertEqual(doc["marginal_status"], fixture["recorded_written_marginal_status"])
+                self.assertEqual(doc["discourse_status"], fixture["recorded_written_discourse_status"])
+                self.assertEqual(doc["combined_status"], fixture["recorded_written_combined_status"])
+                self.assertEqual(doc["classification"], fixture["recorded_written_classification"])
+                self.assertEqual(doc["marginal_flag_codes"], fixture["recorded_written_marginal_flags"])
+                self.assertEqual(doc["discourse_flag_codes"], fixture["recorded_written_discourse_flags"])
+        news = fixtures["newspaper_style_control"]
+        self.assertEqual(_audit("newspaper_style_control", "newspaper")["classification"],
+                         news["recorded_newspaper_classification"])
+        old = {f["id"]: f for f in npb.load_json(OLD_FIXTURE)["fixtures"]}
+        self.assertEqual(audit.audit_text(old["flat_ai_like"]["text"], "written", _strata())["classification"],
+                         "BOTH_FLAGGED")
+        self.assertEqual(audit.audit_text(old["natural_mixed"]["text"], "global", _strata())["classification"],
+                         "PASS_BOTH")
+
