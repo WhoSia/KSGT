@@ -515,6 +515,34 @@ def resolve_stratum(strata_doc, name):
                      "no spoken corpus); available: %s" % (name, ", ".join(list_strata(strata_doc))))
 
 
+def stratum_baseline(strata_doc, name):
+    """Baseline-shaped view of one stratum for prose_rhythm_delta and the discourse diagnostics."""
+    hit = resolve_stratum(strata_doc, name)
+    row, axes = hit["row"], hit["row"]["axes"]
+    rhythm = {
+        "level": "occurrences",
+        "sentence_length_chars": {"cv": axes["cv_chars"]},
+        "sentence_length_eojeol": {"cv": axes["cv_eojeol"],
+                                   "buckets": [[label, count, share] for label, count, share in row["eojeol_buckets"]]},
+        "short_sentence_share_le8_eojeol": axes["le8_share"],
+        "short_sentence_share_le16_eojeol": axes["le16_share"],
+        "ending_entropy_bits": axes["ending_entropy_bits"],
+        "ending_share": dict(row["ending_share"]),
+        "da_share": axes["da_share"],
+    }
+    return {
+        "schema": BASELINE_SCHEMA,
+        "baseline_id": "%s:%s" % (strata_doc.get("baseline_id"), hit["matched"]),
+        "stratum": {"requested": hit["requested"], "matched": hit["matched"], "group": hit["group"], "key": hit["key"],
+                    "archives": row.get("archives"), "documents": row.get("documents"),
+                    "sentences": row.get("sentences"), "sentence_share": row.get("sentence_share"),
+                    "level": "occurrences",
+                    "source_receipt_sha256": strata_doc.get("source", {}).get("scan_receipt", {}).get("sha256")},
+        "rhythm": rhythm,
+        "caveats": strata_doc.get("caveats", []),
+    }
+
+
 def dump_json(doc):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
