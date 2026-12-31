@@ -25,9 +25,22 @@ function proseParagraphs(text){
  const masked=r931.maskNonProse(String(text).replace(/\r\n?/g,'\n'));
  return r931.splitParagraphs(masked).filter(p=>r931.splitSentences(p).length>0&&hangulCount(p)>=THRESHOLDS.minHangulPerParagraph);
 }
-function eligibility(text){
+// EXPLORATORY (post-hoc, not the pre-registered rule): r931 detectLanguage returns 'mixed'
+// when the minority script is under 20% of letters, so mostly-Korean reports with a few Latin
+// identifiers fall out. 'hangul-majority' labels a text 'ko' when Hangul is >= 50% of letters.
+function languageOf(text,rule='r931'){
+ const masked=r931.maskNonProse(text);
+ if(rule==='r931')return r931.detectLanguage(masked);
+ if(rule!=='hangul-majority')throw Error('LANG_RULE');
+ const h=hangulCount(masked),l=(masked.match(/[A-Za-z]/g)||[]).length;
+ return h+l===0?'unknown':h/(h+l)>=0.5?'ko':'en';
+}
+// EXPLORATORY: replace markdown inline code spans with a Hangul noun so file names such as
+// `a.json` do not split sentences. The r931/r933 measures themselves stay unchanged.
+function maskInlineCode(text){return String(text).replace(/`[^`\n]+`/g,'코드');}
+function eligibility(text,opts={}){
  if(typeof text!=='string'||!text.trim())return {eligible:false,reason:'EMPTY',proseParagraphs:0,language:'unknown'};
- const n=proseParagraphs(text).length,language=r931.detectLanguage(r931.maskNonProse(text));
+ const n=proseParagraphs(text).length,language=languageOf(text,opts.langRule||'r931');
  if(language!=='ko')return {eligible:false,reason:'NOT_KO',proseParagraphs:n,language};
  if(n<THRESHOLDS.minProseParagraphs)return {eligible:false,reason:'TOO_FEW_PARAGRAPHS',proseParagraphs:n,language};
  return {eligible:true,reason:null,proseParagraphs:n,language};
@@ -147,11 +160,12 @@ function listMarkdown(root,rel='experiments'){
  }
  return out.sort();
 }
-function runCorpus(root,files){
+function runCorpus(root,files,opts={}){
  const rows=[],skipped={NOT_KO:0,TOO_FEW_PARAGRAPHS:0,EMPTY:0},fragmentKeys=[],texts={};
  for(const f of files){
-  const text=fs.readFileSync(path.join(root,f),'utf8');
-  const el=eligibility(text);
+  const rawText=fs.readFileSync(path.join(root,f),'utf8');
+  const text=opts.maskInlineCode?maskInlineCode(rawText):rawText;
+  const el=eligibility(text,opts);
   if(!el.eligible){skipped[el.reason]++;continue;}
   const row=measureDoc(f,text);rows.push(row);texts[f]=text;
   row.fragment.indices.forEach(i=>fragmentKeys.push(`${f}#${String(i).padStart(5,'0')}`));
@@ -162,9 +176,10 @@ function runCorpus(root,files){
 function main(){
  const args=process.argv.slice(2),get=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
  const root=get('--root'),outPath=get('--out'),auditOut=get('--audit-out'),labelsPath=get('--audit-labels'),listPath=get('--files');
- if(!root){process.stderr.write('usage: node r935_connective_gap_longform_v01.cjs --root REPO [--files LIST] [--out FILE] [--audit-out FILE] [--audit-labels FILE]\n');process.exitCode=2;return;}
+ const opts={langRule:get('--lang-rule')||'r931',maskInlineCode:args.includes('--mask-inline-code')};
+ if(!root){process.stderr.write('usage: node r935_connective_gap_longform_v01.cjs --root REPO [--files LIST] [--lang-rule r931|hangul-majority] [--mask-inline-code] [--out FILE] [--audit-out FILE] [--audit-labels FILE]\n');process.exitCode=2;return;}
  const files=listPath?fs.readFileSync(listPath,'utf8').split('\n').map(s=>s.trim()).filter(Boolean):listMarkdown(root);
- const {rows,skipped,fragmentKeys,texts}=runCorpus(root,files);
+ const {rows,skipped,fragmentKeys,texts}=runCorpus(root,files,opts);
  const sample=auditSample(fragmentKeys);
  if(auditOut){ // local review file only; holds sentence text, never committed
   const lines=sample.map(k=>{const [f,i]=k.split('#');return `${k}\t${r933Sentences(texts[f])[Number(i)]}`;});
@@ -173,12 +188,12 @@ function main(){
  const labels=labelsPath?JSON.parse(fs.readFileSync(labelsPath,'utf8')):null;
  if(labels&&!sample.every(k=>k in labels))throw Error('AUDIT_LABELS_DO_NOT_MATCH_SAMPLE');
  const result=evaluate(rows,labels?Object.fromEntries(sample.map(k=>[k,labels[k]])):null);
- result.candidateFiles=files.length;result.skipped=skipped;result.auditSampleKeys=sample;
+ result.options={...opts,exploratory:opts.langRule!=='r931'||opts.maskInlineCode};result.candidateFiles=files.length;result.skipped=skipped;result.auditSampleKeys=sample;
  const payload=JSON.stringify(result,null,1)+'\n';
  if(outPath)fs.writeFileSync(outPath,payload);else process.stdout.write(payload);
 }
 
-module.exports={SCHEMA,THRESHOLDS,proseParagraphs,eligibility,shortRuleWarns,jaccard,measureDoc,pearson,median,
+module.exports={SCHEMA,THRESHOLDS,proseParagraphs,languageOf,maskInlineCode,eligibility,shortRuleWarns,jaccard,measureDoc,pearson,median,
  mulberry32,auditSample,evaluate,listMarkdown,runCorpus};
 
 if(require.main===module)main();
