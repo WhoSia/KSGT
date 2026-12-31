@@ -539,6 +539,102 @@ def _validate_nikl_sqlite_census(doc, errs):
                 errs.append(f"privacy.{k} must be false")
 
 
+def _validate_nikl_gz_prose_scan(doc, errs):
+    if doc.get("schema") != SCHEMAS["nikl_gz_prose_scan"]:
+        errs.append(f"schema must be {SCHEMAS['nikl_gz_prose_scan']!r}")
+    if not _nonempty_str(doc.get("host")):
+        errs.append("host must be a non-empty string")
+    if not isinstance(doc.get("complete"), bool):
+        errs.append("complete must be a boolean")
+    totals = doc.get("totals")
+    if not isinstance(totals, dict):
+        errs.append("totals must be an object")
+        totals = {}
+    else:
+        for k in ("documents", "sentences", "eojeol", "chars", "json_paragraphs", "csv_sentence_rows",
+                  "encoding_errors", "json_errors", "csv_errors", "schema_errors"):
+            if not _nonneg_int(totals.get(k)):
+                errs.append(f"totals.{k} must be a non-negative integer")
+        if doc.get("complete") is True and totals.get("documents") == 0:
+            errs.append("complete=true requires totals.documents > 0")
+    inputs = doc.get("inputs")
+    if not isinstance(inputs, dict):
+        errs.append("inputs must be an object")
+    else:
+        for k in ("files_found", "files_selected", "files_scanned"):
+            if not _nonneg_int(inputs.get(k)):
+                errs.append(f"inputs.{k} must be a non-negative integer")
+        if (_nonneg_int(inputs.get("files_scanned")) and _nonneg_int(inputs.get("files_selected"))
+                and inputs["files_scanned"] > inputs["files_selected"]):
+            errs.append("inputs.files_scanned must not exceed inputs.files_selected")
+    for key in ("sentence_length_chars", "sentence_length_eojeol"):
+        sec = doc.get(key)
+        if not isinstance(sec, dict):
+            errs.append(f"{key} must be an object")
+            continue
+        if sec.get("n") != totals.get("sentences"):
+            errs.append(f"{key}.n must equal totals.sentences")
+        for k in ("mean", "sd", "cv"):
+            if not _nonneg_num(sec.get(k)):
+                errs.append(f"{key}.{k} must be a non-negative number")
+        if not isinstance(sec.get("buckets"), list):
+            errs.append(f"{key}.buckets must be a list")
+    se = doc.get("sentence_endings")
+    if not isinstance(se, dict):
+        errs.append("sentence_endings must be an object")
+    else:
+        for k in ("definitions", "counts", "share"):
+            if not isinstance(se.get(k), dict):
+                errs.append(f"sentence_endings.{k} must be an object")
+        counts, share = se.get("counts"), se.get("share")
+        if isinstance(counts, dict) and _nonneg_int(totals.get("sentences")):
+            if any(not _nonneg_int(v) for v in counts.values()):
+                errs.append("sentence_endings.counts values must be non-negative integers")
+            elif sum(counts.values()) != totals["sentences"]:
+                errs.append("sentence_endings.counts must sum to totals.sentences")
+        if isinstance(share, dict):
+            for k, v in share.items():
+                if not _unit(v):
+                    errs.append(f"sentence_endings.share.{k} must be within 0..1")
+    fa = doc.get("flattening_axes")
+    if not isinstance(fa, dict):
+        errs.append("flattening_axes must be an object")
+    else:
+        for k in ("short_sentence_share_le8_eojeol", "short_sentence_share_le16_eojeol"):
+            if not _unit(fa.get(k)):
+                errs.append(f"flattening_axes.{k} must be within 0..1")
+        for k in ("sentence_length_cv_chars", "sentence_length_cv_eojeol"):
+            sec = fa.get(k)
+            if not isinstance(sec, dict) or not _nonneg_num(sec.get("cv")):
+                errs.append(f"flattening_axes.{k}.cv must be a non-negative number")
+    archives = doc.get("archives")
+    if not isinstance(archives, list) or not archives:
+        errs.append("archives must be a non-empty list")
+    else:
+        for i, a in enumerate(archives):
+            if not isinstance(a, dict) or not _nonempty_str(a.get("name")):
+                errs.append(f"archives[{i}].name must be a non-empty string")
+            elif not (_nonneg_int(a.get("documents")) and _nonneg_int(a.get("sentences"))):
+                errs.append(f"archives[{i}].documents and sentences must be non-negative integers")
+    ro = doc.get("read_only")
+    if not isinstance(ro, dict):
+        errs.append("read_only must be an object")
+    else:
+        if ro.get("writes_to_inbox") != 0:
+            errs.append("read_only.writes_to_inbox must be 0")
+        if ro.get("extracted_files") != 0:
+            errs.append("read_only.extracted_files must be 0")
+        if ro.get("inputs_unchanged") is not True:
+            errs.append("read_only.inputs_unchanged must be true")
+    pv = doc.get("privacy")
+    if not isinstance(pv, dict):
+        errs.append("privacy must be an object")
+    else:
+        for k in ("raw_text_included", "corpus_prose_included", "samples_included"):
+            if pv.get(k) is not False:
+                errs.append(f"privacy.{k} must be false")
+
+
 VALIDATORS = {
     "server_receipt": _validate_server_receipt,
     "ollama_bench": _validate_ollama_bench,
