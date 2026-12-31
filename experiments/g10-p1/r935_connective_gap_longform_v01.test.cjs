@@ -138,3 +138,17 @@ test('runCorpus skips ineligible files and the R9.35 report itself',()=>{
   assert.equal(fragmentKeys.length,rows[0].fragment.count);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('EXPLORATORY language rule: r931 calls a 90% Hangul text mixed, hangul-majority calls it ko',()=>{
+ const t='가'.repeat(90)+'a'.repeat(10);
+ assert.equal(m.languageOf(t),'mixed');
+ assert.equal(m.languageOf(t,'hangul-majority'),'ko');
+ assert.equal(m.languageOf('가'.repeat(40)+'a'.repeat(60),'hangul-majority'),'en');
+ assert.throws(()=>m.languageOf(t,'other'),/LANG_RULE/);
+});
+
+test('EXPLORATORY inline-code mask keeps file names from splitting sentences',()=>{
+ const t='결과는 `KSGT_L01_RESULTS.json` 파일에 남겼다.';
+ assert.equal(m.maskInlineCode(t),'결과는 코드 파일에 남겼다.');
+ assert.equal(require('./r931_connective_long_range_gap_v01.cjs').splitSentences(m.maskInlineCode(t)).length,1);
+});
