@@ -36,6 +36,9 @@ DELTA_SCHEMA = "ksgt.nikl.prose-rhythm-delta.v1"
 CENSUS_SCHEMA = "ksgt.nikl.sqlite-census.v1"
 SCAN_SCHEMA = "ksgt.nikl.gz-prose-scan.v1"
 DEFAULT_BASELINE = Path(__file__).resolve().parents[1] / "data" / "baselines" / "nikl_gz_prose_20261231.json"
+STRATA_SCHEMA = "ksgt.nikl.human-prose-baseline-strata.v1"
+DEFAULT_STRATA = Path(__file__).resolve().parents[1] / "data" / "baselines" / "nikl_gz_prose_strata_20261231.json"
+STRATUM_GROUPS = ("by_genre", "by_format", "by_edition_year")
 
 ENDING_CLASSES = ("DA", "OTHER", "NIDA", "YO", "EO_A", "KKA", "RA", "JI", "JA", "GO", "NE_GUN", "NYA", "EUM_M")
 AXIS_ORDER = ("cv_chars", "cv_eojeol", "le8_share", "le16_share", "ending_entropy_bits", "da_share")
@@ -480,6 +483,36 @@ def prose_rhythm_delta(draft, baseline):
             "Scored only when n_sentences >= %d (R9.28 minSentencesForCv); below that, bands are shown for reference only." % MIN_SENTENCES,
         ],
     }
+
+
+def load_strata(path=None):
+    """Load the compact strata artifact and check its schema."""
+    doc = load_json(path or DEFAULT_STRATA)
+    if doc.get("schema") != STRATA_SCHEMA:
+        raise ValueError("strata schema must be " + STRATA_SCHEMA)
+    if not isinstance(doc.get("strata"), dict):
+        raise ValueError("strata artifact must contain a strata object")
+    return doc
+
+
+def list_strata(strata_doc):
+    """Every lookup key a strata artifact offers, as group:key strings."""
+    return ["%s:%s" % (group, key) for group in STRATUM_GROUPS for key in strata_doc["strata"].get(group, {})]
+
+
+def resolve_stratum(strata_doc, name):
+    """Find one stratum by bare key (newspaper, written, csv, json, 2025, unknown) or group:key."""
+    wanted = (name or "").strip()
+    groups, key = STRATUM_GROUPS, wanted
+    if ":" in wanted:
+        prefix, _, key = wanted.partition(":")
+        groups = (prefix,) if prefix in STRATUM_GROUPS else ()
+    for group in groups:
+        rows = strata_doc["strata"].get(group, {})
+        if key in rows:
+            return {"requested": name, "matched": "%s:%s" % (group, key), "group": group, "key": key, "row": rows[key]}
+    raise ValueError("NO_STRATUM_MATCH: %r has no NIKL stratum (the 14 ZIPs hold newspaper and written only, "
+                     "no spoken corpus); available: %s" % (name, ", ".join(list_strata(strata_doc))))
 
 
 def dump_json(doc):
