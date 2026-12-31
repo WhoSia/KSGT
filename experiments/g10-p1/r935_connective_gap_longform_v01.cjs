@@ -136,8 +136,8 @@ function evaluate(rows,auditLabels=null){
   V1={labeled:vals.length,fragment:ok,artifact:vals.length-ok,precision:vals.length?round(ok/vals.length):null,
    invalid:vals.length?ok/vals.length<THRESHOLDS.auditMinPrecision:null,rater:'AUTHOR_SINGLE_UNBLINDED'};
  }
- const connectiveVerdict=F1?'REJECTED_SILENT':F2?'REJECTED_SATURATED':F3?'REJECTED_LENGTH_PROXY':F4?'REJECTED_SHORT_RULE_DUPLICATE':'NOT_REJECTED';
- const fragmentVerdict=V1&&V1.invalid?'INVALID':G1?'REJECTED_SILENT':G2?'REJECTED_SATURATED':G3?'REJECTED_DUPLICATE':V1?'NOT_REJECTED':'PENDING_AUDIT';
+ const connectiveVerdict=n===0?'NO_ELIGIBLE_DOCS':F1?'REJECTED_SILENT':F2?'REJECTED_SATURATED':F3?'REJECTED_LENGTH_PROXY':F4?'REJECTED_SHORT_RULE_DUPLICATE':'NOT_REJECTED';
+ const fragmentVerdict=n===0?'NO_ELIGIBLE_DOCS':V1&&V1.invalid?'INVALID':G1?'REJECTED_SILENT':G2?'REJECTED_SATURATED':G3?'REJECTED_DUPLICATE':V1?'NOT_REJECTED':'PENDING_AUDIT';
  return {schema:SCHEMA,newModelCalls:0,rawTextIncluded:false,thresholds:{...THRESHOLDS},docCount:n,
   totalSentences:rows.reduce((s,r)=>s+r.sentenceCount,0),
   connective:{warnedDocCount:warned.length,warnedShare,shortRuleWarnedDocCount:shortWarned.length,
