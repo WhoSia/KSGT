@@ -293,3 +293,55 @@ def question_surface(records, baseline):
                      "measure of an information gap. Dialogue legitimately raises it, so it never flags.")}
 
 
+def discourse_diagnostics(records, baseline):
+    """Assemble the order-sensitive diagnostics document (no composite score)."""
+    n = len(records)
+    hist = histogram_delta(band_histogram(records), baseline)
+    trans = band_transition(records)
+    runs = ending_runs(records)
+    dialogue = dialogue_split(records)
+    questions = question_surface(records, baseline)
+    flags = list(hist["flags"])
+    if trans["flag"]:
+        flags.append(trans["flag"])
+    if runs["flag"]:
+        flags.append(runs["flag"])
+    if n < npb.MIN_SENTENCES:
+        flags = []
+        status = "NOT_APPLICABLE"
+    elif any(f["severity"] == "STRONG" for f in flags):
+        status = "FAIL"
+    elif flags:
+        status = "WARN"
+    else:
+        status = "PASS"
+    return {
+        "schema": DIAGNOSTICS_SCHEMA,
+        "baseline_id": baseline.get("baseline_id"),
+        "baseline_schema": baseline.get("schema"),
+        "n_sentences": n,
+        "n_chars": sum(r["chars"] for r in records),
+        "n_eojeol": sum(r["eojeol"] for r in records),
+        "band_histogram": hist,
+        "band_transition": trans,
+        "ending_runs": runs,
+        "dialogue_split": dialogue,
+        "question_surface": questions,
+        "flags": flags,
+        "status": status,
+        "evidence_labels": {
+            "baseline_shares": "FACT (NIKL occurrence-level 14-ZIP scan, 2026-12-31 receipt)",
+            "draft_measures": "MEASURED (this draft, scanner-parity sentence and ending rules)",
+            "band_thresholds": "REVIEW_CANDIDATE (fixed before results; no reader-rating calibration)",
+            "dialogue_and_windowed": "UNVERIFIED_AGAINST_HUMAN (no NIKL baseline exists for these)",
+        },
+        "notes": [
+            "Per-axis diagnostics only; no single composite score (R9.28 design rule).",
+            "Bands reuse prose_rhythm_delta: ratio < 0.50 STRONG_LOW, < 0.80 LOW, <= 1.25 IN_RANGE, <= 1.60 HIGH, above STRONG_HIGH.",
+            "M (9-16 eojeol) histogram row and the seven receipt buckets are report-only.",
+            "Scored only when n_sentences >= %d; below that the flag list is emptied; transition z needs >= %d sentences and a non-degenerate marginal." % (npb.MIN_SENTENCES, BAND_TRANSITION_MIN_SENTENCES),
+            "Every flag is a candidate for human review, never a quality verdict.",
+        ],
+    }
+
+
