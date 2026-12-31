@@ -49,3 +49,60 @@
   },
   "verdict": "NOT_REJECTED"
  },
+ "docs": [
+  {
+   "id": "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_01.txt",
+   "textSha256": "595d01cc88131c82f20b019202e7db7fdfa9fb2f4505b8cebfd48f468b4fa239",
+   "paragraphCount": 7,
+   "proseParagraphs": 7,
+   "sentenceCount": 22,
+   "totalTokens": 156,
+   "connective": {
+    "distinctConnectives": 0,
+    "warningCount": 0,
+    "warnings": [],
+    "warnedR931": false,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": null,
+    "transitionDiversity": null,
+    "warningsPer100Sentences": 0
+   },
+   "fragment": {
+    "count": 3,
+    "share": 0.1364,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 3,
+    "densityPer1000": 19.23,
+    "jaccardWithLengthTop20": 0,
+    "hapaxSentenceShare": 1
+   }
+  },
+  {
+   "id": "experiments/g10-p1/fixtures/r935_synthetic/SYN_FICTION_02.txt",
+   "textSha256": "7010097abf5397d281ab33e109ebeb352189c74ed8e4c0c61fccbf7f890789b5",
+   "paragraphCount": 7,
+   "proseParagraphs": 6,
+   "sentenceCount": 24,
+   "totalTokens": 142,
+   "connective": {
+    "distinctConnectives": 2,
+    "warningCount": 0,
+    "warnings": [],
+    "warnedR931": false,
+    "warnedShortRule": false,
+    "repeatedMinSentenceGap": null,
+    "transitionDiversity": 1,
+    "warningsPer100Sentences": 0
+   },
+   "fragment": {
+    "count": 3,
+    "share": 0.125,
+    "inversionCount": 0,
+    "inQuote": 0,
+    "outsideQuote": 3,
+    "densityPer1000": 21.13,
+    "jaccardWithLengthTop20": 0,
+    "hapaxSentenceShare": 0.9583
+   }
+  },
