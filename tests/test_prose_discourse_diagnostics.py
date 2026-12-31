@@ -275,3 +275,80 @@ class EndingWallAndDialogueTests(unittest.TestCase):
         self.assertFalse(any("QUESTION" in f["code"] for f in staccato["flags"]))
 
 
+class FixtureCounterexampleTests(unittest.TestCase):
+    IDS = {"natural_mixed", "block_sorted_clone", "marginal_matched_metronome", "da_wall_block",
+           "flat_ai_like", "overcorrected_staccato"}
+
+    def test_fixture_file_is_complete_and_labeled_synthetic(self):
+        doc = npb.load_json(FIXTURE_PATH)
+        self.assertEqual({f["id"] for f in doc["fixtures"]}, self.IDS)
+        self.assertEqual(doc["fixture_count"], 6)
+        self.assertIn("SYNTHETIC TEST FIXTURE", doc["provenance"])
+        self.assertTrue(all(f["synthetic_only"] is True for f in doc["fixtures"]))
+        self.assertEqual(doc["baseline_id"], _baseline()["baseline_id"])
+
+    def test_old_six_axis_diagnostic_is_permutation_invariant(self):
+        old_nat, new_nat = _run("natural_mixed")
+        old_blk, new_blk = _run("block_sorted_clone")
+        self.assertEqual(old_nat["status"], "PASS")
+        self.assertEqual(old_blk["status"], "PASS")
+        self.assertEqual(old_nat["axes"], old_blk["axes"])
+        self.assertEqual((new_nat["status"], new_nat["flags"]), ("PASS", []))
+        self.assertEqual(new_blk["status"], "FAIL")
+
+    def test_metronome_passes_old_and_fails_new(self):
+        old, new = _run("marginal_matched_metronome")
+        self.assertEqual((old["status"], old["flags"]), ("PASS", []))
+        self.assertEqual(new["status"], "FAIL")
+        self.assertEqual([f["code"] for f in new["flags"]], ["OVER_CORRECTION_BAND_TRANSITION_ALTERNATING"])
+
+    def test_da_wall_passes_old_and_fails_new(self):
+        old, new = _run("da_wall_block")
+        self.assertEqual((old["status"], old["flags"]), ("PASS", []))
+        self.assertEqual(new["status"], "FAIL")
+        self.assertEqual([f["code"] for f in new["flags"]], ["FLATTENING_ENDING_WALL_WINDOW_STRONG_LOW"])
+
+    def test_flat_fixture_is_flagged_by_both_diagnostics(self):
+        old, new = _run("flat_ai_like")
+        self.assertEqual(old["status"], "FAIL")
+        self.assertIn("FLATTENING_CV_EOJEOL_STRONG_LOW", [f["code"] for f in old["flags"]])
+        self.assertIn("FLATTENING_LE8_SHARE_STRONG_LOW", [f["code"] for f in old["flags"]])
+        self.assertEqual(old["r928_axis_checks"]["sentence_cv_eojeol"]["status"], "WARN")
+        self.assertEqual(new["status"], "FAIL")
+        self.assertIn("FLATTENING_BAND_HISTOGRAM_S_STRONG_LOW", [f["code"] for f in new["flags"]])
+
+    def test_staccato_fixture_is_flagged_by_both_diagnostics(self):
+        old, new = _run("overcorrected_staccato")
+        self.assertEqual(old["status"], "FAIL")
+        flags = [f["code"] for f in old["flags"]]
+        self.assertIn("OVER_CORRECTION_LE8_SHARE_STRONG_HIGH", flags)
+        self.assertIn("OVER_CORRECTION_ENDING_ENTROPY_BITS_STRONG_HIGH", flags)
+        self.assertEqual(new["status"], "FAIL")
+        new_flags = [f["code"] for f in new["flags"]]
+        self.assertIn("OVER_CORRECTION_BAND_HISTOGRAM_S_STRONG_HIGH", new_flags)
+        self.assertIn("OVER_CORRECTION_BAND_TRANSITION_ALTERNATING", new_flags)
+
+    def test_recorded_fixture_statuses_match_computed_statuses(self):
+        for fixture_id in self.IDS:
+            old, new = _run(fixture_id)
+            fixture = _fixtures()[fixture_id]
+            with self.subTest(fixture=fixture_id):
+                self.assertEqual(fixture["recorded_old_six_axis_status"], old["status"])
+                self.assertEqual(fixture["recorded_new_diagnostics_status"], new["status"])
+
+    def test_status_rollup_warn_and_not_applicable_and_no_composite_score(self):
+        base = _baseline()
+        records = _records([5, 6, 10, 11, 12, 13, 20, 21, 22, 23, 24, 25, 26],
+                           endings=["DA", "YO", "DA", "NIDA", "DA", "EO_A", "DA", "YO",
+                                    "DA", "NIDA", "DA", "YO", "DA"])
+        doc = pdd.discourse_diagnostics(records, base)
+        self.assertEqual(doc["status"], "WARN")
+        self.assertTrue(doc["flags"])
+        self.assertTrue(all(f["severity"] == "WARN" for f in doc["flags"]))
+        tiny = pdd.discourse_diagnostics(_records([5, 20, 5, 20]), base)
+        self.assertEqual((tiny["status"], tiny["flags"]), ("NOT_APPLICABLE", []))
+        self.assertEqual([k for k in tiny if "score" in k.lower()], [])
+        self.assertNotIn('"score"', npb.dump_json(doc).lower())
+        self.assertEqual(doc["evidence_labels"]["baseline_shares"].split()[0], "FACT")
+
+
