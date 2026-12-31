@@ -95,3 +95,49 @@ are nonlinear and cannot be obtained by subtracting or averaging marginal axes.
   descriptive scan cannot resolve corpus selection or canonical duplication.
 
 Next server scan contract: `data/baselines/nikl_genre_format_year_scan_spec_v1.json`.
+
+## Spoken/dialogue admission and guard (HOLD)
+
+Candidate: NIKL 모두의 말뭉치 [일상 대화 말뭉치 2024 / 음성 말뭉치 2024](https://kli.korean.go.kr/main/requestMain.do?lang=ko),
+v1.0 (catalogue checked 2026-12-31). Public catalogue and an application
+route do not mean unrestricted/open-license data. The official
+[FAQ](https://kli.korean.go.kr/corpus/boards/faqList.do) restricts use to the
+approved purpose and period and prohibits third-party transfer or licensing.
+Exact edition-specific agreement, authorized account/scope and redistribution
+permission must be checked before acquisition; no raw data, training, publication
+or external-provider transfer authorized here. No download performed.
+
+Admit `spoken` (verbatim/normalized speech transcripts, separate views),
+`dialogue` (conversational turns; separate spoken from scripted/fictional and
+typed chat), with distinct source, medium, task/topic, speaker count, interaction
+and edition tags. Keep speaker/session grouped for sampling; do not pool audio,
+orthographic sentence units, turn units and utterance units. Do not infer a
+sentence boundary from a pause or speaker switch. Store only rights-cleared
+aggregate counts/moments/ending histograms and provenance; assess coverage,
+duplicate/session leakage and privacy before any comparison. A quoted sentence
+inside written prose is not sufficient to classify the entire draft as dialogue.
+
+Until an appropriate baseline is explicitly admitted:
+- All three comparison CLIs accept `--input-domain written|newspaper|spoken|dialogue`.
+- Declared `spoken` or `dialogue`, or a spoken/dialogue stratum request, rejects
+  comparison with `OUT_OF_DOMAIN_SPOKEN_BASELINE_MISSING` (exit 2, no output
+  written). This also blocks unified sensitivity, global and format/year fallback.
+- Python unified API and low-level comparison APIs accept `input_domain=`;
+  a spoken/dialogue request raises ValueError before producing measurements
+  against a baseline. Standalone measurement without comparison remains possible.
+- Legacy undeclared prose inputs remain compatible; unified output records
+  `UNDECLARED_NOT_INFERRED`. Its verdict is provisional if the domain is unknown.
+  Integrators MUST declare known spoken/dialogue input. No automatic domain
+  classifier is claimed, so mislabeled or undeclared speech is not detectable.
+- Do not substitute the written or newspaper rhythm or turn absence of a
+  domain baseline into OVER_CORRECTION/FLATTENING. No new scalar score.
+
+## Run regression scope
+
+The old 12 fixtures are synthetic (including the human-style controls), not
+independent human ratings. A short human-authored public-domain excerpt from
+Hyun Jin-geon, [동정 (1926), Wikisource revision 123486](https://ko.wikisource.org/w/index.php?title=동정_(현진건)&oldid=123486),
+checks boundary continuity without a run-only verdict. The excerpt is not a
+population baseline. A newly authored aesthetic-overcorrection adversary has
+zero DA runs yet still trips existing high-short-share review; minimizing the
+run axes cannot purchase a PASS.
