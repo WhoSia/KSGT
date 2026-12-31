@@ -73,3 +73,74 @@ def _synthetic_receipt():
                        "by_genre": {"alpha": alpha, "beta": beta}, "by_format": {"json": whole}, "by_edition_year": {"2024": whole}}}
 
 
+class ArtifactIntegrityTests(unittest.TestCase):
+    def test_source_receipt_metadata_and_schema(self):
+        doc = _artifact()
+        src = doc["source"]["scan_receipt"]
+        self.assertEqual(doc["schema"], npb.STRATA_SCHEMA)
+        self.assertEqual(doc["baseline_id"], "nikl_gz_prose_strata_20261231")
+        self.assertEqual((src["file"], src["bytes"], src["sha256"]),
+                         ("KSGT_NIKL_GZ_PROSE_SCAN_20261231T063203Z.json", 60015, SOURCE_SHA256))
+        self.assertEqual((src["schema"], src["generated_at_utc"], src["host"], src["scanner_version"], src["elapsed_sec"]),
+                         (npb.SCAN_SCHEMA, "2026-12-31T06:32:03Z", "BOOK-DCFR8U3IME", "v3", 3781.2))
+        self.assertIs(doc["source"]["raw_text_included"], False)
+
+    def test_accounting_keeps_occurrence_and_canonical_separate(self):
+        acc = _artifact()["accounting"]
+        self.assertEqual(acc["level_of_rhythm_metrics"], "occurrences")
+        self.assertIs(acc["strata_pool_occurrences"], True)
+        self.assertEqual(acc["occurrences"], {"documents": 15889340, "sentences": 265083122,
+                                              "eojeol": 4685845266, "chars": 20519681256})
+        self.assertEqual(acc["canonical"]["documents"], 9018434)
+        self.assertEqual(acc["canonical"]["canonical_sentence_metrics"], "NOT_MEASURED")
+
+    def test_strata_sum_to_totals_and_shares_sum_to_one(self):
+        doc, acc = _artifact(), _artifact()["accounting"]["occurrences"]
+        self.assertEqual(list(doc["strata"]), ["by_genre", "by_format", "by_edition_year"])
+        for group, rows in doc["strata"].items():
+            with self.subTest(group=group):
+                self.assertIs(doc["verification"]["strata_sum_to_totals"][group], True)
+                for field in ("documents", "sentences", "eojeol", "chars"):
+                    self.assertEqual(sum(r[field] for r in rows.values()), acc[field], field)
+                self.assertAlmostEqual(sum(r["sentence_share"] for r in rows.values()), 1.0, places=4)
+        self.assertEqual((len(doc["strata"]["by_genre"]), len(doc["strata"]["by_format"]),
+                          len(doc["strata"]["by_edition_year"])), (2, 2, 7))
+
+    def test_every_stratum_axes_recompute_from_counts(self):
+        for group, rows in _artifact()["strata"].items():
+            for key, row in rows.items():
+                with self.subTest(stratum="%s/%s" % (group, key)):
+                    share = row["ending_share"]
+                    n = row["sentences"]
+                    ent = -sum(p * math.log2(p) for p in share.values() if p > 0)
+                    self.assertAlmostEqual(row["axes"]["ending_entropy_bits"], ent, places=3)
+                    self.assertAlmostEqual(row["axes"]["da_share"], share["DA"], places=5)
+                    self.assertAlmostEqual(sum(share.values()), 1.0, places=4)
+                    bm = {label: count for label, count, _s in row["eojeol_buckets"]}
+                    self.assertEqual(sum(bm.values()), n)
+                    self.assertAlmostEqual(row["axes"]["le8_share"], (bm["0-4"] + bm["5-8"]) / n, places=4)
+                    self.assertAlmostEqual(row["axes"]["le16_share"], (bm["0-4"] + bm["5-8"] + bm["9-16"]) / n, places=4)
+
+    def test_key_stratum_numbers_and_verification_block(self):
+        strata = _artifact()["strata"]
+        written, newspaper = strata["by_genre"]["written"], strata["by_genre"]["newspaper"]
+        self.assertEqual(written["axes"], {"cv_chars": 1.3084, "cv_eojeol": 1.2874, "le8_share": 0.44596,
+                                           "le16_share": 0.73535, "ending_entropy_bits": 1.88983, "da_share": 0.57819})
+        self.assertEqual(newspaper["axes"], {"cv_chars": 0.7356, "cv_eojeol": 0.7356, "le8_share": 0.2243,
+                                             "le16_share": 0.55981, "ending_entropy_bits": 0.8363, "da_share": 0.85175})
+        self.assertEqual((written["archives"], written["documents"], written["sentences"]), (2, 20101, 40294422))
+        self.assertEqual(strata["by_format"]["csv"]["axes"]["le16_share"], 0.3536)
+        self.assertEqual(strata["by_format"]["json"]["axes"]["le16_share"], 0.68668)
+        self.assertEqual(strata["by_edition_year"]["2025"]["axes"]["cv_chars"], 0.5398)
+        ver = _artifact()["verification"]
+        self.assertEqual((ver["mismatches"], ver["entropy_recomputed_max_abs_delta"]), (0, 0.0))
+
+    def test_caveats_name_the_duplicate_and_format_confounds(self):
+        caveats = " ".join(_artifact()["caveats"])
+        self.assertIn("Occurrence-level only", caveats)
+        self.assertIn("confounded with sentence segmentation", caveats)
+        self.assertIn("confounded with format", caveats)
+        self.assertIn("NO_STRATUM_MATCH", caveats)
+        self.assertIn("NOT_MEASURED", caveats)
+
+
