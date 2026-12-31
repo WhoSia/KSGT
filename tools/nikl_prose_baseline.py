@@ -334,3 +334,44 @@ def _census_features_block(census, tot, share):
                  "span/unit definition from the scan: characters agree within 0.41% but sentence counts differ "
                  "by 27.9% and -다 share by 3.4 pp. The rhythm baseline above therefore uses the scan only."),
     }
+
+
+def build_baseline(census, scan, census_meta=None, scan_meta=None):
+    """Derive the occurrence-level human-prose baseline reference from the two receipts."""
+    tot, ct, ends, share = _check_receipts(census, scan)
+    strata = build_strata(scan)
+    early = {y: int(c) for y, c in census.get("by_year", {}).items() if int(y) < 2008}
+    occurrences = tot["documents"]
+    return {
+        "schema": BASELINE_SCHEMA,
+        "baseline_id": "nikl_gz_prose_20261231",
+        "created_date_kst": "2026-12-31",
+        "source": {
+            "scan_receipt": scan_meta or {"schema": SCAN_SCHEMA, "generated_at_utc": scan.get("generated_at_utc"),
+                                          "host": scan.get("host")},
+            "census_receipt": census_meta or {"schema": CENSUS_SCHEMA,
+                                              "generated_at_utc": census.get("generated_at_utc"),
+                                              "host": census.get("host")},
+            "raw_text_included": False,
+            "read_only": True,
+            "note": ("Both receipts are aggregate-only server outputs (Drive INPUT/receipts, 2026-12-31); "
+                     "neither they nor this artifact store corpus prose."),
+        },
+        "definitions": DEFINITIONS,
+        "accounting": _accounting_block(tot, ct, strata),
+        "rhythm": _rhythm_block(scan, ends, share),
+        "strata": strata,
+        "census_features_crosscheck": _census_features_block(census, tot, share),
+        "data_anomalies": {
+            "main_year_span": "2008-2025",
+            "pre_2008_occurrences": sum(early.values()),
+            "pre_2008_share": round(sum(early.values()) / occurrences, 5),
+            "pre_2008_by_year": dict(sorted(early.items())),
+        },
+        "notes": [
+            "Rhythm metrics are occurrence-level (15,889,340 documents; CSV+JSON duplicates included); see accounting.reconciliation for the canonical 9,018,434-document separation.",
+            "The 14 ZIPs cover two genres only: newspaper (12 archives, 84.80% of sentences) and written (2 archives, 15.20% of sentences); there is no spoken corpus.",
+            "Per-genre rhythm or ending signatures are not in the scan receipt; only volume strata are derived here.",
+            "Bands in prose_rhythm_delta are review candidates, not verdicts; no reader-preference evidence exists for them.",
+        ],
+    }
