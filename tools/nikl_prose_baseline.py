@@ -181,3 +181,54 @@ def measure_text(text, mask_markdown=True):
         "ending_counts": {k: endings[k] for k in ENDING_CLASSES if endings[k]},
         "ending_share": {k: round(share[k], 5) for k in ENDING_CLASSES if endings[k]},
     }
+
+
+def edition_key(name):
+    """(genre, edition) of a NIKL archive name; CSV and JSON versions of one edition share a key."""
+    upper = name.upper()
+    genre = "written" if "WRITTEN" in upper else "newspaper"
+    match = re.search(r"(20\d{2})", upper)
+    return genre, match.group(1) if match else "legacy"
+
+
+def archive_format(name):
+    return "csv" if "CSV" in name.upper() else "json"
+
+
+def build_strata(scan):
+    """Volume strata derived from the per-archive rows of the scan receipt (no rhythm by stratum)."""
+    totals = scan["totals"]
+    by_genre, by_format, rows, editions = {}, {}, [], {}
+    for archive in scan["archives"]:
+        genre, edition = edition_key(archive["name"])
+        fmt = archive_format(archive["name"])
+        docs, sents = archive.get("documents", 0), archive.get("sentences", 0)
+        rows.append({"name": archive["name"], "genre": genre, "format": fmt, "edition": edition,
+                     "documents": docs, "sentences": sents, "bytes": archive.get("bytes", 0),
+                     "sentences_per_document": round(sents / docs, 2) if docs else None})
+        for bucket, key in ((by_genre, genre), (by_format, fmt)):
+            g = bucket.setdefault(key, {"archives": 0, "documents": 0, "sentences": 0})
+            g["archives"] += 1
+            g["documents"] += docs
+            g["sentences"] += sents
+        editions.setdefault((genre, edition), {})[fmt] = docs
+    for bucket in (by_genre, by_format):
+        for g in bucket.values():
+            g["document_share"] = round(g["documents"] / totals["documents"], 5) if totals["documents"] else 0.0
+            g["sentence_share"] = round(g["sentences"] / totals["sentences"], 5) if totals["sentences"] else 0.0
+            g["sentences_per_document"] = round(g["sentences"] / g["documents"], 2) if g["documents"] else None
+    paired = sum(1 for v in editions.values() if len(v) == 2)
+    single = sum(1 for v in editions.values() if len(v) == 1)
+    pair_max = sum(max(v.values()) for v in editions.values())
+    return {
+        "by_genre": dict(sorted(by_genre.items())),
+        "by_format": dict(sorted(by_format.items())),
+        "by_archive": rows,
+        "paired_editions": paired,
+        "single_format_editions": single,
+        "pair_max_unique_documents": pair_max,
+        "rhythm_metrics_by_stratum": "NOT_AVAILABLE_IN_SOURCE_RECEIPT",
+        "note": ("The scan receipt holds per-archive document and sentence counts only; its sentence-length and "
+                 "ending distributions are global. Genre-specific CV or ending signatures cannot be derived from "
+                 "it and would need a per-archive re-scan."),
+    }
