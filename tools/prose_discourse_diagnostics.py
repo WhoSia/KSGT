@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Korean prose discourse diagnostics layered on the NIKL human-prose baseline (stdlib only).
+
+``tools/nikl_prose_baseline.py`` compares six MARGINAL rhythm axes of a draft with the
+occurrence-level NIKL baseline (2026-12-31).  Every one of those six numbers is invariant
+under reordering the sentences of a text, so a draft whose sentence-length and ending
+shares sit inside the bands can still be a rigid metronome or hide a ten-sentence -다 wall.
+This module adds the order-sensitive layer, reusing the same sentence split, ending-class
+rules, ratio bands and baseline artifact:
+
+* ``band_histogram``   7 receipt buckets (display only) + 3 macro bands S 0-8 / M 9-16 /
+                       L 17+ eojeol against the measured NIKL bucket shares; S and L carry
+                       bidirectional direction, M is report-only.
+* ``band_transition``  the S/M/L sequence, its 3x3 transition counts, and a z-score of the
+                       same-band repeat count against an i.i.d. null built from the draft's
+                       own macro-band shares (no NIKL transition matrix exists; order test).
+* ``ending_runs``      longest -다 run and the minimum ending entropy over sliding
+                       10-sentence windows (a local -다 wall; no NIKL windowed baseline).
+* ``dialogue_split``   quoted vs narration ending entropy (surface quote-mark proxy; the
+                       receipt has no quote stratification, so descriptive only).
+* ``question_surface`` question-mark / KKA+NYA share against the measured NIKL share;
+                       descriptive only, never flagged (dialogue raises it legitimately).
+
+No single composite score is emitted (R9.28 design rule).  Every flag is a review
+candidate, not a quality verdict.  Baseline numbers are FACT from the committed receipt;
+draft measures are MEASURED; band thresholds and window cuts are REVIEW_CANDIDATE.
+
+CLI:
+  python3 tools/prose_discourse_diagnostics.py --text DRAFT.md [--with-rhythm] [--out PATH]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import nikl_prose_baseline as npb
+
+DIAGNOSTICS_SCHEMA = "ksgt.nikl.prose-discourse-diagnostics.v1"
+BUCKET_LABELS = ("0-4", "5-8", "9-16", "17-24", "25-32", "33-48", "49+")
+MACRO_BANDS = ("S", "M", "L")
+MACRO_BAND_LABELS = {"S": "0-8", "M": "9-16", "L": "17+"}
+BAND_TRANSITION_MIN_SENTENCES = 8
+TRANSITION_Z = 2.0
+TRANSITION_Z_STRONG = 3.0
+ENDING_WALL_WINDOW = 10
+ENDING_WALL_WINDOW_BITS = 0.50
+ENDING_WALL_STRONG_BITS = 0.25
+QUOTED_RE = re.compile(r'[“”"「」『』]')
+QUESTION_END_RE = re.compile(r'[?？]["”’\']?$')
+QUESTION_ENDING_CLASSES = ("KKA", "NYA")
+
+
+def eojeol_bucket(eojeol):
+    """Receipt bucket label for a whitespace-eojeol sentence length."""
+    if eojeol <= 4:
+        return "0-4"
+    if eojeol <= 8:
+        return "5-8"
+    if eojeol <= 16:
+        return "9-16"
+    if eojeol <= 24:
+        return "17-24"
+    if eojeol <= 32:
+        return "25-32"
+    if eojeol <= 48:
+        return "33-48"
+    return "49+"
+
+
+def macro_band(eojeol):
+    """Macro band used by the transition test: S <= 8, M 9-16, L 17+ eojeol."""
+    if eojeol <= 8:
+        return "S"
+    if eojeol <= 16:
+        return "M"
+    return "L"
+
+
