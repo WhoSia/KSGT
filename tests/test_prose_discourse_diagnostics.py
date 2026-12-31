@@ -139,3 +139,71 @@ class HistogramDeltaTests(unittest.TestCase):
                                 for f in hist["flags"]))
 
 
+class BandTransitionTests(unittest.TestCase):
+    def test_transition_counts_and_sequence(self):
+        records = _records([3, 20, 10, 30, 5])
+        trans = pdd.band_transition(records)
+        self.assertEqual(trans["macro_sequence"], "SLMLS")
+        self.assertEqual(trans["n_pairs"], 4)
+        self.assertEqual(trans["transition_counts"]["S"]["L"], 1)
+        self.assertEqual(trans["transition_counts"]["L"]["M"], 1)
+        self.assertEqual(trans["transition_counts"]["M"]["L"], 1)
+        self.assertEqual(trans["transition_counts"]["L"]["S"], 1)
+        self.assertEqual(trans["same_band_observed_share"], 0.0)
+        self.assertEqual(trans["same_band_expected_share"], 0.36)
+
+    def test_z_matches_hand_computed_value_on_short_sequence(self):
+        # SSMLMLML: counts S=2, M=3, L=3, one repeat (S-S); q=0.34375, r=0.12109375, E=2.40625
+        trans = pdd.band_transition(_records([5, 6, 12, 20, 12, 20, 12, 20]))
+        expected_z = (1 - 7 * 0.34375) / (7 * 0.34375 * 0.65625 + 2 * 6 * (0.12109375 - 0.34375 ** 2)) ** 0.5
+        self.assertEqual(trans["macro_sequence"], "SSMLMLML")
+        self.assertEqual(trans["z"], round(expected_z, 4))
+        self.assertLess(trans["z"], 0.0)
+
+    def test_repeat_ratio_and_observed_share_agree_with_matrix(self):
+        trans = pdd.band_transition(_records([5, 12, 20, 20, 12, 20]))
+        self.assertEqual(trans["macro_sequence"], "SMLLML")
+        self.assertEqual(trans["same_band_observed_share"], 0.2)
+        self.assertAlmostEqual(trans["repeat_ratio"],
+                               trans["same_band_observed_share"] / trans["same_band_expected_share"], places=3)
+
+    def test_fewer_than_eight_sentences_has_no_z_or_flag(self):
+        trans = pdd.band_transition(_records([5, 20, 5, 20, 5, 20, 5]))
+        self.assertIsNone(trans["z"])
+        self.assertIsNone(trans["flag"])
+        self.assertEqual(trans["direction"], "NONE")
+
+    def test_single_band_sequence_has_no_z(self):
+        trans = pdd.band_transition(_records([5] * 12))
+        self.assertIsNone(trans["z"])
+        self.assertEqual(trans["same_band_expected_share"], 1.0)
+        self.assertIsNone(trans["flag"])
+
+    def test_warn_band_between_two_and_three_sigma(self):
+        clustered = pdd.band_transition(_records([5] * 8 + [12] * 4))
+        self.assertEqual(clustered["macro_sequence"], "SSSSSSSSMMMM")
+        self.assertEqual(clustered["z"], 2.1706)
+        self.assertEqual(clustered["flag"]["code"], "FLATTENING_BAND_TRANSITION_CLUSTERED")
+        self.assertEqual(clustered["flag"]["severity"], "WARN")
+        alternating = pdd.band_transition(_records([5, 5, 5, 12, 5, 12, 5, 12, 5, 12, 5, 12]))
+        self.assertEqual(alternating["z"], -2.1513)
+        self.assertEqual(alternating["flag"]["code"], "OVER_CORRECTION_BAND_TRANSITION_ALTERNATING")
+        self.assertEqual(alternating["flag"]["severity"], "WARN")
+
+    def test_metronome_fixture_flags_alternation_strong(self):
+        _old, new = _run("marginal_matched_metronome")
+        trans = new["band_transition"]
+        self.assertEqual(trans["z"], -3.4286)
+        self.assertEqual(trans["direction"], "OVER_CORRECTION")
+        self.assertEqual(trans["flag"]["severity"], "STRONG")
+        self.assertIn("OVER_CORRECTION_BAND_TRANSITION_ALTERNATING", [f["code"] for f in new["flags"]])
+
+    def test_block_sorted_clone_flags_cluster_strong(self):
+        _old, new = _run("block_sorted_clone")
+        trans = new["band_transition"]
+        self.assertEqual(trans["z"], 4.969)
+        self.assertEqual(trans["direction"], "FLATTENING")
+        self.assertEqual(trans["flag"]["severity"], "STRONG")
+        self.assertIn("FLATTENING_BAND_TRANSITION_CLUSTERED", [f["code"] for f in new["flags"]])
+
+
