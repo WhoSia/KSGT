@@ -253,3 +253,53 @@ class SensitivityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.confound_summary({})
 
+
+class CliTests(unittest.TestCase):
+    def _write(self, tmp, fid="written_diverse_human_control"):
+        path = Path(tmp) / "draft.txt"
+        path.write_text(_text(fid), encoding="utf-8")
+        return path
+
+    def test_cli_default_stratum_is_written_and_returns_pass_both(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._write(tmp))],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["baseline"]["matched"], "by_genre:written")
+        self.assertEqual(doc["classification"], "PASS_BOTH")
+
+    def test_cli_global_stratum_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._write(tmp)),
+                                   "--stratum", "global"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["baseline"]["matched"], "global")
+        self.assertEqual(doc["classification"], "BOTH_FLAGGED")
+
+    def test_cli_sensitivity_emits_twelve_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._write(tmp)),
+                                   "--sensitivity"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["schema"], audit.SENSITIVITY_SCHEMA)
+        self.assertEqual(len(doc["rows"]), 12)
+        self.assertIn("format_confound", doc)
+
+    def test_cli_unknown_stratum_exits_two(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._write(tmp)),
+                                   "--stratum", "spoken"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("NO_STRATUM_MATCH", proc.stderr)
+
+    def test_cli_out_writes_the_json_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "audit.json"
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._write(tmp)), "--out", str(out)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.stdout, "")
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["classification"], "PASS_BOTH")
