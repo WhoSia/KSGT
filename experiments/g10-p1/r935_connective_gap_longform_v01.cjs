@@ -94,3 +94,91 @@ function mulberry32(seed){
  let a=seed>>>0;
  return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
 }
+// Partial Fisher-Yates over a stable key order; same seed and keys -> same sample.
+function auditSample(keys,k=THRESHOLDS.auditSampleSize,seed=THRESHOLDS.auditSeed){
+ const arr=[...keys].sort(),rnd=mulberry32(seed),m=Math.min(k,arr.length);
+ for(let i=0;i<m;i++){const j=i+Math.floor(rnd()*(arr.length-i));[arr[i],arr[j]]=[arr[j],arr[i]];}
+ return arr.slice(0,m);
+}
+
+function evaluate(rows,auditLabels=null){
+ if(!Array.isArray(rows))throw Error('ROWS_REQUIRED');
+ const n=rows.length;
+ const warned=rows.filter(r=>r.connective.warnedR931),shortWarned=rows.filter(r=>r.connective.warnedShortRule);
+ const warnedShare=n?round(warned.length/n):null;
+ const rLen=pearson(rows.map(r=>r.connective.warningCount),rows.map(r=>r.sentenceCount));
+ const addedByR931=warned.filter(r=>!r.connective.warnedShortRule).map(r=>r.id);
+ const F1=n>0&&warned.length===0,F2=warnedShare!==null&&warnedShare>=THRESHOLDS.saturatedWarnedShare;
+ const F3=rLen!==null&&Math.abs(rLen)>THRESHOLDS.lengthProxyAbsR;
+ const F4=shortWarned.length>0&&warned.length>0&&addedByR931.length===0;
+ const fragTotal=rows.reduce((s,r)=>s+r.fragment.count,0);
+ const medShare=median(rows.map(r=>r.fragment.share)),medJac=median(rows.map(r=>r.fragment.jaccardWithLengthTop20));
+ const G1=n>0&&fragTotal===0,G2=medShare!==null&&medShare>=THRESHOLDS.fragmentSaturatedMedianShare;
+ const G3=medJac!==null&&medJac>=THRESHOLDS.fragmentDuplicateMedianJaccard;
+ let V1=null;
+ if(auditLabels){
+  const vals=Object.values(auditLabels);
+  if(!vals.every(v=>v==='FRAGMENT'||v==='ARTIFACT'))throw Error('AUDIT_LABEL_VALUES');
+  const ok=vals.filter(v=>v==='FRAGMENT').length;
+  V1={labeled:vals.length,fragment:ok,artifact:vals.length-ok,precision:vals.length?round(ok/vals.length):null,
+   invalid:vals.length?ok/vals.length<THRESHOLDS.auditMinPrecision:null,rater:'AUTHOR_SINGLE_UNBLINDED'};
+ }
+ const connectiveVerdict=F1?'REJECTED_SILENT':F2?'REJECTED_SATURATED':F3?'REJECTED_LENGTH_PROXY':F4?'REJECTED_SHORT_RULE_DUPLICATE':'NOT_REJECTED';
+ const fragmentVerdict=V1&&V1.invalid?'INVALID':G1?'REJECTED_SILENT':G2?'REJECTED_SATURATED':G3?'REJECTED_DUPLICATE':V1?'NOT_REJECTED':'PENDING_AUDIT';
+ return {schema:SCHEMA,newModelCalls:0,rawTextIncluded:false,thresholds:{...THRESHOLDS},docCount:n,
+  totalSentences:rows.reduce((s,r)=>s+r.sentenceCount,0),
+  connective:{warnedDocCount:warned.length,warnedShare,shortRuleWarnedDocCount:shortWarned.length,
+   addedByR931Count:addedByR931.length,pearsonWarningsVsSentences:rLen,
+   meanWarningsPer100Sentences:n?round(rows.reduce((s,r)=>s+r.connective.warningsPer100Sentences,0)/n,3):null,
+   F1_silent:F1,F2_saturated:F2,F3_lengthProxy:F3,F4_shortRuleDuplicate:F4,verdict:connectiveVerdict},
+  fragment:{totalFragments:fragTotal,docsWithFragment:rows.filter(r=>r.fragment.count>0).length,
+   medianShare:medShare,medianJaccardWithLengthTop20:medJac,
+   inQuoteTotal:rows.reduce((s,r)=>s+r.fragment.inQuote,0),inversionTotal:rows.reduce((s,r)=>s+r.fragment.inversionCount,0),
+   G1_silent:G1,G2_saturated:G2,G3_duplicate:G3,V1_audit:V1,verdict:fragmentVerdict},
+  docs:rows.map(r=>({...r,fragment:{...r.fragment,indices:undefined}}))};
+}
+
+function listMarkdown(root,rel='experiments'){
+ const out=[];const dir=path.join(root,rel);
+ for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+  const p=path.join(rel,e.name);
+  if(e.isDirectory())out.push(...listMarkdown(root,p));
+  else if(e.isFile()&&e.name.endsWith('.md')&&e.name!==SELF_REPORT)out.push(p);
+ }
+ return out.sort();
+}
+function runCorpus(root,files){
+ const rows=[],skipped={NOT_KO:0,TOO_FEW_PARAGRAPHS:0,EMPTY:0},fragmentKeys=[],texts={};
+ for(const f of files){
+  const text=fs.readFileSync(path.join(root,f),'utf8');
+  const el=eligibility(text);
+  if(!el.eligible){skipped[el.reason]++;continue;}
+  const row=measureDoc(f,text);rows.push(row);texts[f]=text;
+  row.fragment.indices.forEach(i=>fragmentKeys.push(`${f}#${String(i).padStart(5,'0')}`));
+ }
+ return {rows,skipped,fragmentKeys,texts};
+}
+
+function main(){
+ const args=process.argv.slice(2),get=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
+ const root=get('--root'),outPath=get('--out'),auditOut=get('--audit-out'),labelsPath=get('--audit-labels'),listPath=get('--files');
+ if(!root){process.stderr.write('usage: node r935_connective_gap_longform_v01.cjs --root REPO [--files LIST] [--out FILE] [--audit-out FILE] [--audit-labels FILE]\n');process.exitCode=2;return;}
+ const files=listPath?fs.readFileSync(listPath,'utf8').split('\n').map(s=>s.trim()).filter(Boolean):listMarkdown(root);
+ const {rows,skipped,fragmentKeys,texts}=runCorpus(root,files);
+ const sample=auditSample(fragmentKeys);
+ if(auditOut){ // local review file only; holds sentence text, never committed
+  const lines=sample.map(k=>{const [f,i]=k.split('#');return `${k}\t${r933Sentences(texts[f])[Number(i)]}`;});
+  fs.writeFileSync(auditOut,lines.join('\n')+'\n');
+ }
+ const labels=labelsPath?JSON.parse(fs.readFileSync(labelsPath,'utf8')):null;
+ if(labels&&!sample.every(k=>k in labels))throw Error('AUDIT_LABELS_DO_NOT_MATCH_SAMPLE');
+ const result=evaluate(rows,labels?Object.fromEntries(sample.map(k=>[k,labels[k]])):null);
+ result.candidateFiles=files.length;result.skipped=skipped;result.auditSampleKeys=sample;
+ const payload=JSON.stringify(result,null,1)+'\n';
+ if(outPath)fs.writeFileSync(outPath,payload);else process.stdout.write(payload);
+}
+
+module.exports={SCHEMA,THRESHOLDS,proseParagraphs,eligibility,shortRuleWarns,jaccard,measureDoc,pearson,median,
+ mulberry32,auditSample,evaluate,listMarkdown,runCorpus};
+
+if(require.main===module)main();
