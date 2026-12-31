@@ -216,3 +216,96 @@ class StratumResolutionTests(unittest.TestCase):
         self.assertEqual(written_flags, [])
 
 
+class StrataBuilderTests(unittest.TestCase):
+    def test_builder_from_synthetic_receipt_and_roundtrip(self):
+        scan = _synthetic_receipt()
+        doc = npb.build_strata_artifact(scan, {"file": "SYN.json", "bytes": 1, "sha256": "x" * 64})
+        self.assertEqual(doc["schema"], npb.STRATA_SCHEMA)
+        self.assertEqual(list(doc["strata"]["by_genre"]), ["alpha", "beta"])
+        self.assertEqual(doc["strata"]["by_genre"]["alpha"]["axes"]["le8_share"], 0.4)
+        self.assertEqual(doc["strata"]["by_genre"]["beta"]["axes"]["da_share"], 0.75)
+        self.assertEqual(doc["verification"]["strata_sum_to_totals"],
+                         {"by_genre": True, "by_format": True, "by_edition_year": True})
+        text = npb.dump_strata_json(doc)
+        self.assertEqual(json.loads(text), doc)
+        self.assertEqual(text, npb.dump_strata_json(json.loads(text)))
+
+    def test_builder_guards_reject_mismatches(self):
+        mutations = {
+            "group_sum": lambda s: s["strata"]["by_genre"]["alpha"].__setitem__("documents", 11),
+            "ending_sum": lambda s: s["strata"]["by_genre"]["alpha"]["sentence_endings"]["counts"].__setitem__("DA", 6),
+            "entropy": lambda s: s["strata"]["by_genre"]["alpha"]["sentence_endings"].__setitem__("entropy_bits", 0.9),
+            "le8": lambda s: s["strata"]["by_genre"]["alpha"]["flattening_axes"].__setitem__("short_sentence_share_le8_eojeol", 0.5),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(mutation=name):
+                scan = _synthetic_receipt()
+                mutate(scan)
+                with self.assertRaises(ValueError):
+                    npb.build_strata_artifact(scan)
+        scan = _synthetic_receipt()
+        scan["complete"] = False
+        with self.assertRaises(ValueError):
+            npb.build_strata_artifact(scan)
+        scan = _synthetic_receipt()
+        scan["totals"]["json_errors"] = 1
+        with self.assertRaises(ValueError):
+            npb.build_strata_artifact(scan)
+
+
+class CliTests(unittest.TestCase):
+    def _draft(self, tmp):
+        path = Path(tmp) / "draft.txt"
+        path.write_text("그는 잠시 멈춰 섰다. 비가 내리고 있었다. 오래된 놀이터는 조용했다. "
+                        "그녀가 문득 물었다. 그는 대답하지 않았다. 바람만 불었다.\n", encoding="utf-8")
+        return path
+
+    def test_cli_stratum_returns_stratum_block(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._draft(tmp)), "--stratum", "written"],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["baseline_id"], "nikl_gz_prose_strata_20261231:by_genre:written")
+        self.assertEqual(result["stratum"]["matched"], "by_genre:written")
+        self.assertTrue(any("restricted to stratum" in n for n in result["notes"]))
+
+    def test_cli_no_stratum_match_exits_two(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(TOOL), "--text", str(self._draft(tmp)), "--stratum", "spoken"],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("NO_STRATUM_MATCH", proc.stderr)
+
+    def test_cli_build_strata_from_synthetic_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = Path(tmp) / "KSGT_NIKL_GZ_PROSE_SCAN_20261231T000000Z.json"
+            receipt.write_text(json.dumps(_synthetic_receipt(), ensure_ascii=False), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(TOOL), "--build-strata", str(receipt)],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["source"]["scan_receipt"]["file"], receipt.name)
+        self.assertEqual(list(doc["strata"]["by_genre"]), ["alpha", "beta"])
+
+    def test_cli_diagnostics_accepts_stratum_and_with_rhythm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(DIAG_TOOL), "--text", str(self._draft(tmp)),
+                                   "--stratum", "written", "--with-rhythm"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["stratum"]["matched"], "by_genre:written")
+        self.assertEqual(doc["baseline_id"], "nikl_gz_prose_strata_20261231:by_genre:written")
+        self.assertEqual(doc["prose_rhythm_delta"]["baseline_id"], doc["baseline_id"])
+        self.assertEqual(doc["prose_rhythm_delta"]["stratum"]["matched"], "by_genre:written")
+
+    def test_cli_diagnostics_no_stratum_match_exits_two(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run([sys.executable, str(DIAG_TOOL), "--text", str(self._draft(tmp)),
+                                   "--stratum", "spoken"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("NO_STRATUM_MATCH", proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
