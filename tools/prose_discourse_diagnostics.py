@@ -81,3 +81,41 @@ def macro_band(eojeol):
     return "L"
 
 
+def sentence_records(text, mask_markdown=True):
+    """Per-sentence records with the same split and ending rules as measure_text (no text kept)."""
+    src = npb.mask_non_prose(text) if mask_markdown else text.replace("\r\n", "\n").replace("\r", "\n")
+    records = []
+    for paragraph in npb.PARAGRAPH_SPLIT_RE.split(src.strip()):
+        for sentence in npb.split_sentences(" ".join(paragraph.split())):
+            stripped = sentence.strip()
+            if not stripped:
+                continue
+            ending = npb.ending_class(stripped)
+            records.append({
+                "chars": len(stripped),
+                "eojeol": len(stripped.split()),
+                "ending": ending,
+                "quoted": bool(QUOTED_RE.search(stripped)),
+                "question": ending in QUESTION_ENDING_CLASSES or bool(QUESTION_END_RE.search(stripped)),
+            })
+    return records
+
+
+def band_histogram(records):
+    """Seven receipt buckets plus the three macro bands as counts and shares."""
+    n = len(records)
+    counts = {label: 0 for label in BUCKET_LABELS}
+    macro_counts = {band: 0 for band in MACRO_BANDS}
+    for record in records:
+        counts[eojeol_bucket(record["eojeol"])] += 1
+        macro_counts[macro_band(record["eojeol"])] += 1
+    return {
+        "n_sentences": n,
+        "buckets": [{"label": label, "count": counts[label], "share": round(counts[label] / n, 5) if n else 0.0}
+                    for label in BUCKET_LABELS],
+        "macro_bands": {band: {"label": MACRO_BAND_LABELS[band], "count": macro_counts[band],
+                               "share": round(macro_counts[band] / n, 5) if n else 0.0}
+                        for band in MACRO_BANDS},
+    }
+
+
