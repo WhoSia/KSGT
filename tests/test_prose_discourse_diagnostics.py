@@ -207,3 +207,71 @@ class BandTransitionTests(unittest.TestCase):
         self.assertIn("FLATTENING_BAND_TRANSITION_CLUSTERED", [f["code"] for f in new["flags"]])
 
 
+class EndingWallAndDialogueTests(unittest.TestCase):
+    def test_longest_da_run_counts_consecutive_da_sentences(self):
+        records = _records([10] * 8, endings=["DA", "DA", "YO", "DA", "DA", "DA", "DA", "NIDA"])
+        runs = pdd.ending_runs(records)
+        self.assertEqual(runs["longest_da_run"], 4)
+        self.assertEqual(runs["longest_da_run_share"], 0.5)
+        self.assertIsNone(runs["windowed_entropy_min_bits"])
+        self.assertIsNone(runs["flag"])
+
+    def test_window_entropy_all_da_is_zero_and_strong_flag(self):
+        records = _records([10] * 10, endings=["DA"] * 10)
+        runs = pdd.ending_runs(records)
+        self.assertEqual(runs["n_windows"], 1)
+        self.assertEqual(runs["windowed_entropy_min_bits"], 0.0)
+        self.assertEqual(runs["flag"]["code"], "FLATTENING_ENDING_WALL_WINDOW_STRONG_LOW")
+        self.assertEqual(runs["flag"]["severity"], "STRONG")
+
+    def test_window_with_nine_da_and_one_yo_is_low_warn(self):
+        records = _records([10] * 10, endings=["DA"] * 9 + ["YO"])
+        runs = pdd.ending_runs(records)
+        expected = -0.9 * math.log2(0.9) - 0.1 * math.log2(0.1)
+        self.assertEqual(runs["windowed_entropy_min_bits"], round(expected, 5))
+        self.assertEqual(runs["flag"]["code"], "FLATTENING_ENDING_WALL_WINDOW_LOW")
+        self.assertEqual(runs["flag"]["severity"], "WARN")
+
+    def test_sliding_windows_use_both_ends_of_a_text(self):
+        endings = ["YO", "NIDA"] * 5 + ["DA"] * 10 + ["YO", "NIDA"] * 5
+        runs = pdd.ending_runs(_records([10] * 20, endings=endings))
+        self.assertEqual(runs["n_windows"], 11)
+        self.assertEqual(runs["windowed_entropy_min_bits"], 0.0)
+        self.assertEqual(runs["longest_da_run"], 10)
+
+    def test_da_wall_fixture_flags_wall_strong(self):
+        _old, new = _run("da_wall_block")
+        runs = new["ending_runs"]
+        self.assertEqual(runs["longest_da_run"], 18)
+        self.assertEqual(runs["windowed_entropy_min_bits"], 0.0)
+        self.assertIn("FLATTENING_ENDING_WALL_WINDOW_STRONG_LOW", [f["code"] for f in new["flags"]])
+
+    def test_natural_fixture_has_no_wall(self):
+        _old, new = _run("natural_mixed")
+        self.assertEqual(new["ending_runs"]["longest_da_run"], 3)
+        self.assertEqual(new["ending_runs"]["windowed_entropy_min_bits"], 0.72193)
+        self.assertIsNone(new["ending_runs"]["flag"])
+
+    def test_dialogue_split_on_natural_fixture(self):
+        _old, new = _run("natural_mixed")
+        split = new["dialogue_split"]
+        self.assertEqual(split["quoted_sentence_share"], 0.25)
+        self.assertEqual((split["n_quoted"], split["n_narration"]), (5, 15))
+        self.assertEqual(split["dialogue_ending_entropy_bits"], 1.52193)
+        self.assertEqual(split["narration_ending_entropy_bits"], 0.0)
+        self.assertEqual((split["dialogue_da_share"], split["narration_da_share"]), (0.0, 1.0))
+        self.assertEqual(split["baseline_status"], "NOT_AVAILABLE_IN_SOURCE_RECEIPT")
+        self.assertFalse(any("DIALOGUE" in f["code"] for f in new["flags"]))
+
+    def test_question_surface_is_descriptive_and_never_flags(self):
+        _old, natural = _run("natural_mixed")
+        q = natural["question_surface"]
+        self.assertEqual(q["question_sentence_share"], 0.05)
+        self.assertEqual(q["baseline_kka_nya_share"], 0.0065)
+        self.assertEqual(q["ratio_to_baseline"], 7.6923)
+        self.assertEqual(q["direction"], "NONE")
+        _old, staccato = _run("overcorrected_staccato")
+        self.assertEqual(staccato["question_surface"]["question_sentence_share"], 0.125)
+        self.assertFalse(any("QUESTION" in f["code"] for f in staccato["flags"]))
+
+
