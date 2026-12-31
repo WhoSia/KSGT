@@ -123,3 +123,61 @@ def ending_entropy_bits(share):
     """Shannon entropy (bits) of an ending-class share mapping; zero-probability classes are skipped."""
     entropy = -sum(p * math.log2(p) for p in share.values() if p > 0)
     return round(entropy, 5) if entropy else 0.0
+
+
+def mask_non_prose(text):
+    """Blank out Markdown structure lines and fenced code so only prose sentences are measured."""
+    cleaned = CODE_FENCE_RE.sub(" ", text.replace("\r\n", "\n").replace("\r", "\n"))
+    kept = []
+    for line in cleaned.split("\n"):
+        s = line.strip()
+        if not s:
+            kept.append("")
+        elif NON_PROSE_LINE_RE.match(s) or LIST_LINE_RE.match(line):
+            kept.append("")
+        else:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def _cv(xs):
+    n = len(xs)
+    mean = sum(xs) / n
+    sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / n)
+    return {"mean": round(mean, 3), "sd": round(sd, 3), "cv": round(sd / mean, 4) if mean else 0.0}
+
+
+def measure_text(text, mask_markdown=True):
+    """Measure a Korean draft with the same sentence and eojeol definitions as the NIKL scan."""
+    src = mask_non_prose(text) if mask_markdown else text.replace("\r\n", "\n").replace("\r", "\n")
+    sentences = []
+    for paragraph in PARAGRAPH_SPLIT_RE.split(src.strip()):
+        sentences.extend(split_sentences(" ".join(paragraph.split())))
+    n = len(sentences)
+    if n == 0:
+        return {"n_sentences": 0, "n_chars": 0, "n_eojeol": 0, "le8_count": 0, "le16_count": 0,
+                "le8_share": 0.0, "le16_share": 0.0, "da_share": 0.0, "ending_entropy_bits": 0.0,
+                "sentence_length_chars": {"mean": 0.0, "sd": 0.0, "cv": 0.0},
+                "sentence_length_eojeol": {"mean": 0.0, "sd": 0.0, "cv": 0.0},
+                "ending_counts": {}, "ending_share": {}}
+    char_lengths = [len(s) for s in sentences]
+    eojeol_lengths = [len(s.split()) for s in sentences]
+    le8 = sum(1 for x in eojeol_lengths if x <= 8)
+    le16 = sum(1 for x in eojeol_lengths if x <= 16)
+    endings = Counter(ending_class(s) for s in sentences)
+    share = {k: endings[k] / n for k in ENDING_CLASSES if endings[k]}
+    return {
+        "n_sentences": n,
+        "n_chars": sum(char_lengths),
+        "n_eojeol": sum(eojeol_lengths),
+        "le8_count": le8,
+        "le16_count": le16,
+        "le8_share": round(le8 / n, 5),
+        "le16_share": round(le16 / n, 5),
+        "da_share": round(endings["DA"] / n, 5),
+        "ending_entropy_bits": ending_entropy_bits(share),
+        "sentence_length_chars": _cv(char_lengths),
+        "sentence_length_eojeol": _cv(eojeol_lengths),
+        "ending_counts": {k: endings[k] for k in ENDING_CLASSES if endings[k]},
+        "ending_share": {k: round(share[k], 5) for k in ENDING_CLASSES if endings[k]},
+    }
