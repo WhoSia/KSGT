@@ -275,6 +275,76 @@ class EndingWallAndDialogueTests(unittest.TestCase):
         self.assertFalse(any("QUESTION" in f["code"] for f in staccato["flags"]))
 
 
+class GlobalDaRunTests(unittest.TestCase):
+    def test_existing_fixture_runs_are_not_a_substitute_for_other_axes(self):
+        expected = {
+            "natural_mixed": (3, 3, 9, 19, "PASS"),
+            "block_sorted_clone": (7, 7, 11, 19, "FAIL"),
+            "marginal_matched_metronome": (6, 6, 14, 23, "FAIL"),
+            "da_wall_block": (18, 18, 17, 23, "FAIL"),
+            "overcorrected_staccato": (2, 2, 3, 15, "FAIL"),
+        }
+        for fid, (maximum, p95, pairs, denominator, status) in expected.items():
+            with self.subTest(fixture=fid):
+                _old, doc = _run(fid)
+                run = doc["ending_runs"]
+                self.assertEqual((run["longest_da_run"], run["p95_da_run"],
+                                  run["n_da_consecutive_pairs"], run["n_adjacent_pairs"]),
+                                 (maximum, p95, pairs, denominator))
+                self.assertAlmostEqual(run["da_consecutive_pair_share"], pairs / denominator, places=5)
+                self.assertEqual(doc["status"], status)
+
+    def test_real_wall_stays_one_run_when_reflowed_into_six_paragraphs(self):
+        original = _text("da_wall_block")
+        sentences = npb.split_sentences(original)
+        reflow = "\n\n".join(" ".join(sentences[i:i+4]) for i in range(0, 24, 4))
+        records = pdd.sentence_records(reflow)
+        self.assertEqual(len(records), 24)
+        run = pdd.ending_runs(records)
+        self.assertEqual((run["longest_da_run"], run["p95_da_run"]), (18, 18))
+        self.assertEqual((run["n_paragraph_boundary_pairs"], run["n_cross_paragraph_da_pairs"]), (5, 4))
+        self.assertEqual(run["n_da_consecutive_pairs"], 17)
+        self.assertEqual(run["flag"]["code"], "FLATTENING_ENDING_WALL_WINDOW_STRONG_LOW")
+
+    def test_p95_nearest_rank_includes_singletons_and_keeps_tail(self):
+        ends = ["DA", "YO"] * 19 + ["DA"] * 8
+        run = pdd.ending_runs(_records([10] * len(ends), ends))
+        self.assertEqual((run["n_da_runs"], run["p95_da_run"], run["longest_da_run"]), (20, 1, 8))
+        self.assertEqual(run["n_da_consecutive_pairs"], 7)
+        self.assertIsNone(run["n_cross_paragraph_da_pairs"])
+
+    def test_empty_singleton_and_no_da_denominators(self):
+        for ends, p95, share in [([], None, None), (["DA"], 1, None),
+                                 (["YO"], None, None), (["YO", "NIDA"], None, 0.0)]:
+            with self.subTest(ends=ends):
+                run = pdd.ending_runs(_records([1] * len(ends), ends))
+                self.assertEqual((run["p95_da_run"], run["da_consecutive_pair_share"]), (p95, share))
+                self.assertEqual(run["n_da_consecutive_pairs"], 0)
+
+    def test_human_public_domain_excerpt_is_not_a_calibrated_wall_verdict(self):
+        # Hyun Jin-geon, 동정 (1926), public domain, Wikisource oldid=123486.
+        # Small contiguous excerpt; original paragraph break and spelling retained.
+        text = ("나는 타고 배겼다.\n\n올리갈 적에는 무사하였다. "
+                "그러나, 그 학교의 방문을 마치고 돌아올 때에 는 무사치 않았다 .")
+        run = pdd.ending_runs(pdd.sentence_records(text))
+        self.assertEqual((run["longest_da_run"], run["p95_da_run"]), (3, 3))
+        self.assertEqual(run["n_cross_paragraph_da_pairs"], 1)
+        self.assertEqual(run["da_consecutive_pair_share"], 1.0)
+        self.assertIsNone(run["flag"])
+
+    def test_aesthetic_overcorrection_cannot_buy_a_good_verdict_with_zero_da(self):
+        text = ("빛이여. 물빛이여! 바람은 어디로? 온통 은빛. 어찌 그럴까? "
+                "한 줌의 적막. 달빛뿐. 그리운가? 아아, 별이여! 저 멀리. "
+                "흩어지는 꽃잎. 꿈일까?")
+        doc = pdd.discourse_diagnostics(pdd.sentence_records(text), _baseline())
+        run = doc["ending_runs"]
+        self.assertEqual((run["longest_da_run"], run["p95_da_run"]), (0, None))
+        self.assertEqual(run["da_consecutive_pair_share"], 0.0)
+        self.assertIn("OVER_CORRECTION_BAND_HISTOGRAM_S_STRONG_HIGH",
+                      [f["code"] for f in doc["flags"]])
+        self.assertEqual(doc["status"], "FAIL")
+
+
 class FixtureCounterexampleTests(unittest.TestCase):
     IDS = {"natural_mixed", "block_sorted_clone", "marginal_matched_metronome", "da_wall_block",
            "flat_ai_like", "overcorrected_staccato"}
