@@ -395,3 +395,54 @@
     "rhythm_metrics_by_stratum": "NOT_AVAILABLE_IN_SOURCE_RECEIPT",
     "note": "The scan receipt holds per-archive document and sentence counts only; its sentence-length and ending distributions are global. Genre-specific CV or ending signatures cannot be derived from it and would need a per-archive re-scan."
   },
+  "census_features_crosscheck": {
+    "level": "occurrences",
+    "rows_with_valid_feature_json": 15889340,
+    "units": 180223721,
+    "characters": 20604634133,
+    "html_units": 20765162,
+    "html_unit_share": 0.115219,
+    "orthographic_sentences": 339127058,
+    "ending_da_share_of_sentences": 0.844156,
+    "ending_yo_share_of_sentences": 0.013147,
+    "geujung_per_million_chars": 9.6496,
+    "geu_per_million_chars": 788.4199,
+    "geunyeo_per_million_chars": 41.055,
+    "characters_census_minus_scan": 84952877,
+    "characters_relative_delta": 0.00414,
+    "sentences_census_minus_scan": 74043936,
+    "sentences_relative_delta": 0.27932,
+    "da_share_census_minus_scan": 0.03399,
+    "note": "features.* sum per-occurrence count JSON written by pipeline.features() and use a different span/unit definition from the scan: characters agree within 0.41% but sentence counts differ by 27.9% and -다 share by 3.4 pp. The rhythm baseline above therefore uses the scan only."
+  },
+  "data_anomalies": {
+    "main_year_span": "2008-2025",
+    "pre_2008_occurrences": 20904,
+    "pre_2008_share": 0.00132,
+    "pre_2008_by_year": {
+      "1902": 2,
+      "1992": 4,
+      "1993": 4,
+      "1994": 10,
+      "1995": 6,
+      "1996": 22,
+      "1997": 18,
+      "1998": 56,
+      "1999": 108,
+      "2000": 150,
+      "2001": 582,
+      "2002": 606,
+      "2003": 1187,
+      "2004": 5218,
+      "2005": 4352,
+      "2006": 3984,
+      "2007": 4595
+    }
+  },
+  "notes": [
+    "Rhythm metrics are occurrence-level (15,889,340 documents; CSV+JSON duplicates included); see accounting.reconciliation for the canonical 9,018,434-document separation.",
+    "The 14 ZIPs cover two genres only: newspaper (12 archives, 84.80% of sentences) and written (2 archives, 15.20% of sentences); there is no spoken corpus.",
+    "Per-genre rhythm or ending signatures are not in the scan receipt; only volume strata are derived here.",
+    "Bands in prose_rhythm_delta are review candidates, not verdicts; no reader-preference evidence exists for them."
+  ]
+}
