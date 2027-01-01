@@ -4,25 +4,39 @@
 AGENTS.md: CURRENT_STAGE.json and ACTIVE_LINEAGE.yaml are machine pointers; if they disagree,
 report the conflict to the owner and do not guess. The pointer carrying `schema` and
 `canonical_notion_id` is the stage authority (docs/harness/00_AUTHORITY_AND_READING_ORDER.md).
-The guard edits neither pointer; it names the authority and reports the conflict."""
+The guard edits neither pointer; it names the authority and reports the conflict.
+A pointer that cannot be read is a finding, never an exception."""
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
 def yaml_scalar(text, key):
     for line in text.splitlines():
         if line.startswith(key + ":"):
-            return line.split(":", 1)[1].strip()
+            value = line.split(":", 1)[1].split(" #", 1)[0].strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            return value
     return None
+def load_stage(path):
+    if not path.exists():
+        return {}, None
+    try:
+        stage = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return {}, "UNREADABLE_CURRENT_STAGE_JSON"
+    if not isinstance(stage, dict):
+        return {}, "CURRENT_STAGE_JSON_NOT_AN_OBJECT"
+    return stage, None
 def load_pointers(root):
     sp, lp = root / "CURRENT_STAGE.json", root / "ACTIVE_LINEAGE.yaml"
-    stage = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    stage, error = load_stage(sp)
     ytext = lp.read_text(encoding="utf-8") if lp.exists() else ""
     return ({k: stage.get(k) for k in ("current_stage", "generation", "canonical_notion_id", "schema")},
             {"current_stage": yaml_scalar(ytext, "current_stage"), "schema": yaml_scalar(ytext, "schema"),
-             "notion_current": yaml_scalar(ytext, "notion_current")})
+             "notion_current": yaml_scalar(ytext, "notion_current")}, error)
 def check(root):
-    stage, lineage = load_pointers(Path(root))
-    findings = []
+    stage, lineage, error = load_pointers(Path(root))
+    findings = [error] if error else []
     if not (stage["schema"] and stage["canonical_notion_id"]):
         findings.append("NO_STAGE_AUTHORITY:CURRENT_STAGE.json")
     if not lineage["current_stage"]:
