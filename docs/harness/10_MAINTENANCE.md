@@ -38,6 +38,7 @@ An `L-ARC` row carries the drive file name and line. When the archive export is 
 | version | date | change |
 |---|---|---|
 | 1.0.0 | 2027-01-01 | first harness directory: 12 module pages, 6 spec files, Python and Node guards, archive lessons |
+| 1.0.1 | 2027-01-01 | pointer additions only: lineage guard in the README commands and the authority page, set-valued checker beside the set-valued lesson; no id changes |
 
 ## Guard invariants (machine-checked)
 
