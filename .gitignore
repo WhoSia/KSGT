@@ -12,3 +12,6 @@ experiments/g10-p1/results/
 experiments/g10-p1/private/
 # Research outputs include unpublished Korean prose and reviewer linkage.
 # Keep source briefs, generated passages, arm keys and ratings outside GitHub.
+# Python bytecode caches left behind by tools/ and tests/ runs
+__pycache__/
+*.pyc
