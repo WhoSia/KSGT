@@ -1,0 +1,13 @@
+{
+  "schema": "ksgt.bench.prereg.v1.draft",
+  "status": "DRAFT_NOT_PREREGISTERED_NOT_EXECUTED",
+  "source_base": "51ba074307a8f07afee2236332494761c399e27d",
+  "source_counts": {"document_occurrences": 15889340, "canonical_documents_census": 9018434, "canonical_sentence_metrics": "NOT_MEASURED"},
+  "permissions": {"raw_text_external_transfer": false, "redistribution": false, "model_calls": 0},
+  "sample": {"target_documents": 8000, "allocation_targets": {"newspaper": 4000, "general_written": 2400, "literary": 800, "scientific": 800}, "labels": "Verify metadata; strata missing from licensed corpus remain HOLD, not silently replaced.", "spoken_dialogue": "Separate HOLD until lawful source and matched unit are available.", "segment_sentences": {"minimum": 10, "maximum": 40}, "selection": "stable keyed hash seeded before selection; no ORDER BY RANDOM() on full corpus"},
+  "split": {"train": 0.6, "development": 0.2, "test": 0.2, "unit": "verified canonical source group before excerpting", "author_disjoint": "only where verified; otherwise unverified"},
+  "measurement": {"human_warning_rate": "per stratum, grouped confidence intervals", "slop_recall": "UNIDENTIFIABLE without independent labeled defects", "corpus_generalization": "stratum weights based on actual sampling probabilities, not balanced allocation"},
+  "gates": {"pass": "human strong warning 95% upper bound <= 0.15 in each required stratum AND paired independently labeled defect recall gain >= 0.10 with 95% lower bound > 0 AND source loss and overcorrection not worsened by >= 0.05", "fail": "human warning 95% lower bound > 0.15 in any required stratum OR recall-gain 95% upper bound < 0.10", "inconclusive": "missing labels, source rights, required strata, groups, or intervals crossing limits"},
+  "runtime": {"budget_hours": 12, "throughput_pilot_minutes": 15, "guaranteed": false},
+  "execution": "Schema, index, source groups and read-only access must be confirmed before implementing sampler; no DB opened by this spec."
+}
