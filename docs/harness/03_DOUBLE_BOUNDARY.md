@@ -47,6 +47,8 @@ An all-short uniform text trips FLATTENING and OVER_CORRECTION together (2026-12
 
 The recovered KSGT_R5 README (`CHAT ARCHIVE`, `노트북 클리너.md` L10190) said KSGT studies "meaning-preserving, context-sensitive, set-valued expressive Korean generation". Set-valued means one source meaning admits a set of acceptable realizations. Good prose comes in more than one shape, so a gate must pass more than one shape; a gate that passes only one is wrong about the prose.
 
+On fixtures, `experiments/g10-p1/ksgt_set_valued_check_v01.cjs` reads a `ksgt.set-valued.v1` input (one source meaning, `allowed_shapes`, `realizations`) and returns a `ksgt.set-valued.receipt.v1`: a shape outside the allowed set is `OUTSIDE_ALLOWED_SET:<id>`, an empty allowed set is `EMPTY_ALLOWED_SET`, and accepted realizations that converge on one shape while the set holds two or more are `MODE_COLLAPSE`. Fixture prototype only; no corpus measurement exists yet.
+
 ## Reading flags without fooling yourself
 
 - A flag is a place to look rather than a verdict on quality; the bands have no precision or recall against human judgment (UNVERIFIED).
