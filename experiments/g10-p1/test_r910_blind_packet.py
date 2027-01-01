@@ -6,11 +6,17 @@ Run integration tests with:
 """
 import json,os,tempfile,unittest
 from pathlib import Path
-from r910_blind_packet import build,sha,save_new
+try:
+ from r910_blind_packet import build,sha,save_new
+except ModuleNotFoundError as exc:
+ if exc.name!='r910_blind_packet':raise
+ build=sha=save_new=None  # generator stays in Drive; the public repo keeps only the py_compile gate
 ZIP=os.environ.get('KSGT_R8_ZIP')
 COHORT=os.environ.get('KSGT_R6_COHORT_JSON')
 HAS_ORIGINALS=bool(ZIP and COHORT and Path(ZIP).is_file() and Path(COHORT).is_file())
+SKIP_REASON='EXPOSED_R8_RAW_AND_AUTHOR_COHORT_NOT_MOUNTED' if sha is not None else 'R910_BLIND_PACKET_GENERATOR_NOT_IN_PUBLIC_REPO'
 
+@unittest.skipUnless(sha is not None,SKIP_REASON)
 class SyntheticReaderGateTests(unittest.TestCase):
  def test_hash_stable(self):self.assertEqual(sha(b'abc'),sha(b'abc'))
  def test_save_no_overwrite(self):
@@ -18,7 +24,7 @@ class SyntheticReaderGateTests(unittest.TestCase):
    path=Path(root)/'test.json';save_new(path,{'schema':'test'})
    with self.assertRaises(FileExistsError):save_new(path,{'schema':'test'})
 
-@unittest.skipUnless(HAS_ORIGINALS,'EXPOSED_R8_RAW_AND_AUTHOR_COHORT_NOT_MOUNTED')
+@unittest.skipUnless(sha is not None and HAS_ORIGINALS,SKIP_REASON)
 class OriginalR8ReaderPacketTests(unittest.TestCase):
  def setUp(self):self.p,self.k=build(ZIP,COHORT,b'0'*32)
  def test_counts(self):self.assertEqual((self.p['identicalExcluded'],self.p['nonidenticalPairs']), (2,4))
