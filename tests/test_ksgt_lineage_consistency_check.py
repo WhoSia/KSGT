@@ -42,6 +42,28 @@ class LineageConsistencyCheckTests(unittest.TestCase):
             self.assertEqual(mod.main(["--root", d, "--strict"]), 1)
     def test_repo_cli_warn_mode_zero(self):
         self.assertEqual(mod.main(["--root", str(ROOT)]), 0)
+    def test_quoted_and_commented_yaml_scalars_match_the_stage(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write(Path(d), STAGE, "current_stage: \"G10-P1\"  # current\nschema: 'ksgt.active-lineage.v6'\n")
+            r = mod.check(Path(d))
+            self.assertTrue(r["agrees"])
+            self.assertEqual(r["lineage"]["current_stage"], "G10-P1")
+            self.assertEqual(r["lineage"]["schema"], "ksgt.active-lineage.v6")
+    def test_unreadable_stage_json_is_a_finding_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "CURRENT_STAGE.json").write_text("{not json", encoding="utf-8")
+            (Path(d) / "ACTIVE_LINEAGE.yaml").write_text("current_stage: G9-P53\n", encoding="utf-8")
+            r = mod.check(Path(d))
+            self.assertIn("UNREADABLE_CURRENT_STAGE_JSON", r["findings"])
+            self.assertEqual(r["authority"], "UNRESOLVED")
+            self.assertFalse(r["agrees"])
+    def test_non_object_stage_json_is_a_finding(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "CURRENT_STAGE.json").write_text("[\"G10-P1\"]", encoding="utf-8")
+            (Path(d) / "ACTIVE_LINEAGE.yaml").write_text("current_stage: G10-P1\n", encoding="utf-8")
+            r = mod.check(Path(d))
+            self.assertIn("CURRENT_STAGE_JSON_NOT_AN_OBJECT", r["findings"])
+            self.assertEqual(r["authority"], "UNRESOLVED")
 
 if __name__ == "__main__":
     unittest.main()
