@@ -14,7 +14,7 @@
 | 6 | latest Drive chat-archive export | history ("why it was decided then") | never overrides rank 2 to 4 |
 | 7 | `docs/harness/**` | how the rules are applied; the machine canon for ids | this directory |
 
-When two sources disagree, report the conflict to the owner and do not guess (AGENTS.md). A live example: `ACTIVE_LINEAGE.yaml` still names `G9-P53` while `CURRENT_STAGE.json` names generation X `G10-P1`; the pointer that carries `schema` and `canonical_notion_id` is the stage authority, and the disagreement is written down instead of being papered over.
+When two sources disagree, report the conflict to the owner and do not guess (AGENTS.md). A live example: `ACTIVE_LINEAGE.yaml` still names `G9-P53` while `CURRENT_STAGE.json` names generation X `G10-P1`; the pointer that carries `schema` and `canonical_notion_id` is the stage authority, and the disagreement is written down instead of being papered over. The read-only guard `tools/ksgt_lineage_consistency_check.py --root .` makes that comparison mechanically and prints `LINEAGE_CONFLICT_WARN` with the authority (`--strict` exits 1); it edits neither pointer.
 
 ## Reading order on resume (short)
 
