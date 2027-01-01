@@ -1,6 +1,6 @@
 # KSGT harness — the working guide for agents and humans
 
-**Status:** v1.0.0 · 2027-01-01 · map for anyone (AI or human) who edits a KSGT gate, threshold, fixture or research record.
+**Status:** v1.0.1 · 2027-01-01 · map for anyone (AI or human) who edits a KSGT gate, threshold, fixture or research record.
 **Binding rule:** `AGENTS.md` binds. This directory explains how its rules are applied; where the two disagree, `AGENTS.md` wins and the disagreement is a bug to fix here.
 **Machine canon:** `docs/harness/spec/*.json` holds every rule, anti-pattern, checklist item and falsifier as an id. The guards `tools/ksgt_harness_guard.py` (Python) and `experiments/g10-p1/ksgt_harness_guard_v01.cjs` (Node) fail when a spec id is missing from its module page or when ids collide.
 
@@ -30,6 +30,7 @@
 ## Commands
 
     python3 tools/ksgt_harness_guard.py --root .          # spec to markdown sync, id grammar, cross-refs
+    python3 tools/ksgt_lineage_consistency_check.py --root .   # CURRENT_STAGE.json vs ACTIVE_LINEAGE.yaml (warning guard)
     python3 -m unittest discover -s tests -p 'test*.py'
     node --test experiments/g10-p1/*.test.cjs
 
