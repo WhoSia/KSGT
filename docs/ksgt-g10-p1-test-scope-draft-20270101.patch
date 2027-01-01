@@ -1,0 +1,26 @@
+diff --git a/.github/workflows/ksgt-g10-p1.yml b/.github/workflows/ksgt-g10-p1.yml
+index bc7ce88..eae5d3e 100644
+--- a/.github/workflows/ksgt-g10-p1.yml
++++ b/.github/workflows/ksgt-g10-p1.yml
+@@ -4,6 +4,8 @@ on:
+   push:
+     paths:
+       - 'experiments/g10-p1/**'
++      - 'tests/**'
++      - 'tools/**'
+       - '.github/workflows/ksgt-g10-p1.yml'
+   workflow_dispatch:
+ 
+@@ -24,6 +26,12 @@ jobs:
+           node-version: '22'
+       - name: Pure local tests (no model calls)
+         run: node --test experiments/g10-p1/*.test.cjs
++      - name: Repository Node tests (no model calls)
++        run: node --test tests/*.test.cjs
++      - name: Repository Python tests (stdlib unittest)
++        run: python3 -m unittest discover -s tests -p 'test*.py'
++      - name: Harness guard
++        run: python3 tools/ksgt_harness_guard.py --root .
+       - name: Prompt-only smoke (no LLM invocation)
+         run: node experiments/g10-p1/compare.cjs --dry-run --input experiments/g10-p1/fixtures/author_original_demo.json > /dev/null
+       - name: Cohort paired-generation dry run (no network, no model)
