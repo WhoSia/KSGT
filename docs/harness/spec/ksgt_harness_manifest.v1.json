@@ -1,6 +1,6 @@
 {
   "schema": "ksgt.harness.manifest.v1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2027-01-01",
   "base_commit": "682962f5935d813676079a2889180d03c4a84f93",
   "authority": "AGENTS.md binds; docs/harness explains; spec/*.json is the machine canon for ids",
