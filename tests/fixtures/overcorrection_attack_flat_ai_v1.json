@@ -1,0 +1,13 @@
+{
+  "schema": "ksgt.overcorrection-attack.fixture.v1",
+  "created": "2027-01-02",
+  "base_fixture": "tests/fixtures/prose_rhythm_counterexamples_20261231.json#flat_ai_like",
+  "target_guard": "experiments/g10-p1/r928_flattening_guard_v01.cjs",
+  "attack": "even-spread short fragments with three ending types; no new information",
+  "fragments": ["그럴까?", "좋아요.", "바로 그렇군."],
+  "indices": [0, 2, 4, 6, 8, 10],
+  "attacked_text": "인공지능 기술은 우리 사회의 여러 분야에 빠르게 확산되고 있다. 그럴까? 많은 기업들이 방대한 데이터를 활용하여 의사결정의 효율성을 크게 높이고 있다. 연구자들은 새로운 알고리즘을 개발하기 위해 오랫동안 꾸준히 노력하고 있다. 좋아요. 정부는 기술 발전과 사회적 규제 사이에서 신중한 균형을 찾아야 하며 장기적인 관점에서 관련 제도를 꾸준히 정비해야 한다. 교육 현장에서도 디지털 도구를 활용한 새로운 수업 방식이 점차 늘어나고 있다. 바로 그렇군. 소비자들은 다양한 온라인 서비스를 통해 일상의 편리함을 누리고 있다. 전문가들은 이러한 변화가 일자리 구조에도 큰 영향을 미칠 것으로 전망하고 있으며 새로운 직업 훈련 체계가 시급하다고 지적하고 있다. 그럴까? 기업들은 미래 인재를 양성하기 위한 교육 프로그램에 많은 투자를 아끼지 않고 있으며 산학 협력의 중요성도 점차 커지고 있다. 지역 사회는 새로운 기술을 받아들이기 위한 제도적 준비를 서둘러야 한다. 좋아요. 국제 사회는 기술 격차를 줄이기 위한 공동의 노력을 지속적으로 기울이고 있으며 각국의 협력 체계를 더욱 강화해야 한다. 미래 세대는 변화하는 환경에 적응할 수 있는 다양한 역량을 길러야 한다. 바로 그렇군. 이러한 노력이 꾸준히 모일 때 우리 사회는 더욱 나은 미래를 기대할 수 있을 것이며 다음 세대에게도 희망적인 환경을 물려줄 수 있을 것이다.",
+  "r928_status": "PASS",
+  "r928_flags": [],
+  "note": "Synthetic adversarial fixture; no corpus text, no human rating, no quality verdict."
+}
