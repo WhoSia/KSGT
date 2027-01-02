@@ -41,7 +41,7 @@ Four written-stratum fixtures hold the same 26 sentences in four orders. Their m
 
 ## Why the two sides are one boundary
 
-An all-short uniform text trips FLATTENING and OVER_CORRECTION together (2026-12-31 note). Fragment lines added to lift CV are the over-correction the upward bands catch.
+An all-short uniform text trips FLATTENING and OVER_CORRECTION together (2026-12-31 note). Fragment lines added to lift CV are the over-correction the upward bands catch. Measured adversarial case (2027-01-02): `docs/ksgt-overcorrection-attack-20270102.md` — 4–6 inserted micro-sentences flip r928 alone to PASS, while the unified gate stays BOTH_FLAGGED.
 
 ## The set-valued lesson from the old definition (FACT, archive)
 
