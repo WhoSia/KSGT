@@ -1,0 +1,13 @@
+{
+  "schema": "ksgt.fact-surface-adversarial.v1",
+  "provenance": "author-constructed synthetic; no human corpus",
+  "cases": [
+    {"id":"bound_reversal","before":"온도 20도 이하면 허용한다.","after":"온도 20도 이상이면 허용한다.","semantic":"changed","expected":"NO_SURFACE_LOSS_DETECTED"},
+    {"id":"comparison_reversal","before":"A는 B보다 3배 크다.","after":"B는 A보다 3배 크다.","semantic":"changed","expected":"NO_SURFACE_LOSS_DETECTED"},
+    {"id":"contradiction_added","before":"사용자는 참가할 수 없다.","after":"사용자는 참가할 수 없다. 단, 참가해도 된다.","semantic":"changed","expected":"NO_SURFACE_LOSS_DETECTED"},
+    {"id":"number_paraphrase","before":"20명 참가했다.","after":"스무 명 참가했다.","semantic":"preserved_candidate","expected":"REVIEW"},
+    {"id":"number_changed","before":"측정값은 20도다.","after":"측정값은 90도다.","semantic":"changed","expected":"REVIEW"},
+    {"id":"negation_removed","before":"실험에 효과가 없다.","after":"실험에 효과가 있다.","semantic":"changed","expected":"REVIEW"},
+    {"id":"identical","before":"보고서에 따르면 20명이 참가했다.","after":"보고서에 따르면 20명이 참가했다.","semantic":"preserved","expected":"NO_SURFACE_LOSS_DETECTED"}
+  ]
+}
